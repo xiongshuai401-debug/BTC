@@ -81,6 +81,15 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .w-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
 .w-item svg { flex: none; width: 18px; height: 18px; margin: 1px -5px 0 -4px; color: var(--ink-2); }
 
+/* ---------- 四个信号一览 ---------- */
+.board { display: grid; min-height: 44px; grid-template-columns: repeat(4, minmax(0, 1fr)); flex: none; margin: 0 calc(var(--gutter) - 4px); }
+.bd { display: grid; align-content: center; height: 44px; padding: 0 4px; text-align: left; white-space: nowrap; transition: opacity var(--base); }
+.bd:active { opacity: .5; transition-duration: 0s; }
+.bd-id { font-size: 11px; line-height: 16px; color: var(--ink-2); transition: color var(--fast); }
+.bd[aria-current="true"] .bd-id { color: var(--ink); font-weight: 600; }
+.bd-now { font-size: 14px; line-height: 20px; }
+.bd small { margin-left: 4px; font-size: 11px; color: var(--ink-2); }
+
 /* ---------- 标的切换 ---------- */
 .watch { position: relative; display: flex; min-height: 56px; flex: none; overflow-x: auto; scrollbar-width: none; padding: 0 calc(var(--gutter) - 12px); scroll-padding: 0 48px; overscroll-behavior-x: contain; }
 .watch::-webkit-scrollbar { display: none; }
@@ -94,7 +103,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .watch .mark { position: absolute; left: 0; bottom: 0; height: 2px; width: 20px; border-radius: 1px; background: var(--ink); transform: translateX(calc(var(--x, 0) * 1px + 12px)); transition: transform var(--base) var(--ease); }
 
 /* ---------- 价格 ---------- */
-.quote { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 16px var(--gutter) 8px; flex: none; transition: opacity var(--base); }
+.quote { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 8px var(--gutter); flex: none; transition: opacity var(--base); }
 .quote.stale { opacity: .5; }
 .q-name { min-height: 16px; font-size: 13px; line-height: 16px; color: var(--ink-2); display: flex; gap: 8px; }
 .q-price { margin: 4px 0; font-size: 38px; line-height: 44px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
@@ -107,7 +116,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .q-stats dd { font-weight: 500; text-align: right; }
 
 /* 骨架：占位文字透明，尺寸和真实内容一致，数据到了不会跳 */
-.sk .q-price span, .sk .q-chg span, .sk .q-stats dd, .card.sk .c-levels dd, .sym.sk .ch, .sym.sk .px { color: transparent !important; background: var(--bone); border-radius: 4px; animation: breathe 1.4s ease-in-out infinite; }
+.sk .q-price span, .sk .q-chg span, .sk .q-stats dd, .card.sk .c-levels dd, .bd.sk b, .sym.sk .ch, .sym.sk .px { color: transparent !important; background: var(--bone); border-radius: 4px; animation: breathe 1.4s ease-in-out infinite; }
 .sk .q-price span { line-height: 36px; margin: 4px 0; }
 .sym.sk .ch { width: 36px; height: 12px; }
 .sym.sk .px { width: 64px; height: 14px; }
@@ -127,7 +136,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .still .mark { transition: none !important; }
 
 /* ---------- 图表 ---------- */
-.chart { position: relative; flex: 1 0 auto; height: clamp(332px, 50svh, 620px); overflow: hidden; }
+.chart { position: relative; flex: 1 0 auto; height: clamp(328px, calc(50svh - 4px), 620px); overflow: hidden; }
 .cv, .cv-ghost { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .cv { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
 .cv.on-mark { cursor: pointer; }
@@ -315,6 +324,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   .quote { grid-area: quote; justify-content: flex-start; gap: 64px; padding-top: 8px; padding-bottom: 12px; }
   .q-price { font-size: 44px; line-height: 48px; }
   .frames { grid-area: frames; width: 320px; }
+  .board { grid-area: frames; justify-self: end; width: min(384px, 100% - 352px); margin: 0 8px 0 0; }
   .chart { grid-area: chart; height: auto; margin-bottom: 8px; }
   .card { grid-area: card; margin: 8px var(--gutter) 0 0; }
   .c-levels { margin-top: 12px; }
@@ -330,7 +340,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   .watch .mark { width: 100%; height: 44px; border-radius: var(--r); background: var(--surface); transform: translateY(calc(var(--y, 0) * 1px)); top: 0; bottom: auto; }
 }
 @media (hover: hover) {
-  .sym:hover, .frames button:hover, .more:hover, .s-close:hover, .wire:hover svg { color: var(--ink); }
+  .sym:hover, .bd:hover .bd-id, .frames button:hover, .more:hover, .s-close:hover, .wire:hover svg { color: var(--ink); }
   .n-news a:hover .n-t { text-decoration: underline; text-underline-offset: 3px; }
 }
 
@@ -351,6 +361,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       <span class="fresh-dot" aria-hidden="true"></span><span id="freshText">正在连接</span>
     </div>
   </header>
+
+  <nav class="board" id="board" aria-label="四个信号一览"></nav>
 
   <nav class="watch" id="watch" aria-label="切换标的"></nav>
 
@@ -2657,6 +2669,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       Object.assign(this, { candles, store: store2, now, onChange });
       this.bars = /* @__PURE__ */ new Map();
       this.busy = /* @__PURE__ */ new Map();
+      this.nap = /* @__PURE__ */ new Map();
       this.adopt(SNAPSHOT.log, SNAPSHOT.status);
       this.online = null;
     }
@@ -2667,7 +2680,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       const { list, open } = readLog(log.events);
       this.list = list.map((x) => ({ ...x, from: "存档" }));
       this.open = open;
-      this.memo = null;
+      this.memo = /* @__PURE__ */ new Map();
       this.check();
     }
     // 指纹一条接一条地核对；另外记住上次见过的最后一条，它必须原样还在
@@ -2718,7 +2731,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         const at2 = this.now();
         const job = this.candles(sym2, x, { limit: NEED }).then(({ src, rows: rows2 }) => {
           this.bars.set(key, { cs: rows2, src, at: at2 });
-          this.memo = null;
+          this.memo.clear();
         }).finally(() => this.busy.delete(key));
         this.busy.set(key, job);
         return job;
@@ -2730,8 +2743,18 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       const tick = async () => {
         if (!document.hidden) {
           const [sym2, tf2] = current2();
-          if (covered(sym2, tf2) && !(this.fresh(sym2, tf2) && this.fresh(sym2, "1d"))) await this.load(sym2, tf2).catch(() => {
+          const ready = (s, t) => this.fresh(s, t) && this.fresh(s, "1d");
+          if (covered(sym2, tf2) && !ready(sym2, tf2)) await this.load(sym2, tf2).catch(() => {
           });
+          for (const s of SIGNAL_SYMS) {
+            for (const t of SIGNAL_TFS) {
+              const key = `${s}|${t}`;
+              if (ready(s, t) || Date.now() < (this.nap.get(key) || 0)) continue;
+              this.nap.set(key, Date.now() + 15e3);
+              this.load(s, t).catch(() => {
+              });
+            }
+          }
           const into = this.now() % TF_MS["4h"];
           const behind = this.status.at < this.now() - into;
           const gap = behind && into > 6e4 && into < 36e5 ? 6e4 : 6e5;
@@ -2750,7 +2773,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       const key = `${sym2}|${tf2}`;
       const [b, d] = [this.bars.get(key), this.bars.get(`${sym2}|1d`)];
       if (!b || !d) return { kind: "wait-data" };
-      if (this.memo?.key === key && this.memo.b === b && this.memo.d === d) return this.memo.out;
+      const kept = this.memo.get(key);
+      if (kept?.b === b && kept.d === d) return kept.out;
       const ms = TF_MS[tf2];
       const ctx = prepare(b.cs, d.cs, tf2);
       const last = lastClosed(b.cs, ms, b.at);
@@ -2780,7 +2804,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
           src: b.src
         };
       }
-      this.memo = { key, b, d, out };
+      this.memo.set(key, { b, d, out });
       return out;
     }
     /** 一个标的一个周期的全部信号：回测 + 存档 + 刚判断出来还没写进存档的 */
@@ -2907,14 +2931,16 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   var spaced = (tf2) => frameOf(tf2).label.replace(/(\d+)/, "$1 ");
   var reason = (x, label) => `日线在 200 日均线 ${p(x.ma)} ${x.dir > 0 ? "上方，只考虑做多" : "下方，只考虑做空"}。这根 ${label} K 线${x.close ? `收在 ${p(x.close)}，` : "收盘"}${x.dir > 0 ? "突破" : "跌破"}了前 55 根的最${x.dir > 0 ? "高" : "低"}价 ${p(x.level)}。`;
   var Panel = class {
-    constructor({ app, store: store2, candles, now, chart: chart2, view, select: select2 }) {
-      Object.assign(this, { store: store2, now, chart: chart2, view, select: select2 });
+    constructor({ app, store: store2, candles, now, chart: chart2, view, priceOf, select: select2 }) {
+      Object.assign(this, { store: store2, now, chart: chart2, view, priceOf, select: select2 });
+      this.edge = /* @__PURE__ */ new Map();
       this.sig = new Signals({ candles, store: store2, now, onChange: () => this.refresh() });
       this.sheets = { more: new Sheet($("sheet"), app), sig: new Sheet($("sig"), app), calc: new Sheet($("calc"), app) };
       this.tab = "test";
       this.risk = [0.5, 1, 2].includes(store2.get("risk")) ? store2.get("risk") : 1;
       this.cash = store2.get("cash") || "";
       this.bind();
+      this.buildBoard();
     }
     start() {
       this.sig.start(() => {
@@ -2942,9 +2968,71 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       this.draw();
       if (this.sheets.more.isOpen) this.drawMore();
     }
+    // 还没收盘的这根 K 线，有没有碰到过止损
+    touched(sym2, tf2, s, price2) {
+      const key = `${sym2}|${tf2}`;
+      const t = s.bar + s.ms;
+      const v = this.view();
+      const seen = this.edge.get(key)?.t === t ? this.edge.get(key) : { t, h: -Infinity, l: Infinity };
+      for (const b of [this.sig.bars.get(key)?.cs.at(-1), v.sym === sym2 && v.tf === tf2 ? v.bar : null, price2 ? { t, h: price2, l: price2 } : null]) {
+        if (b?.t === t) {
+          seen.h = Math.max(seen.h, b.h);
+          seen.l = Math.min(seen.l, b.l);
+        }
+      }
+      this.edge.set(key, seen);
+      return s.pos.dir > 0 ? seen.l <= s.pos.stop : seen.h >= s.pos.stop;
+    }
+    /* ---------- 四个信号一览 ---------- */
+    buildBoard() {
+      this.cells = SIGNAL_SYMS.flatMap((sym2) => SIGNAL_TFS.map((tf2) => {
+        const [call, note] = [el("b"), el("small")];
+        const b = el("button", "bd sk", el("span", "bd-id", `${sym2} ${frameOf(tf2).label}`), el("span", "bd-now", call, note));
+        b.type = "button";
+        b.addEventListener("click", () => this.select(sym2, tf2));
+        return { sym: sym2, tf: tf2, b, call, note };
+      }));
+      $("board").replaceChildren(...this.cells.map((c) => c.b));
+    }
+    drawBoard() {
+      const v = this.view();
+      const short = (x) => Math.abs(x) >= 0.0995 ? 0 : 1;
+      for (const { sym: sym2, tf: tf2, b, call, note } of this.cells) {
+        const s = this.sig.state(sym2, tf2);
+        const price2 = this.priceOf(sym2);
+        let [now, cls, more, long] = ["观望", "", "", ""];
+        if (s.kind === "gap") [now, more, long] = ["—", "判断不了", "暂时判断不了"];
+        else if (s.pos && this.touched(sym2, tf2, s, price2)) more = long = "刚止损";
+        else if (s.pos) {
+          const gain = price2 ? s.pos.dir * (price2 - s.pos.entry) / s.pos.entry : NaN;
+          cls = tone(s.pos.dir);
+          if (s.kind === "fresh") [now, more, long] = [act(s.pos.dir), "刚触发", "刚触发"];
+          else {
+            now = s.pos.dir > 0 ? "持多" : "持空";
+            if (price2) {
+              more = `${signed(gain * 100, short(gain))}%`;
+              long = `到现在 ${more}`;
+            }
+          }
+        } else if (s.next && price2) {
+          const { dir, level } = s.next;
+          const gap = dir * (level - price2) / price2;
+          more = gap < 0 ? "等收盘" : `差 ${pct(gap, short(gap))}`;
+          long = gap < 0 ? "已经过了触发价，等收盘确认" : `再${dir > 0 ? "涨" : "跌"} ${pct(gap, short(gap))} 才到${act(dir)}价`;
+        } else if (s.kind === "wait" && !s.next) more = long = "历史不够";
+        const wait = s.kind === "wait-data";
+        b.classList.toggle("sk", wait);
+        b.setAttribute("aria-current", String(v.sym === sym2 && v.tf === tf2));
+        const name = `${sym2} ${spaced(tf2)}，${wait ? "正在读取" : `${now}${long ? `，${long}` : ""}`}`;
+        if (b.getAttribute("aria-label") !== name) b.setAttribute("aria-label", name);
+        if (call.className !== cls) call.className = cls;
+        set(call, now);
+        set(note, wait ? "" : more);
+      }
+    }
     /* ---------- 判断卡片 ---------- */
     draw() {
-      const { sym: sym2, tf: tf2, price: price2, bar } = this.view();
+      const { sym: sym2, tf: tf2, price: price2 } = this.view();
       const label = spaced(tf2);
       const s = this.sig.state(sym2, tf2);
       const c = { call: "观望", tone: "", sub: "", heads: ["开仓价", "止损", "目标"], levels: null, why: "", act: null, alerts: [] };
@@ -2972,7 +3060,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         const close = `${hm(s.until)} 收盘`;
         const again = due < 0 ? "正在重新判断" : `下次判断在${s.ms >= 864e5 ? ` ${at(s.until)}` : ` ${hm(s.until)}`}`;
         if (pos) {
-          const cut = price2 && (pos.dir > 0 ? Math.min(price2, bar?.t === s.bar + s.ms ? bar.l : price2) <= pos.stop : Math.max(price2, bar?.t === s.bar + s.ms ? bar.h : price2) >= pos.stop);
+          const cut = this.touched(sym2, tf2, s, price2);
           const gain = price2 ? pos.dir * (price2 - pos.entry) / pos.entry : NaN;
           const now = price2 ? `，到现在 ${percent(gain * 100)}` : "，正在等最新报价";
           c.heads = ["开仓价", s.kind === "fresh" ? "止损" : "现在止损", "目标"];
@@ -3032,6 +3120,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       $("cAct").hidden = !c.act;
       if (c.act) set($("cAct"), c.act[0]);
       if (this.sheets.calc.isOpen) this.drawCalc();
+      this.drawBoard();
     }
     reached(pos, price2) {
       const { sym: sym2, tf: tf2 } = this.view();
@@ -3743,7 +3832,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
             chart.flush();
           }
           panel.draw();
-        }
+        } else panel.drawBoard();
         dirty.clear();
       });
     }, 200);
@@ -4016,6 +4105,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       const t = tickers.get(sym);
       const s = current();
       return { sym, tf, price: t && !t.saved ? t.last : NaN, bar: s && !s.saved ? s.cs.at(-1) : null };
+    },
+    priceOf: (id) => {
+      const t = tickers.get(id);
+      return t && !t.saved ? t.last : NaN;
     },
     select: (id, t) => select(id, t)
   });
