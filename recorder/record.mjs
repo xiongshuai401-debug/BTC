@@ -1,6 +1,6 @@
 // 自动记录器：每根 4 小时 / 日线收盘后由 GitHub 定时运行。只往后追加，不改旧记录。
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { RULE, prepare, follow, lastClosed, waiting, readLog, fingerprint, verify, SIGNAL_SYMS, SIGNAL_TFS, TF_MS } from '../js/rules.js';
+import { STREAMS, prepare, follow, begin, lastClosed, waiting, readLog, fingerprint, verify, SIGNAL_SYMS, TF_MS } from '../js/rules.js';
 
 const DIR = process.env.RECORD_DIR || 'record';
 const LATE = 3_600_000; // 收盘一小时后才记上的，标为补记，不计入成绩
@@ -57,7 +57,7 @@ if (bad) throw new Error(`第 ${bad} 条存档的指纹对不上，停止记录`
 const { open } = readLog(log.events);
 
 async function add(e) {
-  const rec = { no: log.events.length + 1, rule: RULE.id, ...e, at: now, prev: log.events.at(-1)?.hash || '' };
+  const rec = { no: log.events.length + 1, ...e, at: now, prev: log.events.at(-1)?.hash || '' };
   rec.hash = await fingerprint(rec);
   log.events.push(rec);
   console.log('新增', JSON.stringify(rec));
@@ -65,20 +65,25 @@ async function add(e) {
 
 let changed = false;
 for (const sym of SIGNAL_SYMS) {
-  const daily = await candles(sym, '1d');
-  for (const tf of SIGNAL_TFS) {
-    const key = `${sym}|${tf}`;
+  const bars = { '1d': await candles(sym, '1d'), '4h': await candles(sym, '4h') };
+  for (const { tf, rule, key } of STREAMS.filter((x) => x.sym === sym)) {
     const ms = TF_MS[tf];
-    const ctx = prepare(tf === '1d' ? daily : await candles(sym, tf), daily, tf);
+    const ctx = prepare(bars[tf], bars['1d'], tf, rule);
     const last = lastClosed(ctx.bars, ms, now);
     const done = status.done[key]; // 上次判断到哪一根，从下一根接着来
     if (last < 0 || ctx.bars[last].t <= done) continue;
     if (ctx.bars[0].t > done) throw new Error(`${key} 停得太久，行情接不上了`);
-    const { pos, steps } = follow(ctx, open.get(key), done, last);
+    const put = (o, late) => add({ rule, type: 'open', sym, tf, dir: o.dir, bar: o.bar, t: o.t, entry: o.entry, stop: o.stop0, target: o.target, level: o.level, close: o.close, ma: o.ma, late });
+    let pos;
+    let steps = [];
+    if (done === undefined) { // 新加的信号头一次记：手里本来就拿着的那一单写成补记，不计入成绩
+      pos = begin(ctx, last);
+      if (pos) await put(pos, true);
+    } else ({ pos, steps } = follow(ctx, open.get(key), done, last));
     for (const { i, closed: x, opened: o } of steps) {
       const late = now - (ctx.bars[i].t + ms) > LATE;
-      if (x) await add({ type: 'close', sym, tf, bar: x.bar, t: x.t, price: x.price, r: x.r, right: x.right });
-      if (o) await add({ type: 'open', sym, tf, dir: o.dir, bar: o.bar, t: o.t, entry: o.entry, stop: o.stop0, target: o.target, level: o.level, close: o.close, ma: o.ma, late });
+      if (x) await add({ rule, type: 'close', sym, tf, bar: x.bar, t: x.t, price: x.price, r: x.r, right: x.right });
+      if (o) await put(o, late);
     }
     status.done[key] = ctx.bars[last].t;
     status.view[key] = pos ? { call: pos.dir > 0 ? '开多' : '开空', stop: pos.stop } : { call: '观望', next: waiting(ctx, last) };
