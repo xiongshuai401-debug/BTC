@@ -2180,7 +2180,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   var lastClosed = (bars, ms, now) => bars.findLastIndex((b, i) => b.t + ms <= now && bars[i + 1]);
 
   // js/backtest.js
-  var FRAMES = { "4h": [203, 0.355, 0.363, 0.17], "1d": [44, 0.568, 0.709, 0.046], "1h": [767, 0.27, 0.05, 0.337], "15m": [3051, 0.239, -0.259, 1] };
+  var FRAMES = { "4h": [203, 0.355, 0.363, 0.209], "1d": [44, 0.568, 0.709, 0.085], "1h": [767, 0.27, 0.05, 0.371], "15m": [3051, 0.239, -0.259, 1] };
+  var DEEPEST = { "BTC|4h": [0.148, 0.16], "BTC|1d": [0.056, 0.125], "ETH|4h": [0.118, 0.113], "ETH|1d": [0.055, 0.087] };
   var TRADES = {
     "BTC|4h": [
       [1520208e6, 15202224e5, 1, 11558.47, 11048.58, 14107.92, 11565, 8756.49, 15203232e5, 11048.58, -1.044, 0],
@@ -3154,11 +3155,11 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
             ["胜率", pct(a.win), pct(b.win)],
             ["准确率", pct(a.right), pct(b.right)],
             ["平均每次", share(a.avg), share(b.avg)],
-            ["最大回撤", pct(a.dd, 1), pct(b.dd, 1)],
+            ["最大回撤", ...DEEPEST[`${sym2}|${tf2}`].map((v) => pct(v, 1))],
             ["最长连亏", `${a.worst} 次`, `${b.worst} 次`],
             ["信号次数", `${a.n} 次`, `${b.n} 次`]
           ]),
-          el("p", "s-fine", "1 份等于碰到开仓时止损会亏的钱。胜率是扣掉成本后真赚钱的比例；准确率是先朝判断方向走出 1 份，而不是先碰止损的比例。做空的资金费没有算进去。过去有效，不保证以后有效。")
+          el("p", "s-fine", "1 份等于碰到开仓时止损会亏的钱。最大回撤包含拿着时的浮亏。胜率是扣掉成本后真赚钱的比例；准确率是先朝判断方向走出 1 份，而不是先碰止损的比例。做空的资金费没有算进去。过去有效，不保证以后有效。")
         );
       } else if (symbolOf(sym2).stock) out.push(el("p", "s-note", `${sym2} 代币上市才几个月，历史太短，回测出来的数字没有意义，所以不显示。`));
       out.push(
@@ -3243,7 +3244,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
             ["准确率", pct(done.right)],
             ["胜率", pct(done.win)],
             ["总盈亏", percent(done.ret * 100), tone(done.ret)],
-            ["最大回撤", pct(done.dd, 1)]
+            ["最大回撤（已结束的）", pct(done.dd, 1)]
           ] : [],
           ["信号次数", done.n + open ? `${done.n + open} 次，${open} 次还在进行` : "还没有新信号"],
           ["规则体检", health],
