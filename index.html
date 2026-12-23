@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>six 666</title>
+<meta name="description" content="BTC、ETH 与美股代币的实时行情">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="six 666">
+<meta name="format-detection" content="telephone=no">
+<style>html{background:#fff}</style>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNmZmYiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMwYjBiMGQiIHN0cm9rZS13aWR0aD0iNiI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzOSIgcj0iMTEiLz48cGF0aCBkPSJNMjEuNSAzNkMyMyAyNSAyOCAxNyAzOCAxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPgo=" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<style>@font-face {
+  font-family: "Six Plex";
+  src: url("data:font/woff2;base64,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") format("woff2");
+  font-weight: 400 600;
+  font-display: block;
+  unicode-range: U+20-7E, U+B7, U+2013-2014, U+2212;
+}
+
+:root {
+  --bg: #fff;
+  --surface: #f6f6f8;
+  --raised: #ededf0;
+  --bone: #efeff2;
+  --ink: #0b0b0d;
+  --ink-2: #6a6a71;
+  --ink-3: #70707a;
+  --up: #067f54;
+  --down: #d6293f;
+
+  /* 间距只用 4 的倍数，圆角只有两档 */
+  --gutter: 16px;
+  --r: 8px;
+  --r-lg: 16px;
+
+  --fast: 150ms;
+  --base: 220ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+ul { list-style: none; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { background: var(--bg); color-scheme: light; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 14px/20px "Six Plex", -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+[hidden] { display: none !important; }
+b, h1, h2, h3 { font-weight: 600; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button:focus-visible, canvas:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: var(--r); }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+
+.app { display: flex; flex-direction: column; min-height: 100svh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+
+/* ---------- 顶栏 ---------- */
+.head { display: grid; grid-template: 44px 44px / auto 1fr; grid-template-areas: "brand fresh" "wire wire"; align-items: center; padding: 0 var(--gutter); flex: none; }
+.brand { grid-area: brand; font-size: 17px; line-height: 24px; letter-spacing: -.01em; }
+.fresh { grid-area: fresh; display: flex; justify-content: flex-end; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.fresh-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); transition: background var(--base); }
+.fresh.live .fresh-dot { background: var(--ink); }
+
+/* 新闻和事件：一次一条，向上翻页 */
+.wire { grid-area: wire; display: flex; align-items: center; width: 100%; min-width: 0; height: 44px; text-align: left; transition: opacity var(--base); }
+.wire:active { opacity: .5; transition-duration: 0s; }
+.w-view { position: relative; flex: 1; min-width: 0; height: 20px; overflow: hidden; }
+.w-item { position: absolute; inset: 0; display: flex; gap: 8px; font-size: 13px; line-height: 20px; white-space: nowrap; }
+.w-item b { flex: none; font-weight: 500; color: var(--ink-2); }
+.w-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.w-item svg { flex: none; width: 18px; height: 18px; margin: 1px -5px 0 -4px; color: var(--ink-2); }
+
+/* ---------- 标的切换 ---------- */
+.watch { position: relative; display: flex; min-height: 56px; flex: none; overflow-x: auto; scrollbar-width: none; padding: 0 calc(var(--gutter) - 12px); scroll-padding: 0 48px; overscroll-behavior-x: contain; }
+.watch::-webkit-scrollbar { display: none; }
+.sym { position: relative; z-index: 1; flex: none; display: grid; grid-template: 20px 20px / auto 1fr; column-gap: 6px; align-items: center; width: 116px; height: 56px; padding: 8px 12px; text-align: left; color: var(--ink-2); transition: color var(--fast), opacity var(--base); }
+.sym:active { opacity: .5; transition-duration: 0s; }
+.sym[aria-current="true"] { color: var(--ink); }
+.sym .id { font-size: 13px; line-height: 20px; font-weight: 600; }
+.sym .ch { font-size: 11px; line-height: 20px; font-weight: 500; }
+.sym .px { grid-area: 2 / 1 / 3 / 3; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); }
+.sym .nm { display: none; }
+.watch .mark { position: absolute; left: 0; bottom: 0; height: 2px; width: 20px; border-radius: 1px; background: var(--ink); transform: translateX(calc(var(--x, 0) * 1px + 12px)); transition: transform var(--base) var(--ease); }
+
+/* ---------- 价格 ---------- */
+.quote { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 16px var(--gutter) 8px; flex: none; transition: opacity var(--base); }
+.quote.stale { opacity: .5; }
+.q-name { min-height: 16px; font-size: 13px; line-height: 16px; color: var(--ink-2); display: flex; gap: 8px; }
+.q-price { margin: 4px 0; font-size: 38px; line-height: 44px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+.q-price span { display: inline-block; }
+.q-chg { display: flex; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; }
+.q-tag { color: var(--ink-2); font-weight: 400; }
+.q-stats { display: grid; gap: 4px; font-size: 12px; line-height: 16px; padding-bottom: 2px; }
+.q-stats div { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.q-stats dt { color: var(--ink-2); }
+.q-stats dd { font-weight: 500; text-align: right; }
+
+/* 骨架：占位文字透明，尺寸和真实内容一致，数据到了不会跳 */
+.sk .q-price span, .sk .q-chg span, .sk .q-stats dd, .sym.sk .ch, .sym.sk .px { color: transparent !important; background: var(--bone); border-radius: 4px; animation: breathe 1.4s ease-in-out infinite; }
+.sk .q-price span { line-height: 36px; margin: 4px 0; }
+.sym.sk .ch { width: 36px; height: 12px; }
+.sym.sk .px { width: 64px; height: 14px; }
+.bones { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 6px; padding: 64px 80px 32px var(--gutter); opacity: 0; visibility: hidden; transition: opacity var(--fast), visibility 0s var(--fast); pointer-events: none; }
+.bones i { flex: 1; background: var(--bone); border-radius: 2px; }
+.loading .bones { opacity: 1; visibility: visible; transition: opacity var(--fast) 80ms, visibility 0s; animation: breathe 1.4s ease-in-out infinite; }
+/* 确定拿不到数据时停止闪动，不假装还在加载 */
+.app:has(.empty:not([hidden])) .sk * { animation: none; }
+@keyframes breathe { 50% { opacity: .5; } }
+
+/* ---------- 周期 ---------- */
+.frames { position: relative; display: flex; min-height: 44px; flex: none; margin: 0 var(--gutter); isolation: isolate; }
+.frames button { flex: 1; height: 44px; font-size: 13px; font-weight: 500; color: var(--ink-2); transition: color var(--fast), opacity var(--base); }
+.frames button:active { opacity: .5; transition-duration: 0s; }
+.frames button[aria-pressed="true"] { color: var(--ink); }
+.frames .mark { position: absolute; z-index: -1; top: 6px; left: 0; height: 32px; width: 25%; border-radius: var(--r); background: var(--raised); transform: translateX(calc(var(--i, 2) * 100%)); transition: transform var(--base) var(--ease); }
+.still .mark { transition: none !important; }
+
+/* ---------- 图表 ---------- */
+.chart { position: relative; flex: 1 0 auto; height: clamp(340px, 54svh, 620px); overflow: hidden; }
+.cv, .cv-ghost { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cv { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
+.cv.grabbing { cursor: grabbing; }
+.cv-ghost { opacity: 0; pointer-events: none; }
+.legend { position: absolute; top: 8px; left: var(--gutter); right: var(--gutter); font-size: 11px; line-height: 16px; color: var(--ink-2); pointer-events: none; opacity: 0; transition: opacity var(--fast); }
+.has-data .legend { opacity: 1; }
+.legend b { font-weight: 500; }
+.legend p { display: flex; gap: 12px; white-space: nowrap; }
+.legend .ma-a { color: #2c2c30; }
+.legend .ma-b { color: #76767c; }
+.lg-ohlc { display: none; }
+.lg-ohlc b { color: var(--ink); }
+.lg-chg { font-weight: 500; }
+.inspecting .lg-ohlc { display: block; }
+.inspecting .lg-ma { display: none; }
+
+.latest { position: absolute; bottom: 20%; width: 44px; height: 44px; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateX(4px); transition: opacity var(--fast), transform var(--fast) var(--ease), visibility 0s var(--fast); }
+.latest span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--r); background: var(--raised); transition: opacity var(--base); }
+.latest svg { width: 18px; height: 18px; }
+.latest.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.latest:active span { opacity: .5; transition-duration: 0s; }
+
+/* 占用图例那一行，不遮住任何一根 K 线 */
+.pill { position: absolute; top: 4px; left: var(--gutter); display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--r); background: var(--raised); font-size: 13px; line-height: 20px; font-weight: 500; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(-4px); transition: opacity var(--fast), transform var(--fast) var(--ease); }
+.pill.on { opacity: 1; transform: none; }
+.chart:has(.pill.on) .legend { opacity: 0; }
+.chart.inspecting .pill { opacity: 0; }
+.chart.inspecting .legend { opacity: 1 !important; }
+.pill.done .spin { display: none; }
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 1.6px solid var(--ink-3); border-top-color: var(--ink); animation: spin .8s linear infinite; }
+.pill:not(.on) .spin { animation-play-state: paused; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 32px; text-align: center; background: var(--bg); }
+.empty h2 { font-size: 16px; line-height: 24px; }
+.empty p { color: var(--ink-2); max-width: 280px; text-wrap: balance; }
+.btn { height: 44px; margin-top: 12px; padding: 0 24px; border-radius: var(--r); background: var(--ink); color: var(--bg); font-weight: 600; transition: opacity var(--base); }
+.btn:active { opacity: .6; transition-duration: 0s; }
+
+/* ---------- 判断卡片 ---------- */
+.card { flex: none; margin: 16px var(--gutter) 0; padding: 4px 16px 16px; border-radius: var(--r-lg); background: var(--surface); }
+.c-top { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+.c-top h2 { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.more { display: flex; align-items: center; height: 44px; margin-right: -4px; padding-left: 16px; font-size: 13px; color: var(--ink-2); transition: opacity var(--base); }
+.more svg { width: 18px; height: 18px; }
+.more:active { opacity: .5; transition-duration: 0s; }
+.c-call { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--ink-2); }
+.c-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+.c-levels dt { font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.c-levels dd { margin-top: 4px; font-size: 16px; line-height: 24px; font-weight: 500; }
+.c-why { color: var(--ink-2); }
+
+.foot { flex: none; padding: 24px var(--gutter); font-size: 12px; line-height: 16px; color: var(--ink-3); text-align: center; }
+
+/* ---------- 底部弹层 ---------- */
+.sheet-wrap { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center; }
+.scrim { position: absolute; inset: 0; background: rgb(11 11 13 / .4); opacity: 0; transition: opacity var(--base); }
+.sheet { position: relative; width: 100%; max-width: 520px; max-height: 84svh; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom); border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--bg); transform: translateY(100%); transition: transform var(--base) var(--ease); will-change: transform; outline: none; }
+.open .scrim { opacity: 1; }
+.open .sheet { transform: translateY(var(--drag, 0px)); }
+.dragging .sheet, .dragging .scrim { transition: none; }
+.s-grip { flex: none; width: 36px; height: 4px; margin: 8px auto 0; border-radius: 2px; background: #d2d2d8; }
+.s-head { flex: none; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 4px 0 16px; touch-action: none; }
+.s-head h2 { font-size: 17px; line-height: 24px; }
+.s-close { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink-2); transition: opacity var(--base); }
+.s-close:active { opacity: .5; transition-duration: 0s; }
+.s-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 32px; }
+.s-body h3 { margin: 16px 0 4px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--ink-2); }
+.s-body h3:first-child { margin-top: 4px; }
+.s-note { text-wrap: pretty; }
+.s-rows + .s-note { margin-top: 12px; color: var(--ink-2); font-size: 13px; }
+.s-rows div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.s-rows dt { color: var(--ink-2); flex: none; }
+.s-rows dd { text-align: right; font-weight: 500; }
+
+/* 新闻和事件列表 */
+.n-events li { display: grid; grid-template-columns: 88px 1fr; column-gap: 12px; padding: 10px 0; }
+.n-when { font-weight: 500; }
+.n-when small { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-2); }
+.n-events h4, .n-t { font-size: 14px; line-height: 20px; font-weight: 500; }
+.n-events p, .n-m { font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; }
+.n-events p { margin-top: 2px; }
+.n-news a { display: block; min-height: 44px; padding: 10px 0; color: inherit; text-decoration: none; transition: opacity var(--base); }
+.n-news a:active { opacity: .5; transition-duration: 0s; }
+.n-news a:focus-visible { outline: 2px solid var(--ink); border-radius: var(--r); }
+.n-m { display: block; margin-top: 2px; }
+.n-t { display: block; }
+.n-none { padding: 10px 0; }
+.n-foot { margin-top: 16px; font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; }
+
+/* ---------- 窄屏手机 ---------- */
+@media (max-width: 374px) {
+  .quote { gap: 12px; }
+  .q-price { font-size: 32px; }
+  .q-chg { font-size: 13px; }
+  .q-stats { font-size: 11px; }
+  .q-stats div { gap: 8px; }
+}
+
+/* ---------- 平板 ---------- */
+@media (min-width: 600px) {
+  :root { --gutter: 24px; }
+  .frames { width: 360px; }
+  .q-stats { grid-auto-flow: column; gap: 32px; }
+  .q-stats div { display: block; }
+  .q-stats dd { margin-top: 4px; text-align: left; font-size: 14px; }
+}
+
+/* ---------- 电脑：左边图表，右边自选和判断 ---------- */
+@media (min-width: 1024px) {
+  .app {
+    display: grid;
+    height: 100svh;
+    min-height: 640px;
+    grid-template: 56px auto 44px minmax(0, 1fr) auto auto / minmax(0, 1fr) 352px;
+    column-gap: 8px;
+    grid-template-areas: "head head" "quote watch" "frames watch" "chart watch" "chart card" "chart foot";
+  }
+  .head { grid-area: head; grid-template: 56px / auto minmax(0, 1fr) 328px; grid-template-areas: "brand wire fresh"; column-gap: 32px; }
+  .brand { font-size: 18px; }
+  .wire { max-width: 640px; }
+  .w-item span { flex: 0 1 auto; }
+  .quote { grid-area: quote; justify-content: flex-start; gap: 64px; padding-top: 8px; padding-bottom: 12px; }
+  .q-price { font-size: 44px; line-height: 48px; }
+  .frames { grid-area: frames; width: 320px; }
+  .chart { grid-area: chart; height: auto; margin-bottom: 8px; }
+  .card { grid-area: card; margin: 16px var(--gutter) 0 0; }
+  .foot { grid-area: foot; padding: 16px 0; margin-right: var(--gutter); }
+
+  .watch { grid-area: watch; flex-direction: column; overflow: hidden auto; padding: 0; margin-right: var(--gutter); min-height: 0; }
+  .sym { grid-template: 20px 16px / 1fr auto; gap: 2px 8px; width: 100%; height: 54px; padding: 8px 16px; color: var(--ink); border-radius: var(--r); }
+  .sym .id { grid-area: 1 / 1; font-size: 14px; }
+  .sym .nm { display: block; grid-area: 2 / 1; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+  .sym .px { grid-area: 1 / 2; font-weight: 500; text-align: right; }
+  .sym .ch { grid-area: 2 / 2; font-size: 12px; line-height: 16px; text-align: right; }
+  .sym.sk .px, .sym.sk .ch { margin-left: auto; }
+  .watch .mark { width: 100%; height: 54px; border-radius: var(--r); background: var(--surface); transform: translateY(calc(var(--y, 0) * 1px)); top: 0; bottom: auto; }
+}
+@media (hover: hover) {
+  .sym:hover, .frames button:hover, .more:hover, .s-close:hover, .wire:hover svg { color: var(--ink); }
+  .n-news a:hover .n-t { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="head">
+    <h1 class="brand">six 666</h1>
+    <button class="wire" id="wire" type="button" aria-haspopup="dialog" aria-label="重要新闻和事件">
+      <span class="w-view" id="wireView"></span>
+    </button>
+    <div class="fresh" id="fresh">
+      <span class="fresh-dot" aria-hidden="true"></span><span id="freshText">正在连接</span>
+    </div>
+  </header>
+
+  <nav class="watch" id="watch" aria-label="切换标的"></nav>
+
+  <section class="quote sk" id="quote" aria-label="当前价格">
+    <div class="q-main">
+      <p class="q-name"><span id="qPair"></span><span class="q-cn" id="qName"></span></p>
+      <p class="q-price" id="qPrice" aria-hidden="true"><span>00,000.00</span></p>
+      <p class="q-chg"><span id="qChg">+0,000.00</span><span id="qPct">+0.00%</span><span class="q-tag">24h</span></p>
+    </div>
+    <dl class="q-stats">
+      <div><dt>24h 高</dt><dd id="qHigh">00,000.00</dd></div>
+      <div><dt>24h 低</dt><dd id="qLow">00,000.00</dd></div>
+      <div><dt>24h 额</dt><dd id="qVol">00.00亿</dd></div>
+    </dl>
+  </section>
+
+  <div class="frames" id="frames" role="group" aria-label="K 线周期"></div>
+
+  <section class="chart" id="chart" aria-label="K 线图">
+    <canvas class="cv" tabindex="0" role="img" aria-label="K 线图。左右方向键移动，加减号缩放，End 回到最新"></canvas>
+    <canvas class="cv-ghost" aria-hidden="true"></canvas>
+    <div class="legend" aria-hidden="true">
+      <p class="lg-ma"><span class="ma-a">MA20 <b class="lg-a"></b></span><span class="ma-b">MA60 <b class="lg-b"></b></span></p>
+      <div class="lg-ohlc">
+        <p><b class="lg-time"></b><span class="lg-chg"></span></p>
+        <p><span>开 <b class="lg-o"></b></span><span>高 <b class="lg-h"></b></span><span>低 <b class="lg-l"></b></span><span>收 <b class="lg-c"></b></span></p>
+      </div>
+    </div>
+    <div class="bones" aria-hidden="true"></div>
+    <div class="empty" id="empty" hidden>
+      <h2 id="emptyTitle"></h2>
+      <p id="emptyText"></p>
+      <button class="btn" id="retry" type="button">重新连接</button>
+    </div>
+    <div class="pill" id="pill" role="status"><span class="spin" aria-hidden="true"></span><span id="pillText"></span></div>
+    <button class="latest" type="button" aria-label="回到最新" tabindex="-1">
+      <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l5 5-5 5M14.5 5v10"/></svg></span>
+    </button>
+  </section>
+
+  <section class="card" id="card" aria-label="判断">
+    <div class="c-top">
+      <h2>判断</h2>
+      <button class="more" id="more" type="button" aria-haspopup="dialog">查看详情<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+    </div>
+    <p class="c-call" id="cCall">尚未启用</p>
+    <dl class="c-levels">
+      <div><dt>参考点位</dt><dd id="cEntry">—</dd></div>
+      <div><dt>止损位</dt><dd id="cStop">—</dd></div>
+      <div><dt>目标位</dt><dd id="cTarget">—</dd></div>
+    </dl>
+    <p class="c-why" id="cWhy">信号规则还没有接入，所以现在不给任何方向。</p>
+  </section>
+
+  <footer class="foot">仅供参考，不构成投资建议</footer>
+</div>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <div class="s-grip" aria-hidden="true"></div>
+    <div class="s-head">
+      <h2 id="sheetTitle">详情</h2>
+      <button class="s-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    </div>
+    <div class="s-body">
+      <h3>回测</h3>
+      <p class="s-note">还没有结果。信号规则接入后，胜率、总盈亏、最大回撤和信号次数会如实显示在这里。</p>
+      <h3>数据</h3>
+      <dl class="s-rows" id="sRows"></dl>
+      <p class="s-note" id="sStock" hidden>这是股票代币的价格，不是股票本身的价格。代币全天可以交易，美股休市时两者可能有差距。</p>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="news" hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="newsTitle" tabindex="-1">
+    <div class="s-grip" aria-hidden="true"></div>
+    <div class="s-head">
+      <h2 id="newsTitle">新闻和事件</h2>
+      <button class="s-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    </div>
+    <div class="s-body">
+      <h3>会影响价格的事件</h3>
+      <ul class="n-events" id="nEvents"></ul>
+      <h3>重要新闻</h3>
+      <ul class="n-news" id="nNews"></ul>
+      <p class="n-foot" id="nFoot"></p>
+    </div>
+  </div>
+</div>
+
+<script>(() => {
+  // js/config.js
+  var SYMBOLS = [
+    { id: "BTC", name: "比特币", binance: "BTCUSDT", okx: "BTC-USDT", bybit: "BTCUSDT", gate: "BTC_USDT" },
+    { id: "ETH", name: "以太坊", binance: "ETHUSDT", okx: "ETH-USDT", bybit: "ETHUSDT", gate: "ETH_USDT" },
+    { id: "TSLA", name: "特斯拉", stock: true, binance: "TSLABUSDT", okx: "XTSLA-USDT", bybit: "TSLAXUSDT", gate: "TSLAX_USDT" },
+    { id: "NVDA", name: "英伟达", stock: true, binance: "NVDABUSDT", okx: "XNVDA-USDT", bybit: "NVDAXUSDT", gate: "NVDAX_USDT" },
+    { id: "AAPL", name: "苹果", stock: true, binance: "AAPLBUSDT", okx: "XAAPL-USDT", bybit: "AAPLXUSDT", gate: "AAPLX_USDT" },
+    { id: "GOOGL", name: "谷歌", stock: true, binance: "GOOGLBUSDT", okx: "XGOOGL-USDT", bybit: "GOOGLXUSDT", gate: "GOOGLX_USDT" },
+    { id: "MSFT", name: "微软", stock: true, binance: "MSFTBUSDT", okx: "XMSFT-USDT", bybit: "MSFTXUSDT" },
+    { id: "AMZN", name: "亚马逊", stock: true, binance: "AMZNBUSDT", okx: "XAMZN-USDT", bybit: "AMZNXUSDT", gate: "AMZNX_USDT" },
+    { id: "META", name: "Meta", stock: true, binance: "METABUSDT", okx: "XMETA-USDT", bybit: "METAXUSDT", gate: "METAX_USDT" },
+    { id: "COIN", name: "Coinbase", stock: true, binance: "COINBUSDT", okx: "XCOIN-USDT", bybit: "COINXUSDT", gate: "COINX_USDT" }
+  ];
+  var TIMEFRAMES = [
+    { id: "15m", label: "15分钟", ms: 9e5 },
+    { id: "1h", label: "1小时", ms: 36e5 },
+    { id: "4h", label: "4小时", ms: 144e5 },
+    { id: "1d", label: "1天", ms: 864e5 }
+  ];
+  var DP = 2;
+  var DEFAULTS = { sym: "BTC", tf: "4h" };
+  var symbolOf = (id) => SYMBOLS.find((s) => s.id === id) || SYMBOLS[0];
+  var frameOf = (id) => TIMEFRAMES.find((t) => t.id === id) || TIMEFRAMES[2];
+
+  // js/venues.js
+  async function getJSON(url, signal) {
+    const r = await fetch(url, { signal, cache: "no-store" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  }
+  var row = (r) => ({ t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] });
+  function safe(text) {
+    try {
+      return JSON.parse(text);
+    } catch {
+      return null;
+    }
+  }
+  function chunk(list, n) {
+    const out = [];
+    for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n));
+    return out;
+  }
+  var msgId = 0;
+  var binance = (id, rest, ws) => ({
+    id,
+    src: "binance",
+    label: "Binance",
+    inst: (s) => s.binance,
+    async candles(inst, tf2, { end, limit = 500, signal }) {
+      const q = new URLSearchParams({ symbol: inst, interval: tf2, limit });
+      if (end) q.set("endTime", end);
+      return (await getJSON(`${rest}/api/v3/klines?${q}`, signal)).map(row);
+    },
+    async tickers(insts, signal) {
+      const list = encodeURIComponent(JSON.stringify(insts));
+      const rows2 = await getJSON(`${rest}/api/v3/ticker/24hr?type=MINI&symbols=${list}`, signal);
+      return rows2.map((r) => ({
+        type: "ticker",
+        inst: r.symbol,
+        ts: r.closeTime,
+        last: +r.lastPrice,
+        open: +r.openPrice,
+        high: +r.highPrice,
+        low: +r.lowPrice,
+        vol: +r.quoteVolume
+      }));
+    },
+    sockets: [{
+      url: `${ws}/stream`,
+      ping: () => JSON.stringify({ method: "LIST_SUBSCRIPTIONS", id: ++msgId }),
+      topics: ({ insts, inst, tf: tf2 }) => [
+        ...insts.map((i) => `${i.toLowerCase()}@miniTicker`),
+        ...inst ? [`${inst.toLowerCase()}@kline_${tf2}`, `${inst.toLowerCase()}@aggTrade`] : []
+      ],
+      encode: (op, topics) => [JSON.stringify({ method: op === "sub" ? "SUBSCRIBE" : "UNSUBSCRIBE", params: topics, id: ++msgId })],
+      parse(text) {
+        const d = safe(text)?.data;
+        if (!d) return [];
+        if (d.e === "24hrMiniTicker") {
+          return [{ type: "ticker", inst: d.s, ts: d.E, last: +d.c, open: +d.o, high: +d.h, low: +d.l, vol: +d.q }];
+        }
+        if (d.e === "aggTrade") return [{ type: "trade", inst: d.s, ts: d.T, price: +d.p }];
+        if (d.e === "kline") {
+          const k = d.k;
+          return [{ type: "candle", inst: d.s, tf: k.i, ts: d.E, candle: { t: k.t, o: +k.o, h: +k.h, l: +k.l, c: +k.c, v: +k.v } }];
+        }
+        return [];
+      }
+    }]
+  });
+  var OKX_TF = { "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1Dutc" };
+  var OKX_BACK = Object.fromEntries(Object.entries(OKX_TF).map(([a, b]) => [`candle${b}`, a]));
+  var okxTicker = (d) => ({
+    type: "ticker",
+    inst: d.instId,
+    ts: +d.ts,
+    last: +d.last,
+    open: +d.open24h,
+    high: +d.high24h,
+    low: +d.low24h,
+    vol: +d.volCcy24h
+  });
+  var okxSocket = (path, topics) => ({
+    url: `wss://ws.okx.com/ws/v5/${path}`,
+    ping: () => "ping",
+    topics,
+    encode: (op, list) => [JSON.stringify({
+      op: op === "sub" ? "subscribe" : "unsubscribe",
+      args: list.map((t) => {
+        const [channel, instId] = t.split("|");
+        return { channel, instId };
+      })
+    })],
+    parse(text) {
+      const m = safe(text);
+      if (!m?.data) return [];
+      const { channel, instId } = m.arg;
+      if (channel === "tickers") return m.data.map(okxTicker);
+      if (channel === "trades") return m.data.map((d) => ({ type: "trade", inst: instId, ts: +d.ts, price: +d.px }));
+      if (OKX_BACK[channel]) {
+        return m.data.map((d) => ({ type: "candle", inst: instId, tf: OKX_BACK[channel], ts: 0, candle: row(d) }));
+      }
+      return [];
+    }
+  });
+  var okx = {
+    id: "okx",
+    src: "okx",
+    label: "OKX",
+    inst: (s) => s.okx,
+    async candles(inst, tf2, { end, limit = 300, signal }) {
+      const q = new URLSearchParams({ instId: inst, bar: OKX_TF[tf2], limit: Math.min(limit, 300) });
+      if (end) q.set("after", end + 1);
+      const r = await getJSON(`https://www.okx.com/api/v5/market/${end ? "history-candles" : "candles"}?${q}`, signal);
+      if (r.code !== "0") throw new Error(`OKX ${r.code}`);
+      return r.data.map(row).reverse();
+    },
+    async tickers(insts, signal) {
+      const r = await getJSON("https://www.okx.com/api/v5/market/tickers?instType=SPOT", signal);
+      if (r.code !== "0") throw new Error(`OKX ${r.code}`);
+      return r.data.filter((d) => insts.includes(d.instId)).map(okxTicker);
+    },
+    sockets: [
+      okxSocket("public", ({ insts, inst }) => [...insts.map((i) => `tickers|${i}`), ...inst ? [`trades|${inst}`] : []]),
+      okxSocket("business", ({ inst, tf: tf2 }) => inst ? [`candle${OKX_TF[tf2]}|${inst}`] : [])
+    ]
+  };
+  var BYBIT_TF = { "15m": "15", "1h": "60", "4h": "240", "1d": "D" };
+  var BYBIT_BACK = Object.fromEntries(Object.entries(BYBIT_TF).map(([a, b]) => [b, a]));
+  var bybitTicker = (d, ts) => ({
+    type: "ticker",
+    inst: d.symbol,
+    ts,
+    last: +d.lastPrice,
+    open: +d.prevPrice24h,
+    high: +d.highPrice24h,
+    low: +d.lowPrice24h,
+    vol: +d.turnover24h
+  });
+  var bybit = {
+    id: "bybit",
+    src: "bybit",
+    label: "Bybit",
+    inst: (s) => s.bybit,
+    async candles(inst, tf2, { end, limit = 500, signal }) {
+      const q = new URLSearchParams({ category: "spot", symbol: inst, interval: BYBIT_TF[tf2], limit });
+      if (end) q.set("end", end);
+      const r = await getJSON(`https://api.bybit.com/v5/market/kline?${q}`, signal);
+      if (r.retCode !== 0) throw new Error(`Bybit ${r.retCode}`);
+      return r.result.list.map(row).reverse();
+    },
+    async tickers(insts, signal) {
+      const r = await getJSON("https://api.bybit.com/v5/market/tickers?category=spot", signal);
+      if (r.retCode !== 0) throw new Error(`Bybit ${r.retCode}`);
+      return r.result.list.filter((d) => insts.includes(d.symbol)).map((d) => bybitTicker(d, r.time));
+    },
+    sockets: [{
+      url: "wss://stream.bybit.com/v5/public/spot",
+      ping: () => '{"op":"ping"}',
+      topics: ({ insts, inst, tf: tf2 }) => [
+        ...insts.map((i) => `tickers.${i}`),
+        ...inst ? [`kline.${BYBIT_TF[tf2]}.${inst}`, `publicTrade.${inst}`] : []
+      ],
+      // 现货每次最多订阅 10 个主题
+      encode: (op, topics) => chunk(topics, 10).map((args) => JSON.stringify({ op: op === "sub" ? "subscribe" : "unsubscribe", args })),
+      parse(text) {
+        const m = safe(text);
+        if (!m?.topic) return [];
+        const [kind, a, b] = m.topic.split(".");
+        if (kind === "tickers") return [bybitTicker(m.data, m.ts)];
+        if (kind === "publicTrade") return m.data.map((d) => ({ type: "trade", inst: d.s, ts: d.T, price: +d.p }));
+        if (kind === "kline") {
+          return m.data.map((d) => ({
+            type: "candle",
+            inst: b,
+            tf: BYBIT_BACK[a],
+            ts: m.ts,
+            candle: { t: d.start, o: +d.open, h: +d.high, l: +d.low, c: +d.close, v: +d.volume }
+          }));
+        }
+        return [];
+      }
+    }]
+  };
+  var GATE = "https://api.gateio.ws/api/v4/spot";
+  var gateRow = (r) => ({ t: r[0] * 1e3, o: +r[5], h: +r[3], l: +r[4], c: +r[2], v: +r[6] });
+  var gateTicker = (d, ts) => ({
+    type: "ticker",
+    inst: d.currency_pair,
+    ts,
+    last: +d.last,
+    open: +d.last / (1 + d.change_percentage / 100),
+    high: +d.high_24h,
+    low: +d.low_24h,
+    vol: +d.quote_volume
+  });
+  var gate = {
+    id: "gate",
+    src: "gate",
+    label: "Gate",
+    inst: (s) => s.gate,
+    async candles(inst, tf2, { end, limit = 500, signal }) {
+      const q = new URLSearchParams({ currency_pair: inst, interval: tf2 });
+      if (end) {
+        const to = Math.floor(end / 1e3);
+        const sec = { "15m": 900, "1h": 3600, "4h": 14400, "1d": 86400 }[tf2];
+        q.set("from", to - sec * (limit - 1));
+        q.set("to", to);
+      } else q.set("limit", limit);
+      return (await getJSON(`${GATE}/candlesticks?${q}`, signal)).map(gateRow);
+    },
+    async tickers(insts, signal) {
+      const all = await Promise.all(insts.map((i) => getJSON(`${GATE}/tickers?currency_pair=${i}`, signal)));
+      return all.map(([d]) => gateTicker(d, Date.now()));
+    },
+    sockets: [{
+      url: "wss://api.gateio.ws/ws/v4/",
+      ping: () => JSON.stringify({ time: Math.floor(Date.now() / 1e3), channel: "spot.ping" }),
+      topics: ({ insts, inst, tf: tf2 }) => [
+        ...insts.map((i) => `spot.tickers|${i}`),
+        ...inst ? [`spot.trades|${inst}`, `spot.candlesticks|${tf2}|${inst}`] : []
+      ],
+      encode(op, topics) {
+        const groups = /* @__PURE__ */ new Map();
+        topics.forEach((t) => {
+          const [channel, ...args] = t.split("|");
+          const key = channel === "spot.candlesticks" ? t : channel;
+          groups.set(key, { channel, payload: [...groups.get(key)?.payload || [], ...args] });
+        });
+        return [...groups.values()].map((g) => JSON.stringify({
+          time: Math.floor(Date.now() / 1e3),
+          event: op === "sub" ? "subscribe" : "unsubscribe",
+          ...g
+        }));
+      },
+      parse(text) {
+        const m = safe(text);
+        if (m?.event !== "update") return [];
+        const d = m.result;
+        if (m.channel === "spot.tickers") return [gateTicker(d, m.time_ms)];
+        if (m.channel === "spot.trades") return [{ type: "trade", inst: d.currency_pair, ts: Math.floor(d.create_time_ms), price: +d.price }];
+        if (m.channel === "spot.candlesticks") {
+          const cut = d.n.indexOf("_");
+          return [{
+            type: "candle",
+            inst: d.n.slice(cut + 1),
+            tf: d.n.slice(0, cut),
+            ts: m.time_ms,
+            candle: { t: d.t * 1e3, o: +d.o, h: +d.h, l: +d.l, c: +d.c, v: +d.a }
+          }];
+        }
+        return [];
+      }
+    }]
+  };
+  var VENUES = [
+    binance("binance-data", "https://data-api.binance.vision", "wss://data-stream.binance.vision"),
+    okx,
+    gate,
+    bybit,
+    binance("binance-main", "https://api.binance.com", "wss://stream.binance.com:443")
+  ];
+
+  // js/feed.js
+  var REQUEST_TIMEOUT = 7e3;
+  var OPEN_TIMEOUT = 8e3;
+  var QUIET = 5e3;
+  var DEAD = 11e3;
+  var KEEPALIVE = 18e3;
+  var SYNC_GAP = 600;
+  var STAGGER = 2e3;
+  async function limited(run, ms = REQUEST_TIMEOUT) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ms);
+    try {
+      return await run(ctl.signal);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  var Feed = class {
+    constructor(symbols, emit) {
+      this.symbols = symbols;
+      this.emit = emit;
+      this.index = 0;
+      this.status = "connecting";
+      this.conns = [];
+      this.gen = 0;
+      this.fails = 0;
+      this.venueFails = 0;
+      this.last = 0;
+      this.want = { sym: null, tf: null };
+      this.returnDelay = 12e4;
+      this.report = {};
+    }
+    get venue() {
+      return VENUES[this.index];
+    }
+    start() {
+      window.addEventListener("online", () => this.kick());
+      window.addEventListener("offline", () => this.drop());
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && (this.status !== "live" || Date.now() - this.last > QUIET)) this.kick();
+      });
+      setInterval(() => this.pulse(), 1e3);
+      this.connect();
+    }
+    focus(sym2, tf2) {
+      this.want = { sym: sym2, tf: tf2 };
+      if (this.syncTimer) return;
+      this.syncTimer = setTimeout(() => {
+        this.syncTimer = 0;
+        this.lastSync = Date.now();
+        this.conns.forEach((c) => this.sync(c));
+      }, Math.max(0, (this.lastSync || 0) + SYNC_GAP - Date.now()));
+    }
+    setStatus(s) {
+      if (this.status === s) return;
+      this.status = s;
+      this.emit("status", s);
+    }
+    connect() {
+      clearTimeout(this.timer);
+      this.closeAll();
+      const gen = ++this.gen;
+      const v = this.venue;
+      this.byInst = new Map(this.symbols.filter((s) => v.inst(s)).map((s) => [v.inst(s), s]));
+      this.opened = this.last = this.lastPing = Date.now();
+      this.got = false;
+      this.pinged = false;
+      if (this.status !== "down") this.setStatus("connecting");
+      this.conns = v.sockets.map((spec) => {
+        let ws;
+        try {
+          ws = new WebSocket(spec.url);
+        } catch {
+          setTimeout(() => gen === this.gen && this.drop());
+          return null;
+        }
+        const c = { spec, topics: /* @__PURE__ */ new Set(), ws };
+        c.ws.onopen = () => gen === this.gen && this.sync(c);
+        c.ws.onmessage = (e2) => gen === this.gen && this.receive(spec, e2.data);
+        c.ws.onclose = () => gen === this.gen && this.drop();
+        return c;
+      }).filter(Boolean);
+      limited((signal) => v.tickers([...this.byInst.keys()], signal)).then((rows2) => gen === this.gen && rows2.forEach((ev) => this.forward(ev))).catch(() => {
+      });
+    }
+    receive(spec, data) {
+      this.last = Date.now();
+      this.pinged = false;
+      const events = spec.parse(data);
+      if (!events.length) return;
+      if (!this.got) {
+        this.got = true;
+        this.fails = this.venueFails = 0;
+        this.setStatus("live");
+      }
+      events.forEach((ev) => this.forward(ev));
+    }
+    forward(ev) {
+      const sym2 = this.byInst.get(ev.inst);
+      if (sym2) this.emit(ev.type, { ...ev, sym: sym2.id, src: this.venue.src });
+    }
+    // 只增减有变化的订阅，切换币种不需要重新连接
+    sync(c) {
+      if (c.ws.readyState !== WebSocket.OPEN) return;
+      const sym2 = this.symbols.find((s) => s.id === this.want.sym);
+      const next = new Set(c.spec.topics({
+        insts: [...this.byInst.keys()],
+        inst: sym2 && this.venue.inst(sym2),
+        tf: this.want.tf
+      }));
+      const add = [...next].filter((t) => !c.topics.has(t));
+      const del = [...c.topics].filter((t) => !next.has(t));
+      if (del.length) c.spec.encode("unsub", del).forEach((m) => c.ws.send(m));
+      if (add.length) c.spec.encode("sub", add).forEach((m) => c.ws.send(m));
+      c.topics = next;
+    }
+    drop() {
+      clearTimeout(this.timer);
+      this.gen++;
+      this.closeAll();
+      this.setStatus("down");
+      const offline = navigator.onLine === false;
+      if (!offline) {
+        this.fails++;
+        if (++this.venueFails >= 2) this.moveOn();
+      }
+      const wait = offline ? 5e3 : Math.min(15e3, 500 * 2 ** Math.min(this.fails, 5));
+      this.timer = setTimeout(() => this.connect(), wait);
+    }
+    // 换一家：不按顺序傻等，谁先回应就换到谁
+    moveOn() {
+      this.venueFails = 0;
+      const sym2 = this.symbols[0];
+      const others = [...VENUES.keys()].filter((i) => i !== this.index);
+      this.hedge(others, (v, signal) => v.candles(v.inst(sym2), "1h", { limit: 2, signal })).then(({ i }) => {
+        if (this.status === "live") return;
+        this.use(i);
+        this.connect();
+      }, () => {
+      });
+    }
+    use(i) {
+      if (i === this.index) return;
+      if (this.index === 0) {
+        this.leftAt = Date.now();
+        this.returnDelay = Math.min(36e5, this.returnDelay * 2);
+      }
+      this.index = i;
+      this.venueFails = 0;
+    }
+    kick() {
+      this.fails = 0;
+      this.connect();
+    }
+    pulse() {
+      if (!this.conns.length) return;
+      const now = Date.now();
+      if (!this.got && now - this.opened > OPEN_TIMEOUT) return this.drop();
+      const quiet = now - this.last;
+      if (quiet > DEAD) return this.drop();
+      if (quiet > QUIET && !this.pinged || now - this.lastPing > KEEPALIVE) {
+        this.pinged = true;
+        this.lastPing = now;
+        this.conns.forEach((c) => c.ws.readyState === WebSocket.OPEN && c.spec.ping && c.ws.send(c.spec.ping()));
+      }
+      if (this.index !== 0 && this.status === "live" && now - this.leftAt > this.returnDelay) {
+        this.leftAt = now;
+        limited((s) => VENUES[0].tickers([VENUES[0].inst(this.symbols[0])], s)).then(() => {
+          this.index = 0;
+          this.venueFails = 0;
+          this.connect();
+        }).catch(() => {
+          this.returnDelay = Math.min(36e5, this.returnDelay * 2);
+        });
+      }
+    }
+    closeAll() {
+      this.conns.forEach(({ ws }) => {
+        ws.onopen = ws.onmessage = ws.onclose = null;
+        try {
+          ws.close();
+        } catch {
+        }
+      });
+      this.conns = [];
+    }
+    /**
+     * 抢答：先问第一家，2 秒没回音（或立刻失败）就同时问下一家，谁先答用谁。
+     * 某家被网络拦住时，不必干等它超时；但它的实时推送已经通了，就只是慢，再等等。
+     */
+    hedge(order, run) {
+      return new Promise((resolve, reject) => {
+        let next = 0;
+        let pending = 0;
+        let done = false;
+        let timer = 0;
+        const launch = () => {
+          clearTimeout(timer);
+          if (done) return;
+          if (next >= order.length) {
+            if (!pending) {
+              done = true;
+              reject(new Error("都没有响应"));
+            }
+            return;
+          }
+          const i = order[next++];
+          pending++;
+          let waited = false;
+          const patient = () => {
+            if (!waited && i === this.index && this.status === "live") {
+              waited = true;
+              timer = setTimeout(patient, STAGGER);
+            } else launch();
+          };
+          timer = setTimeout(patient, STAGGER);
+          limited((signal) => run(VENUES[i], signal)).then((value) => {
+            pending--;
+            delete this.report[VENUES[i].label];
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            resolve({ i, value });
+          }, (e2) => {
+            pending--;
+            this.report[VENUES[i].label] = e2.name === "AbortError" ? "超时" : /^HTTP (403|451)/.test(e2.message) ? "不对你所在的地区开放" : "连不上";
+            if (!done) launch();
+          });
+        };
+        launch();
+      });
+    }
+    /** 取 K 线。src 指定时只问同一家的数据。 */
+    async candles(symId, tf2, { end, limit, src } = {}) {
+      const sym2 = this.symbols.find((s) => s.id === symId);
+      const usable = (i2) => VENUES[i2].inst(sym2) && (!src || VENUES[i2].src === src);
+      const order = [this.index, ...VENUES.keys()].filter((v, i2, a) => a.indexOf(v) === i2 && usable(v));
+      if (!order.length) throw new Error("没有可用的接口");
+      const run = async (v, signal) => {
+        const rows2 = await v.candles(v.inst(sym2), tf2, { end, limit, signal });
+        if (!rows2.length && !end) throw new Error("空数据");
+        return rows2;
+      };
+      if (this.status === "live" && usable(this.index)) {
+        for (let k = 0; k < 2; k++) {
+          try {
+            const rows2 = await limited((signal) => run(this.venue, signal));
+            return { src: this.venue.src, rows: rows2 };
+          } catch {
+            await new Promise((r) => setTimeout(r, 300));
+          }
+        }
+      }
+      const { i, value } = await this.hedge(order, run);
+      if (i !== this.index && !src) {
+        this.use(i);
+        this.connect();
+      }
+      return { src: VENUES[i].src, rows: value };
+    }
+  };
+
+  // js/format.js
+  var MINUS = "−";
+  function price(v, dp = 2) {
+    if (!Number.isFinite(v)) return "—";
+    const [i, d] = Math.abs(v).toFixed(dp).split(".");
+    const g = i.replace(/\B(?=(\d{3})+$)/g, ",");
+    return (v < 0 ? MINUS : "") + g + (d ? "." + d : "");
+  }
+  function signed(v, dp = 2) {
+    if (!Number.isFinite(v)) return "—";
+    const zero = Math.abs(v) < 0.5 * 10 ** -dp;
+    return (zero ? "" : v > 0 ? "+" : MINUS) + price(Math.abs(v), dp);
+  }
+  var percent = (v) => Number.isFinite(v) ? signed(v, 2) + "%" : "—";
+  function amount(v) {
+    if (!Number.isFinite(v)) return "—";
+    if (v >= 1e8) return price(v / 1e8, 2) + "亿";
+    if (v >= 1e4) return price(v / 1e4, 1) + "万";
+    return price(v, 0);
+  }
+  var p2 = (n) => String(n).padStart(2, "0");
+  function clock(ts) {
+    const d = new Date(ts);
+    return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+  }
+  function hm(ts) {
+    const d = new Date(ts);
+    return `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+  }
+  function md(ts) {
+    const d = new Date(ts);
+    return `${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  }
+  function ymd(ts) {
+    return `${new Date(ts).getFullYear()}-${md(ts)}`;
+  }
+  function updated(ts) {
+    return new Date(ts).toDateString() === (/* @__PURE__ */ new Date()).toDateString() ? clock(ts) : `${md(ts)} ${clock(ts)}`;
+  }
+  function countdown(ms) {
+    const s = Math.max(0, Math.floor(ms / 1e3));
+    const h = Math.floor(s / 3600);
+    const rest = `${p2(Math.floor(s % 3600 / 60))}:${p2(s % 60)}`;
+    return h ? `${p2(h)}:${rest}` : rest;
+  }
+  function zone() {
+    const m = -(/* @__PURE__ */ new Date()).getTimezoneOffset();
+    const a = Math.abs(m);
+    return `UTC${m < 0 ? MINUS : "+"}${Math.floor(a / 60)}${a % 60 ? ":" + p2(a % 60) : ""}`;
+  }
+
+  // js/chart.js
+  var UP = "#067F54";
+  var DOWN = "#D6293F";
+  var PAPER = "#FFFFFF";
+  var INK = "#0B0B0D";
+  var MUTED = "#6A6A71";
+  var FAINT = "#70707A";
+  var GRID = "#F1F1F4";
+  var RAISED = "#E4E4E9";
+  var FONT = '"Six Plex", -apple-system, "PingFang SC", sans-serif';
+  var AXIS_H = 26;
+  var TOP = 48;
+  var VOL_SHARE = 0.15;
+  var LEAD = 44;
+  var STEP_MIN = 2.2;
+  var STEP_MAX = 40;
+  var LONG_PRESS = 300;
+  var SLOP = 7;
+  var FAST = [20, 60];
+  var H = 36e5;
+  var D = 24 * H;
+  var TIME_STEPS = [H / 4, H / 2, H, 2 * H, 4 * H, 6 * H, 12 * H, D, 2 * D, 4 * D, 8 * D, 16 * D, 32 * D, 64 * D, 128 * D];
+  var clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  var ease = (t) => 1 - (1 - t) ** 3;
+  function sma(cs, n) {
+    const out = new Array(cs.length).fill(NaN);
+    let sum = 0;
+    for (let i = 0; i < cs.length; i++) {
+      sum += cs[i].c;
+      if (i >= n) sum -= cs[i - n].c;
+      if (i >= n - 1) out[i] = sum / n;
+    }
+    return out;
+  }
+  function niceStep(raw, floor) {
+    const p = 10 ** Math.floor(Math.log10(raw));
+    const m = raw / p;
+    return Math.max(floor, (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p);
+  }
+  var Chart = class {
+    constructor(root, { onHistory, now = Date.now } = {}) {
+      this.root = root;
+      this.onHistory = onHistory || (() => {
+      });
+      this.now = now;
+      this.cv = root.querySelector(".cv");
+      this.ghost = root.querySelector(".cv-ghost");
+      this.ctx = this.cv.getContext("2d", { alpha: false });
+      this.legend = {
+        ma: root.querySelector(".lg-ma"),
+        a: root.querySelector(".lg-a"),
+        b: root.querySelector(".lg-b"),
+        ohlc: root.querySelector(".lg-ohlc"),
+        time: root.querySelector(".lg-time"),
+        chg: root.querySelector(".lg-chg"),
+        o: root.querySelector(".lg-o"),
+        h: root.querySelector(".lg-h"),
+        l: root.querySelector(".lg-l"),
+        c: root.querySelector(".lg-c")
+      };
+      this.latest = root.querySelector(".latest");
+      this.cs = [];
+      this.ma = [[], []];
+      this.step = window.matchMedia("(min-width: 1024px)").matches ? 9 : 6.8;
+      this.right = 0;
+      this.scale = null;
+      this.cross = null;
+      this.widths = /* @__PURE__ */ new Map();
+      this.reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      this.last = 0;
+      this.latest.addEventListener("click", () => this.toLatest());
+      new ResizeObserver(() => this.resize()).observe(root);
+      this.bindTouch();
+      this.bindMouse();
+      this.bindKeys();
+      this.resize();
+      setInterval(() => this.cs.length && this.paint(), 1e3);
+    }
+    /* ---------------- 数据 ---------------- */
+    show(cs, { tfMs, dp, label, fade = true }) {
+      if (fade && this.cs.length) this.crossfade();
+      this.cs = cs;
+      this.n = cs.length;
+      this.tfMs = tfMs;
+      this.dp = dp;
+      this.ma = FAST.map((n) => sma(cs, n));
+      this.scale = null;
+      this.cross = null;
+      this.move = null;
+      this.liveC = cs.at(-1)?.c;
+      this.label = label ?? this.liveC;
+      this.right = this.home();
+      this.paint();
+      this.wantHistory();
+    }
+    clear() {
+      if (this.cs.length) this.crossfade();
+      this.cs = [];
+      this.n = 0;
+      this.cross = null;
+      this.move = null;
+      this.paint();
+    }
+    // 实时更新：最后一根变化，或者新开了一根。label 是顶部大字正在显示的价格，两处保持同一个数
+    live(label) {
+      const cs = this.cs;
+      if (!cs.length) return;
+      this.label = label ?? cs.at(-1).c;
+      const added = cs.length - this.n;
+      if (added > 0) {
+        const following = this.right >= this.n - 1;
+        this.n = cs.length;
+        this.ma = FAST.map((n) => sma(cs, n));
+        this.liveC = cs.at(-1).o;
+        if (following && !this.touching) this.glide(this.right + added);
+      } else {
+        const i = cs.length - 1;
+        FAST.forEach((n, k) => {
+          if (i < n - 1) return;
+          let s = 0;
+          for (let j = i - n + 1; j <= i; j++) s += cs[j].c;
+          this.ma[k][i] = s / n;
+        });
+      }
+      this.paint();
+    }
+    // 整段换新（重连后补齐缺口），保持用户正在看的位置
+    replace(cs) {
+      const back = this.n - this.right;
+      this.cs = cs;
+      this.n = cs.length;
+      this.right = this.n - back;
+      this.ma = FAST.map((n) => sma(cs, n));
+      this.paint();
+    }
+    /* ---------------- 视图 ---------------- */
+    get plotW() {
+      return this.w - this.axisW;
+    }
+    home() {
+      return this.n - 1 + LEAD / this.step;
+    }
+    bounds() {
+      const span = this.plotW / this.step;
+      const max = this.n - 1 + span * 0.5;
+      return [Math.min(max, Math.min(this.n - 1 + LEAD / this.step, span * 0.8)), max];
+    }
+    xOf(i) {
+      return this.plotW - (this.right - i) * this.step;
+    }
+    indexAt(x) {
+      return this.right - (this.plotW - x) / this.step;
+    }
+    resize() {
+      const r = this.root.getBoundingClientRect();
+      const dpr = Math.min(3, window.devicePixelRatio || 1);
+      if (!r.width || !r.height) return;
+      if (r.width === this.w && r.height === this.h && dpr === this.dpr) return;
+      this.w = r.width;
+      this.h = r.height;
+      this.dpr = dpr;
+      this.axisW = this.axisW || 64;
+      this.cv.width = Math.round(r.width * dpr);
+      this.cv.height = Math.round(r.height * dpr);
+      this.draw(performance.now());
+    }
+    crossfade() {
+      const g = this.ghost;
+      g.width = this.cv.width;
+      g.height = this.cv.height;
+      g.getContext("2d").drawImage(this.cv, 0, 0);
+      const opt = { duration: this.reduced.matches ? 0 : 200, easing: "ease-out" };
+      g.animate([{ opacity: 1 }, { opacity: 0 }], opt);
+      this.cv.animate([{ opacity: 0 }, { opacity: 1 }], opt);
+    }
+    glide(to, ms = 220) {
+      if (this.reduced.matches) {
+        this.right = to;
+        return this.paint();
+      }
+      this.move = { kind: "glide", from: this.right, to, t0: performance.now(), ms };
+      this.paint();
+    }
+    toLatest() {
+      this.cross = null;
+      const span = this.plotW / this.step;
+      if (this.home() - this.right > span * 1.5) this.right = this.home() - span * 1.5;
+      this.glide(this.home());
+    }
+    zoom(step, x) {
+      const s = clamp(step, STEP_MIN, STEP_MAX);
+      const i = this.indexAt(x);
+      this.step = s;
+      this.right = i + (this.plotW - x) / s;
+      const [lo, hi] = this.bounds();
+      this.right = clamp(this.right, lo, hi);
+      this.wantHistory();
+      this.paint();
+    }
+    wantHistory() {
+      if (this.cs.length && this.indexAt(0) < 80) this.onHistory();
+    }
+    prepended(k) {
+      this.right += k;
+      if (this.move?.kind === "glide") {
+        this.move.from += k;
+        this.move.to += k;
+      }
+      if (this.cross) this.cross.i += k;
+      this.n = this.cs.length;
+      this.ma = FAST.map((n) => sma(this.cs, n));
+      this.paint();
+    }
+    /* ---------------- 手势 ---------------- */
+    local(p) {
+      const r = this.cv.getBoundingClientRect();
+      return { x: p.clientX - r.left, y: p.clientY - r.top };
+    }
+    setCross(p) {
+      if (!this.cs.length) return;
+      const i = clamp(Math.round(this.indexAt(clamp(p.x, 0, this.plotW))), 0, this.n - 1);
+      this.cross = { i, y: clamp(p.y, TOP - 20, this.h - AXIS_H - 1) };
+      this.paint();
+    }
+    // t 用手指事件自带的时间：页面偶尔卡一下，也不会把松手速度算错
+    panStart(x, t) {
+      this.move = null;
+      this.trail = [{ x, t }];
+      this.grab = { x, right: this.right };
+    }
+    panMove(x, t) {
+      const [lo, hi] = this.bounds();
+      let r = this.grab.right - (x - this.grab.x) / this.step;
+      if (r > hi) r = hi + (r - hi) * 0.35;
+      if (r < lo) r = lo + (r - lo) * 0.35;
+      this.right = r;
+      this.trail.push({ x, t });
+      while (this.trail.length > 2 && t - this.trail[0].t > 110) this.trail.shift();
+      this.wantHistory();
+      this.paint();
+    }
+    panEnd(t) {
+      const [lo, hi] = this.bounds();
+      if (this.right > hi || this.right < lo) return this.glide(clamp(this.right, lo, hi));
+      const a = this.trail[0];
+      const b = this.trail.at(-1);
+      const idle = t - b.t;
+      const v = b.t > a.t && idle < 100 ? (b.x - a.x) / (b.t - a.t) : 0;
+      if (Math.abs(v) > 0.08 && !this.reduced.matches) {
+        this.move = { kind: "fling", v: clamp(v, -6, 6) };
+        this.paint();
+      }
+    }
+    bindTouch() {
+      const el2 = this.cv;
+      let mode = null;
+      let start = null;
+      let timer = 0;
+      let pinch = null;
+      const mid = (ts) => {
+        const a = this.local(ts[0]);
+        const b = this.local(ts[1]);
+        return { x: (a.x + b.x) / 2, d: Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)) };
+      };
+      el2.addEventListener("touchstart", (e2) => {
+        if (!this.cs.length) return;
+        clearTimeout(timer);
+        this.touching = true;
+        if (e2.targetTouches.length === 2) {
+          e2.preventDefault();
+          mode = "pinch";
+          this.cross = null;
+          this.move = null;
+          const m = mid(e2.targetTouches);
+          pinch = { d: m.d, step: this.step, i: this.indexAt(m.x) };
+          this.paint();
+          return;
+        }
+        if (e2.targetTouches.length > 2) return;
+        const p = this.local(e2.targetTouches[0]);
+        start = { ...p, moving: !!this.move, had: !!this.cross };
+        this.panStart(p.x, e2.timeStamp);
+        mode = "wait";
+        timer = setTimeout(() => {
+          if (mode !== "wait") return;
+          mode = "cross";
+          navigator.vibrate?.(8);
+          this.setCross(start);
+        }, LONG_PRESS);
+      }, { passive: false });
+      el2.addEventListener("touchmove", (e2) => {
+        if (!mode || mode === "pass") return;
+        if (mode === "pinch") {
+          e2.preventDefault();
+          if (e2.targetTouches.length < 2) return;
+          const m = mid(e2.targetTouches);
+          this.step = clamp(pinch.step * (m.d / pinch.d), STEP_MIN, STEP_MAX);
+          const [lo, hi] = this.bounds();
+          this.right = clamp(pinch.i + (this.plotW - m.x) / this.step, lo, hi);
+          this.wantHistory();
+          this.paint();
+          return;
+        }
+        const p = this.local(e2.targetTouches[0]);
+        if (mode === "wait") {
+          const dx = Math.abs(p.x - start.x);
+          const dy = Math.abs(p.y - start.y);
+          if (Math.max(dx, dy) < SLOP) return;
+          clearTimeout(timer);
+          if (dy > dx) {
+            mode = "pass";
+            return;
+          }
+          mode = "pan";
+          this.cross = null;
+          this.panStart(p.x, e2.timeStamp);
+        }
+        if (e2.cancelable) e2.preventDefault();
+        if (mode === "pan") this.panMove(p.x, e2.timeStamp);
+        if (mode === "cross") this.setCross(p);
+      }, { passive: false });
+      const end = (e2) => {
+        clearTimeout(timer);
+        if (mode === "pinch" && e2.targetTouches.length === 1) {
+          mode = "pan";
+          this.panStart(this.local(e2.targetTouches[0]).x, e2.timeStamp);
+          return;
+        }
+        if (e2.targetTouches.length) return;
+        this.touching = false;
+        if (mode === "pan") this.panEnd(e2.timeStamp);
+        if (mode === "wait" && start.had) {
+          this.cross = null;
+          this.paint();
+        }
+        mode = null;
+      };
+      el2.addEventListener("touchend", (e2) => {
+        if (e2.cancelable) e2.preventDefault();
+        end(e2);
+      }, { passive: false });
+      el2.addEventListener("touchcancel", end);
+      el2.addEventListener("contextmenu", (e2) => e2.preventDefault());
+      el2.addEventListener("gesturestart", (e2) => e2.preventDefault());
+    }
+    bindMouse() {
+      const el2 = this.cv;
+      let down = false;
+      el2.addEventListener("mousedown", (e2) => {
+        if (e2.button || !this.cs.length) return;
+        down = true;
+        this.touching = true;
+        this.panStart(this.local(e2).x, e2.timeStamp);
+        el2.classList.add("grabbing");
+      });
+      window.addEventListener("mousemove", (e2) => {
+        if (down) {
+          this.cross = null;
+          this.panMove(this.local(e2).x, e2.timeStamp);
+        } else if (e2.target === el2) this.setCross(this.local(e2));
+      });
+      window.addEventListener("mouseup", (e2) => {
+        if (!down) return;
+        down = this.touching = false;
+        el2.classList.remove("grabbing");
+        this.panEnd(e2.timeStamp);
+      });
+      el2.addEventListener("mouseleave", () => {
+        if (!down) {
+          this.cross = null;
+          this.paint();
+        }
+      });
+      el2.addEventListener("dblclick", () => this.toLatest());
+      el2.addEventListener("wheel", (e2) => {
+        e2.preventDefault();
+        if (!this.cs.length) return;
+        this.move = null;
+        const unit = e2.deltaMode === 1 ? 16 : 1;
+        if (!e2.ctrlKey && Math.abs(e2.deltaX) > Math.abs(e2.deltaY)) {
+          const [lo, hi] = this.bounds();
+          this.right = clamp(this.right + e2.deltaX * unit / this.step, lo, hi);
+          this.wantHistory();
+        } else {
+          const k = clamp(e2.deltaY * unit, -80, 80) * (e2.ctrlKey ? 0.01 : 22e-4);
+          this.zoom(this.step * Math.exp(-k), this.local(e2).x);
+        }
+        this.setCross(this.local(e2));
+      }, { passive: false });
+    }
+    bindKeys() {
+      this.cv.addEventListener("keydown", (e2) => {
+        if (!this.cs.length) return;
+        const [lo, hi] = this.bounds();
+        const by = { ArrowLeft: -8, ArrowRight: 8 }[e2.key];
+        if (by) this.glide(clamp((this.move?.to ?? this.right) + by, lo, hi), 160);
+        else if (e2.key === "+" || e2.key === "=") this.zoom(this.step * 1.2, this.plotW);
+        else if (e2.key === "-") this.zoom(this.step / 1.2, this.plotW);
+        else if (e2.key === "End") this.toLatest();
+        else return;
+        this.wantHistory();
+        e2.preventDefault();
+      });
+    }
+    /* ---------------- 绘制：只在有变化时才画 ---------------- */
+    paint() {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame((t) => {
+        this.raf = 0;
+        this.advance(t);
+        if (this.draw(t)) this.paint();
+      });
+    }
+    // 立刻画，不等下一帧：让图上的价格标签和顶部大字同时变
+    flush() {
+      if (!this.raf) return;
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      const t = performance.now();
+      this.advance(t);
+      if (this.draw(t)) this.paint();
+    }
+    advance(t) {
+      const dt = clamp(t - this.last, 1, 40);
+      const m = this.move;
+      if (!m) return;
+      if (m.kind === "glide") {
+        const k = clamp((t - m.t0) / m.ms, 0, 1);
+        this.right = m.from + (m.to - m.from) * ease(k);
+        if (k === 1) this.move = null;
+      } else {
+        const [lo, hi] = this.bounds();
+        this.right -= m.v * dt / this.step;
+        m.v *= Math.exp(-dt / 300);
+        if (this.right < lo || this.right > hi) {
+          this.right = clamp(this.right, lo, hi);
+          this.move = null;
+        } else if (Math.abs(m.v) < 0.02) this.move = null;
+        this.wantHistory();
+      }
+    }
+    textW(s, font) {
+      const key = font + s.replace(/\d/g, "0");
+      let w = this.widths.get(key);
+      if (w === void 0) {
+        this.ctx.font = font;
+        w = this.ctx.measureText(s).width;
+        this.widths.set(key, w);
+      }
+      return w;
+    }
+    draw(t) {
+      const { ctx, cs, w, h, dpr } = this;
+      if (!w) return false;
+      const dt = clamp(t - this.last, 1, 40);
+      this.last = t;
+      let busy = !!this.move;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = PAPER;
+      ctx.fillRect(0, 0, this.cv.width, this.cv.height);
+      if (!cs.length) {
+        this.syncDom(-1);
+        return false;
+      }
+      const lastC = cs.at(-1);
+      const small = `500 ${11 * dpr}px ${FONT}`;
+      const strong = `600 ${11 * dpr}px ${FONT}`;
+      this.axisW = Math.ceil(this.textW(price(Math.max(lastC.c, cs[0].c), this.dp), strong) / dpr) + 16;
+      const plotW = this.plotW;
+      const i0 = Math.max(0, Math.floor(this.indexAt(-this.step)));
+      const i1 = Math.min(this.n - 1, Math.ceil(this.right + 0.5));
+      let hi = -Infinity;
+      let lo = Infinity;
+      let hiAt = i0;
+      let loAt = i0;
+      let vol = 0;
+      const v0 = clamp(Math.ceil(this.indexAt(0)), 0, this.n - 1);
+      const v1 = clamp(Math.floor(this.right), v0, this.n - 1);
+      for (let i = v0; i <= v1; i++) {
+        const c = cs[i];
+        if (c.h > hi) {
+          hi = c.h;
+          hiAt = i;
+        }
+        if (c.l < lo) {
+          lo = c.l;
+          loAt = i;
+        }
+        if (c.v > vol) vol = c.v;
+      }
+      if (hi === -Infinity) {
+        hi = lastC.h;
+        lo = lastC.l;
+      }
+      const pad = hi === lo ? Math.max(hi * 2e-3, 10 ** -this.dp) : 0;
+      const goal = { hi: hi + pad, lo: lo - pad, vol: vol || 1 };
+      if (!this.scale || this.reduced.matches) this.scale = { ...goal };
+      else {
+        const k = 1 - Math.exp(-dt / 45);
+        const eps = (goal.hi - goal.lo) * 5e-4;
+        for (const key of ["hi", "lo", "vol"]) {
+          const gap2 = goal[key] - this.scale[key];
+          if (Math.abs(gap2) > (key === "vol" ? goal.vol * 2e-3 : eps)) {
+            this.scale[key] += gap2 * k;
+            busy = true;
+          } else this.scale[key] = goal[key];
+        }
+      }
+      const s = this.scale;
+      const plotH = h - AXIS_H;
+      const volH = plotH * VOL_SHARE;
+      const top = TOP + 14;
+      const bottom = plotH - volH - 26;
+      const yOf = (p) => top + (s.hi - p) / (s.hi - s.lo) * (bottom - top);
+      const priceAt = (y) => s.hi - (y - top) / (bottom - top) * (s.hi - s.lo);
+      const px = (v) => Math.round(v * dpr);
+      const line = Math.max(1, Math.round(dpr * 0.75));
+      const gap = lastC.c - this.liveC;
+      if (Math.abs(gap) > (s.hi - s.lo) * 4e-4 && !this.reduced.matches) {
+        this.liveC += gap * (1 - Math.exp(-dt / 55));
+        busy = true;
+      } else this.liveC = lastC.c;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "right";
+      ctx.font = small;
+      const tick = niceStep((s.hi - s.lo) / Math.max(2, (bottom - top) / 46), 10 ** -this.dp);
+      const lastY = clamp(yOf(this.liveC), top - 6, bottom + 14);
+      const crossY = this.cross ? this.cross.y : -99;
+      const left = lastC.t + this.tfMs - this.now();
+      const timed = left > 0 && left <= this.tfMs && !(crossY > lastY && crossY < lastY + 34);
+      for (let p = Math.ceil(priceAt(bottom + 12) / tick) * tick; p <= priceAt(TOP + 6); p += tick) {
+        const y = yOf(p);
+        ctx.fillStyle = GRID;
+        ctx.fillRect(0, px(y), px(plotW), line);
+        if (Math.abs(y - lastY - (timed ? 7 : 0)) < (timed ? 25 : 18) || Math.abs(y - crossY) < 18) continue;
+        ctx.fillStyle = FAINT;
+        ctx.fillText(price(p, this.dp), px(w - 8), px(y));
+      }
+      this.timeAxis(i0, i1, plotH, small);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, px(plotW), px(plotH));
+      ctx.clip();
+      const wick = Math.max(1, Math.floor(dpr));
+      let body = Math.max(1, Math.floor(this.step * dpr * 0.72));
+      if (body > wick && (body - wick) % 2) body--;
+      const inset = Math.max(0, (body - wick) / 2);
+      const paths = { up: new Path2D(), dn: new Path2D(), vu: new Path2D(), vd: new Path2D() };
+      const vBase = px(plotH);
+      for (let i = i0; i <= i1; i++) {
+        const c = cs[i];
+        const close = i === this.n - 1 ? this.liveC : c.c;
+        const up = close >= c.o;
+        const x = Math.round(this.xOf(i) * dpr - body / 2);
+        const yo = px(yOf(c.o));
+        const yc = px(yOf(close));
+        const yh = px(yOf(Math.max(c.h, close)));
+        const yl = px(yOf(Math.min(c.l, close)));
+        const path = up ? paths.up : paths.dn;
+        const y0 = Math.min(yo, yc);
+        const y1 = Math.max(y0 + wick, Math.max(yo, yc));
+        path.rect(x, y0, body, y1 - y0);
+        if (yh < y0) path.rect(x + inset, yh, wick, y0 - yh);
+        if (yl > y1) path.rect(x + inset, y1, wick, yl - y1);
+        const vh = Math.max(wick, c.v / s.vol * volH * dpr);
+        (up ? paths.vu : paths.vd).rect(x, vBase - vh, body, vh);
+      }
+      ctx.globalAlpha = 0.3;
+      ctx.fillStyle = UP;
+      ctx.fill(paths.vu);
+      ctx.fillStyle = DOWN;
+      ctx.fill(paths.vd);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = UP;
+      ctx.fill(paths.up);
+      ctx.fillStyle = DOWN;
+      ctx.fill(paths.dn);
+      ctx.beginPath();
+      ctx.rect(0, px(top - 1), px(plotW), px(plotH - volH - top - 7));
+      ctx.clip();
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 1.25 * dpr;
+      [[1, "#9A9AA1"], [0, "#2C2C30"]].forEach(([k, color]) => {
+        ctx.strokeStyle = color;
+        ctx.beginPath();
+        let on = false;
+        for (let i = Math.max(0, i0 - 1); i <= Math.min(this.n - 1, i1 + 1); i++) {
+          const v = this.ma[k][i];
+          if (Number.isNaN(v)) continue;
+          const X = this.xOf(i) * dpr;
+          const Y = yOf(v) * dpr;
+          if (on) ctx.lineTo(X, Y);
+          else {
+            ctx.moveTo(X, Y);
+            on = true;
+          }
+        }
+        ctx.stroke();
+      });
+      ctx.restore();
+      this.extreme(hiAt, cs[hiAt].h, yOf(cs[hiAt].h) - 8, small, line);
+      this.extreme(loAt, cs[loAt].l, yOf(cs[loAt].l) + 8, small, line);
+      const rising = lastC.c >= lastC.o;
+      const seen = this.xOf(this.n - 1) < plotW + this.step;
+      const tone2 = seen ? rising ? UP : DOWN : RAISED;
+      ctx.strokeStyle = seen ? tone2 : FAINT;
+      ctx.lineWidth = line;
+      ctx.setLineDash([2 * dpr, 3 * dpr]);
+      ctx.beginPath();
+      ctx.moveTo(0, px(lastY) + line / 2);
+      ctx.lineTo(px(plotW), px(lastY) + line / 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      this.tag(plotW + 2, lastY - 10, this.axisW - 4, timed ? 33 : 20, tone2);
+      ctx.fillStyle = seen ? PAPER : INK;
+      ctx.font = strong;
+      ctx.textAlign = "right";
+      ctx.fillText(price(this.label, this.dp), px(w - 8), px(lastY + 0.5));
+      if (timed) {
+        ctx.font = `500 ${10 * dpr}px ${FONT}`;
+        ctx.fillText(countdown(left), px(w - 8), px(lastY + 14));
+      }
+      if (this.cross) {
+        const { i, y } = this.cross;
+        const x = this.xOf(i);
+        ctx.strokeStyle = "#55555C";
+        ctx.lineWidth = line;
+        ctx.setLineDash([3 * dpr, 3 * dpr]);
+        ctx.beginPath();
+        if (x >= 0 && x <= plotW) {
+          ctx.moveTo(px(x), px(TOP - 4));
+          ctx.lineTo(px(x), px(plotH));
+        }
+        ctx.moveTo(0, px(y));
+        ctx.lineTo(px(plotW), px(y));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        this.tag(plotW + 2, y - 10, this.axisW - 4, 20, INK);
+        ctx.fillStyle = PAPER;
+        ctx.font = strong;
+        ctx.textAlign = "right";
+        ctx.fillText(price(priceAt(y), this.dp), px(w - 8), px(y + 0.5));
+        if (x >= 0 && x <= plotW) {
+          const label = this.stamp(cs[i].t);
+          const tw = this.textW(label, strong) / dpr + 16;
+          const tx = this.crossX() - tw / 2;
+          this.tag(tx, plotH + 3, tw, 20, INK);
+          ctx.fillStyle = PAPER;
+          ctx.textAlign = "center";
+          ctx.fillText(label, px(tx + tw / 2), px(plotH + 13.5));
+        }
+      }
+      this.syncDom(this.cross ? this.cross.i : this.n - 1);
+      return busy;
+    }
+    stamp(t) {
+      return this.tfMs >= D ? ymd(t) : `${md(t)} ${hm(t)}`;
+    }
+    tag(x, y, w, h, color) {
+      const { ctx, dpr } = this;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(Math.round(x * dpr), Math.round(y * dpr), Math.round(w * dpr), Math.round(h * dpr), 4 * dpr);
+      ctx.fill();
+    }
+    timeAxis(i0, i1, plotH, font) {
+      const { ctx, cs, dpr, plotW } = this;
+      const need = 76 / this.step * this.tfMs;
+      const stepMs = TIME_STEPS.find((v) => v >= need && v >= this.tfMs) || TIME_STEPS.at(-1);
+      ctx.font = font;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      let prev = null;
+      const bucket = (t) => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / stepMs);
+      for (let i = Math.max(0, i0 - 1); i <= i1; i++) {
+        const b = bucket(cs[i].t);
+        const fresh = prev !== null && b !== prev;
+        prev = b;
+        if (!fresh) continue;
+        const x = this.xOf(i);
+        const d = new Date(cs[i].t);
+        const dayStart = i > 0 && new Date(cs[i - 1].t).getDate() !== d.getDate();
+        const yearStart = i > 0 && new Date(cs[i - 1].t).getFullYear() !== d.getFullYear();
+        const text = yearStart ? String(d.getFullYear()) : stepMs >= D || dayStart ? md(cs[i].t) : hm(cs[i].t);
+        const edge = Math.min(x - 18, plotW - 14 - x);
+        if (edge <= 0 || this.cross && Math.abs(x - this.crossX()) < 68) continue;
+        ctx.globalAlpha = Math.min(1, edge / 14);
+        ctx.fillStyle = FAINT;
+        ctx.fillText(text, Math.round(x * dpr), Math.round((plotH + 13.5) * dpr));
+      }
+      ctx.globalAlpha = 1;
+    }
+    // 时间标签的中心：靠近两侧时会被推回图内
+    crossX() {
+      const half = (this.textW(this.stamp(this.cs[this.cross.i].t), `600 ${11 * this.dpr}px ${FONT}`) / this.dpr + 16) / 2;
+      return clamp(this.xOf(this.cross.i), half, this.plotW - half);
+    }
+    extreme(i, v, y, font, line) {
+      const { ctx, dpr, plotW } = this;
+      const x = this.xOf(i);
+      if (x < 0 || x > plotW) return;
+      const right = x < plotW / 2;
+      const dir = right ? 1 : -1;
+      ctx.lineJoin = "round";
+      ctx.fillStyle = MUTED;
+      ctx.fillRect(Math.round((right ? x : x - 14) * dpr), Math.round(y * dpr), Math.round(14 * dpr), line);
+      ctx.font = font;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = right ? "left" : "right";
+      const at = [price(v, this.dp), Math.round((x + dir * 18) * dpr), Math.round((y + 0.5) * dpr)];
+      ctx.strokeStyle = PAPER;
+      ctx.lineWidth = 4 * dpr;
+      ctx.strokeText(...at);
+      ctx.fillText(...at);
+    }
+    // 图例用真正的文字，内容没变就不碰页面
+    syncDom(i) {
+      const g = this.legend;
+      const set = (el2, text) => {
+        if (el2.textContent !== text) el2.textContent = text;
+      };
+      this.root.classList.toggle("has-data", i >= 0);
+      this.root.classList.toggle("inspecting", !!this.cross);
+      const away = i >= 0 && this.xOf(this.n - 1) > this.plotW + this.step;
+      this.latest.classList.toggle("on", away);
+      this.latest.tabIndex = away ? 0 : -1;
+      this.latest.style.right = `${this.axisW + 4}px`;
+      if (i < 0) return;
+      set(g.a, price(this.ma[0][i], this.dp));
+      set(g.b, price(this.ma[1][i], this.dp));
+      if (!this.cross) return;
+      const c = this.cs[i];
+      const chg = (c.c - c.o) / c.o * 100;
+      set(g.time, this.stamp(c.t));
+      set(g.chg, percent(chg));
+      g.chg.className = `lg-chg ${chg >= 0 ? "up" : "down"}`;
+      set(g.o, price(c.o, this.dp));
+      set(g.h, price(c.h, this.dp));
+      set(g.l, price(c.l, this.dp));
+      set(g.c, price(c.c, this.dp));
+    }
+  };
+
+  // js/sheet.js
+  var Sheet = class {
+    constructor(wrap, background) {
+      this.wrap = wrap;
+      this.background = background;
+      this.panel = wrap.querySelector(".sheet");
+      this.scrim = wrap.querySelector(".scrim");
+      wrap.addEventListener("click", (e2) => e2.target.closest("[data-close]") && this.close());
+      window.addEventListener("keydown", (e2) => e2.key === "Escape" && this.isOpen && this.close());
+      this.bindDrag();
+    }
+    open() {
+      clearTimeout(this.timer);
+      this.returnTo = document.activeElement;
+      this.isOpen = true;
+      this.wrap.hidden = false;
+      this.panel.style.setProperty("--drag", "0px");
+      this.background.inert = true;
+      this.panel.getBoundingClientRect();
+      this.wrap.classList.add("open");
+      this.panel.focus({ preventScroll: true });
+    }
+    close() {
+      this.isOpen = false;
+      this.wrap.classList.remove("open", "dragging");
+      this.scrim.style.opacity = "";
+      this.background.inert = false;
+      this.returnTo?.focus({ preventScroll: true });
+      this.timer = setTimeout(() => {
+        this.wrap.hidden = true;
+      }, 240);
+    }
+    bindDrag() {
+      const body = this.panel.querySelector(".s-body");
+      let from = null;
+      let dy = 0;
+      let trail = [];
+      this.panel.addEventListener("touchstart", (e2) => {
+        const inBody = body.contains(e2.target);
+        from = inBody && body.scrollTop > 0 ? null : { y: e2.touches[0].clientY, active: false };
+        dy = 0;
+        trail = [];
+      }, { passive: true });
+      this.panel.addEventListener("touchmove", (e2) => {
+        if (!from) return;
+        const y = e2.touches[0].clientY;
+        dy = y - from.y;
+        if (!from.active) {
+          if (dy < 6) {
+            if (dy < -6) from = null;
+            return;
+          }
+          from.active = true;
+          from.y = y;
+          dy = 0;
+          this.wrap.classList.add("dragging");
+        }
+        if (e2.cancelable) e2.preventDefault();
+        dy = Math.max(0, dy);
+        trail.push({ y, t: performance.now() });
+        if (trail.length > 5) trail.shift();
+        this.panel.style.setProperty("--drag", `${dy}px`);
+        this.scrim.style.opacity = String(1 - dy / this.panel.offsetHeight);
+      }, { passive: false });
+      const end = () => {
+        if (!from?.active) {
+          from = null;
+          return;
+        }
+        from = null;
+        const a = trail[0];
+        const b = trail.at(-1);
+        const v = b && b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0;
+        this.wrap.classList.remove("dragging");
+        this.scrim.style.opacity = "";
+        if (dy > this.panel.offsetHeight * 0.3 || v > 0.5) this.close();
+        else this.panel.style.setProperty("--drag", "0px");
+      };
+      this.panel.addEventListener("touchend", end);
+      this.panel.addEventListener("touchcancel", end);
+    }
+  };
+
+  // js/events.js
+  var CHECKED = "2026-12-23";
+  var WHY = {
+    pce: "美联储最看重的通胀指标。高于预期往往利空，低于预期往往利好。",
+    cpi: "最受关注的通胀数据，公布后常有大波动。高于预期往往利空，低于预期往往利好。",
+    jobs: "反映美国就业冷热，会改变市场对利率的判断。结果和预期差得越多，波动越大。",
+    fomc: "美联储公布利率决定，半小时后主席讲话。全年波动最大的时刻之一。",
+    shut: "股票代币照常交易，但成交变少，价格容易突然跳动。",
+    early: "比平时早三小时收盘，之后股票代币成交变少。"
+  };
+  var e = (at, title, kind, org, until) => ({ at: Date.parse(at), until: until && Date.parse(until), title, why: WHY[kind], org, data: kind !== "shut" && kind !== "early" });
+  var cpi = (at, m) => e(at, `美国 ${m} 月 CPI 通胀`, "cpi", "BLS");
+  var jobs = (at, m) => e(at, `美国 ${m} 月非农就业`, "jobs", "BLS");
+  var fomc = (at) => e(at, "美联储利率决议", "fomc", "美联储");
+  var shut = (day, name, open = "14:30", close = "21:00") => e(`${day}T${open}Z`, `美股休市（${name}）`, "shut", "纽交所", `${day}T${close}Z`);
+  var EVENTS = [
+    e("2026-12-23T13:30Z", "美国 11 月 PCE 通胀和 GDP", "pce", "BEA"),
+    e("2026-12-24T18:00Z", "美股提前收盘（平安夜）", "early", "纽交所", "2026-12-24T21:00Z"),
+    shut("2026-12-25", "圣诞节"),
+    shut("2027-01-01", "元旦"),
+    jobs("2027-01-08T13:30Z", 12),
+    cpi("2027-01-13T13:30Z", 12),
+    shut("2027-01-18", "马丁·路德·金纪念日"),
+    fomc("2027-01-27T19:00Z"),
+    e("2027-01-28T13:30Z", "美国 12 月 PCE 通胀和 GDP", "pce", "BEA"),
+    jobs("2027-02-05T13:30Z", 1),
+    cpi("2027-02-11T13:30Z", 1),
+    shut("2027-02-15", "总统日"),
+    e("2027-02-25T13:30Z", "美国 1 月 PCE 通胀", "pce", "BEA"),
+    jobs("2027-03-05T13:30Z", 2),
+    cpi("2027-03-10T13:30Z", 2),
+    fomc("2027-03-17T18:00Z"),
+    shut("2027-03-26", "耶稣受难日", "13:30", "20:00"),
+    e("2027-03-31T12:30Z", "美国 2 月 PCE 通胀和 GDP", "pce", "BEA"),
+    cpi("2027-04-13T12:30Z", 3),
+    fomc("2027-04-28T18:00Z"),
+    cpi("2027-05-12T12:30Z", 4),
+    fomc("2027-06-09T18:00Z"),
+    cpi("2027-06-10T12:30Z", 5),
+    cpi("2027-07-14T12:30Z", 6),
+    fomc("2027-07-28T18:00Z")
+  ];
+  var HOUR = 36e5;
+  function upcoming(now, limit = 4) {
+    return EVENTS.filter((x) => (x.until || x.at + 2 * HOUR) > now).slice(0, limit);
+  }
+  var p22 = (n) => String(n).padStart(2, "0");
+  function when(ev, now) {
+    const left = ev.at - now;
+    if (left <= 0) return [ev.data ? "刚公布" : "进行中"];
+    if (left < HOUR) return [`${Math.max(1, Math.round(left / 6e4))} 分钟后`];
+    const d = new Date(ev.at);
+    const day = (t) => {
+      const x = new Date(t);
+      x.setHours(0, 0, 0, 0);
+      return x.getTime();
+    };
+    const days = Math.round((day(ev.at) - day(now)) / (24 * HOUR));
+    const time = `${p22(d.getHours())}:${p22(d.getMinutes())}`;
+    return [days === 0 ? "今天" : days === 1 ? "明天" : `${d.getMonth() + 1}月${d.getDate()}日`, time];
+  }
+
+  // js/news.js
+  var API = "https://cryptocurrency.cv/api";
+  var TOPICS = ["bitcoin", "federal reserve", "inflation", "nasdaq"];
+  var EVERY = 20 * 6e4;
+  var FRESH = 36 * 36e5;
+  var KEEP = 8;
+  var TRUSTED = /* @__PURE__ */ new Set([
+    "theblock",
+    "coindesk",
+    "decrypt",
+    "cointelegraph",
+    "blockworks",
+    "protos",
+    "bitcoincom",
+    "dlnews",
+    "unchained_crypto",
+    "cnbc_crypto",
+    "bbc_business",
+    "nyt_business",
+    "wsj_business",
+    "wsj_crypto",
+    "ft_crypto",
+    "bloomberg_crypto",
+    "yahoo_crypto",
+    "marketwatch",
+    "barrons",
+    "axios_crypto",
+    "fortune_crypto",
+    "economist",
+    "nikkei_asia",
+    "economic_times_india",
+    "federal_reserve",
+    "sec_press",
+    "cftc_press",
+    "treasury_press",
+    "ecb_press"
+  ]);
+  var NAMES = { cnbc_crypto: "CNBC", economic_times_india: "Economic Times", nyt_business: "纽约时报", bbc_business: "BBC", federal_reserve: "美联储", wsj_business: "华尔街日报", wsj_crypto: "华尔街日报", bloomberg_crypto: "彭博", ft_crypto: "金融时报" };
+  var WEIGHTS = [
+    [/\b(fomc|federal reserve|fed)\b/i, 2],
+    [/\b(rate (hike|cut|decision)|interest rates?|raises? rates?|cuts? rates?)\b/i, 2],
+    [/\b(cpi|pce|inflation|payrolls?|jobs report|gdp|recession)\b/i, 2],
+    [/\b(treasury yields?|10-year|dollar|tariffs?|export (curbs?|bill|controls?)|sanctions?)\b/i, 2],
+    [/\b(etfs?|sec|cftc|doj|lawsuit|sues?|probe|approv\w+|ban(s|ned)?|bill|regulat\w+)\b/i, 1.5],
+    [/\b(hack\w*|exploit\w*|breach\w*|stolen|steals?|insolven\w+|bankrupt\w*|liquidat\w+|delist\w*)\b/i, 2],
+    [/\b(plunge[sd]?|crash\w*|tumble[sd]?|slump[sd]?|surge[sd]?|soar[sd]?|jump(s|ed)?|falls?|drops?|rall(y|ies)|record|selloff|sell-off)\b/i, 1],
+    [/\b(earnings|guidance|downgrade[sd]?|upgrade[sd]?|buyback|antitrust|recall)\b/i, 1.5],
+    [/\b(bitcoin|btc|ethereum|ether|eth|tesla|nvidia|apple|alphabet|google|microsoft|amazon|meta|coinbase|nasdaq|s&p 500|wall street|stocks?)\b/i, 1]
+  ];
+  var NOISE = /\?$|^(why|how|what|here['’]s|best|top \d|\d+ (charts|things|ways|stocks))\b|price prediction|analysts? says?|could (beat|hit|reach)|person of the year|polymarket|\bodds\b|highlights|year in review|here[’']s why|podcast|sponsored|enforcement action|application by|comment on proposal|festival|quiz|opinion|holiday/i;
+  function score(title) {
+    if (NOISE.test(title)) return 0;
+    return WEIGHTS.reduce((sum, [re, w]) => sum + (re.test(title) ? w : 0), 0);
+  }
+  var words = (t) => new Set(t.toLowerCase().match(/[a-z0-9$%.]{4,}/g) || []);
+  function alike(a, b) {
+    const [x, y] = [words(a), words(b)];
+    let same = 0;
+    x.forEach((w) => {
+      if (y.has(w)) same++;
+    });
+    return same / Math.max(1, Math.min(x.size, y.size)) > 0.5;
+  }
+  function pick(articles, now) {
+    const seen = /* @__PURE__ */ new Map();
+    for (const a of articles) {
+      const at = Date.parse(a.pubDate);
+      if (!TRUSTED.has(a.sourceKey) || !/^https:\/\//.test(a.link) || !(now - at < FRESH) || at > now + 6e5) continue;
+      const s = score(a.title);
+      if (s >= 2) seen.set(a.link, { link: a.link, en: a.title.replace(/,? and more$/i, ""), src: NAMES[a.sourceKey] || a.source, at, rank: s - (now - at) / (8 * 36e5) });
+    }
+    const out = [];
+    for (const n of [...seen.values()].sort((a, b) => b.rank - a.rank)) {
+      if (out.length < KEEP && !out.some((o) => alike(o.en, n.en))) out.push(n);
+    }
+    return out;
+  }
+  function clean(zh, en) {
+    const t = String(zh).split(/\n|\*\*|[\s（(。]注[：:]/)[0].trim();
+    const pct = en.match(/\d+(\.\d+)?%/g) || [];
+    return /[\u4e00-\u9fa5]{2}/.test(t) && t.length <= en.length && pct.every((p) => t.replace(/\s/g, "").includes(p)) ? t : "";
+  }
+  async function get(url, init, ms = 12e3) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { ...init, signal: ctl.signal });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  var News = class {
+    constructor(store2, onChange) {
+      this.store = store2;
+      this.onChange = onChange;
+      const saved = store2.get("news");
+      this.items = (saved?.items || []).filter((n) => Date.now() - n.at < FRESH);
+      this.at = saved?.at || 0;
+      this.failed = false;
+    }
+    start() {
+      this.refresh();
+      setInterval(() => this.refresh(), 3e4);
+      document.addEventListener("visibilitychange", () => this.refresh());
+      window.addEventListener("online", () => {
+        this.retryAt = 0;
+        this.refresh();
+      });
+    }
+    async refresh() {
+      const now = Date.now();
+      if (this.busy || document.hidden || now < (this.retryAt || 0)) return;
+      if (now - this.at < EVERY) {
+        if (this.items.every((n) => n.zh) || this.tries > 3 || now < (this.againAt || 0)) return;
+        this.busy = true;
+        await this.translate(this.items);
+        this.save();
+        this.busy = false;
+        return this.onChange();
+      }
+      this.busy = true;
+      const res = await Promise.allSettled(TOPICS.map((q) => get(`${API}/search?limit=30&q=${encodeURIComponent(q)}`)));
+      const good = res.filter((r) => r.status === "fulfilled");
+      if (good.length) {
+        const known = new Map(this.items.map((n) => [n.link, n.zh]));
+        const items = pick(good.flatMap((r) => r.value.articles || []), now).map((n) => ({ ...n, zh: known.get(n.link) }));
+        this.tries = 0;
+        const ready = () => {
+          this.items = items.filter((n) => n.zh);
+          this.onChange();
+        };
+        if (known.size) ready();
+        await this.translate(items, ready);
+        this.items = items;
+        this.at = now;
+        this.failed = false;
+        this.save();
+      } else {
+        this.failed = true;
+        this.retryAt = now + 3e5;
+      }
+      this.busy = false;
+      this.onChange();
+    }
+    // 一次给多了会又慢又漏，所以 4 条一批同时翻。漏掉的先显示英文原文，过一会儿再补
+    async translate(items, onBatch = () => {
+    }) {
+      this.tries = (this.tries || 0) + 1;
+      this.againAt = Date.now() + 6e4 * 2 ** (this.tries - 1) - 1e3;
+      const todo = items.filter((n) => !n.zh);
+      const batches = Array.from({ length: Math.ceil(todo.length / 4) }, (_, i) => todo.slice(i * 4, i * 4 + 4));
+      await Promise.allSettled(batches.map(async (batch) => {
+        const r = await get(`${API}/translate`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ texts: batch.map((n) => n.en), targetLocale: "zh-CN" })
+        }, 25e3);
+        if (r.translations?.length !== batch.length) return;
+        batch.forEach((n, i) => {
+          n.zh = clean(r.translations[i], n.en);
+        });
+        onBatch();
+      }));
+    }
+    save() {
+      this.store.set("news", { at: this.at, items: this.items });
+    }
+  };
+  function ago(at, now) {
+    const m = Math.max(0, Math.round((now - at) / 6e4));
+    if (m < 1) return "刚刚";
+    if (m < 60) return `${m} 分钟前`;
+    return m < 1440 ? `${Math.round(m / 60)} 小时前` : `${Math.round(m / 1440)} 天前`;
+  }
+
+  // js/wire.js
+  var HOLD = 5e3;
+  var DAY = 864e5;
+  var ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
+  var el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text ?? "" });
+  var Wire = class {
+    constructor({ button, view, sheet: sheet2, lists, store: store2, now, calm: calm2 }) {
+      Object.assign(this, { button, view, sheet: sheet2, lists, now, calm: calm2 });
+      this.i = -1;
+      this.news = new News(store2, () => this.refresh());
+      button.addEventListener("click", () => {
+        this.drawLists();
+        sheet2.open();
+      });
+      button.addEventListener("pointerenter", (e2) => {
+        this.held = e2.pointerType === "mouse";
+      });
+      button.addEventListener("pointerleave", () => {
+        this.held = false;
+      });
+    }
+    start() {
+      this.next(false);
+      this.news.start();
+      setInterval(() => {
+        if (!document.hidden && !this.held && !this.sheet.isOpen) this.next(true);
+      }, HOLD);
+    }
+    // 最近的事件打头，后面跟新闻；一周内还有别的事件就穿插进去
+    items() {
+      const now = this.now();
+      const [first, ...rest] = upcoming(now, 3);
+      const soon = rest.filter((e2) => e2.at - now < 7 * DAY);
+      const news = this.news.items.slice(0, 6).map((n) => ({ key: n.link, lead: ago(n.at, now), text: n.zh || n.en }));
+      const ev = (e2) => e2 && { key: e2.title + e2.at, lead: when(e2, now).join(" ") + (e2.data && e2.at > now ? " 公布" : ""), text: e2.title };
+      return [ev(first), ...news.slice(0, 2), ev(soon[0]), ...news.slice(2, 4), ev(soon[1]), ...news.slice(4)].filter(Boolean);
+    }
+    next(animate) {
+      const list = this.items();
+      if (!list.length) return;
+      const at = list.findIndex((x) => x.key === this.key);
+      this.i = at >= 0 ? (at + 1) % list.length : Math.min(this.i + 1, list.length - 1);
+      this.show(list[this.i], animate);
+    }
+    show(item, animate) {
+      const old = this.view.lastElementChild;
+      if (old && this.key === item.key) {
+        [item.lead, item.text].forEach((t, i) => {
+          if (old.children[i].textContent !== t) old.children[i].textContent = t;
+        });
+        return;
+      }
+      this.key = item.key;
+      const row2 = el("span", "w-item");
+      row2.append(el("b", "", item.lead), el("span", "", item.text));
+      row2.insertAdjacentHTML("beforeend", ARROW);
+      this.view.append(row2);
+      this.button.setAttribute("aria-label", `重要新闻和事件：${item.lead} ${item.text}`);
+      if (!old) return;
+      if (!animate || this.calm.matches) {
+        old.remove();
+        return;
+      }
+      const opt = { duration: 240, easing: "cubic-bezier(.2, .7, .2, 1)" };
+      row2.animate([{ transform: "translateY(100%)", opacity: 0 }, { transform: "none", opacity: 1 }], opt);
+      old.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }], { ...opt, fill: "forwards" }).finished.then(() => old.remove(), () => old.remove());
+    }
+    refresh() {
+      if (this.sheet.isOpen) this.drawLists();
+    }
+    drawLists() {
+      const now = this.now();
+      const { events, news, foot } = this.lists;
+      const evs = upcoming(now);
+      const told = /* @__PURE__ */ new Set();
+      events.replaceChildren(...evs.map((e2) => {
+        const li = el("li");
+        const [day, time] = when(e2, now);
+        const at2 = el("div", "n-when", day);
+        if (time) at2.append(el("small", "", time));
+        const box = el("div");
+        box.append(el("h4", "", e2.title));
+        if (!told.has(e2.why)) box.append(el("p", "", e2.why));
+        told.add(e2.why);
+        li.append(at2, box);
+        return li;
+      }));
+      if (!evs.length) events.append(el("li", "n-none", "日程表里没有更多事件了，需要更新。"));
+      const { items, failed, at } = this.news;
+      news.replaceChildren(...items.map((n) => {
+        const a = Object.assign(el("a"), { href: n.link, target: "_blank", rel: "noopener noreferrer" });
+        a.append(el("span", "n-t", n.zh || n.en), el("span", "n-m", `${n.src} · ${ago(n.at, now)}`));
+        const li = el("li");
+        li.append(a);
+        return li;
+      }));
+      if (!items.length) news.append(el("li", "n-none", failed ? "新闻暂时取不到，稍后会自动再试。" : at ? "最近一天半没有筛到重要新闻。" : "正在取新闻…"));
+      const [y, m, d] = CHECKED.split("-").map(Number);
+      foot.textContent = `事件日期取自美联储、美国劳工统计局、经济分析局和纽交所的公开日程（${y} 年 ${m} 月 ${d} 日核对，官方可能调整），已换算成你的当地时间。新闻由 cryptocurrency.cv 汇总，中文标题是机器翻译，以原文为准。${items.length ? `新闻更新于 ${ago(at, now)}。` : ""}`;
+    }
+  };
+
+  // js/app.js
+  var $ = (id) => document.getElementById(id);
+  var PAGE = 500;
+  var store = {
+    get(key) {
+      try {
+        return JSON.parse(localStorage.getItem(`six666.${key}`));
+      } catch {
+        return null;
+      }
+    },
+    set(key, v) {
+      try {
+        localStorage.setItem(`six666.${key}`, JSON.stringify(v));
+      } catch {
+      }
+    }
+  };
+  var pref = store.get("pref") || {};
+  var sym = symbolOf(pref.sym || DEFAULTS.sym).id;
+  var tf = frameOf(pref.tf || DEFAULTS.tf).id;
+  var tickers = /* @__PURE__ */ new Map();
+  var series = /* @__PURE__ */ new Map();
+  var keyOf = (s, t) => `${s}|${t}`;
+  var current = () => series.get(keyOf(sym, tf));
+  var skew = 0;
+  var watch = $("watch");
+  watch.innerHTML = SYMBOLS.map((s) => `
+  <button class="sym sk" type="button" data-id="${s.id}">
+    <span class="id">${s.id}</span><span class="nm">${s.name}</span><span class="px"></span><span class="ch"></span>
+  </button>`).join("") + '<i class="mark" aria-hidden="true"></i>';
+  var rows = new Map([...watch.querySelectorAll(".sym")].map((el2) => [el2.dataset.id, {
+    el: el2,
+    px: el2.querySelector(".px"),
+    ch: el2.querySelector(".ch")
+  }]));
+  var frames = $("frames");
+  frames.innerHTML = TIMEFRAMES.map((t) => `<button type="button" data-id="${t.id}">${t.label}</button>`).join("") + '<i class="mark" aria-hidden="true"></i>';
+  document.querySelector(".bones").innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="height:${Math.round(46 + 22 * Math.sin(i / 3.2) + 8 * Math.sin(i * 1.7))}%"></i>`).join("");
+  var chartEl = $("chart");
+  var chart = new Chart(chartEl, { onHistory: loadHistory, now: () => Date.now() + skew });
+  var sheet = new Sheet($("sheet"), $("app"));
+  var setText = (el2, text) => {
+    if (el2.textContent !== text) el2.textContent = text;
+  };
+  var tone = (v) => v > 0 ? "up" : v < 0 ? "down" : "";
+  var priceEl = $("qPrice");
+  var shown = { sym: null, v: NaN, text: "" };
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function tint(el2, color) {
+    if (!calm.matches) el2.animate([{ color }, { color: "var(--ink)" }], { duration: 250, easing: "ease-in" });
+  }
+  function drawPrice(v) {
+    const text = price(v, DP);
+    if (shown.sym === sym && shown.text === text) return;
+    const same = shown.sym === sym && shown.text.length === text.length;
+    if (!same) {
+      priceEl.replaceChildren(...[...text].map((ch) => Object.assign(document.createElement("span"), { textContent: ch })));
+    } else {
+      const color = v > shown.v ? "var(--up)" : "var(--down)";
+      let changed = false;
+      [...text].forEach((ch, i) => {
+        changed ||= ch !== shown.text[i];
+        if (!changed) return;
+        const el2 = priceEl.children[i];
+        setText(el2, ch);
+        tint(el2, color);
+      });
+    }
+    shown = { sym, v, text };
+  }
+  function drawQuote() {
+    const s = symbolOf(sym);
+    const t = tickers.get(sym);
+    setText($("qPair"), `${s.id}/USDT`);
+    setText($("qName"), s.stock ? `${s.name} · 股票代币` : s.name);
+    $("quote").classList.toggle("sk", !t);
+    if (!t) return;
+    drawPrice(t.last);
+    const diff = t.last - t.open;
+    const pct = diff / t.open * 100;
+    const cls = tone(diff);
+    $("qChg").className = $("qPct").className = cls;
+    setText($("qChg"), signed(diff, DP));
+    setText($("qPct"), percent(pct));
+    setText($("qHigh"), price(Math.max(t.high, t.last), DP));
+    setText($("qLow"), price(Math.min(t.low, t.last), DP));
+    setText($("qVol"), amount(t.vol));
+  }
+  function drawRow(id) {
+    const t = tickers.get(id);
+    const r = rows.get(id);
+    if (!t) return;
+    const pct = (t.last - t.open) / t.open * 100;
+    r.el.classList.remove("sk");
+    const text = price(t.last, DP);
+    if (r.px.textContent !== text) {
+      if (r.last && !t.saved) tint(r.px, t.last > r.last ? "var(--up)" : "var(--down)");
+      r.px.textContent = text;
+      r.last = t.last;
+    }
+    setText(r.ch, percent(pct));
+    r.ch.className = `ch ${tone(t.last - t.open)}`;
+  }
+  function drawFresh() {
+    const t = tickers.get(sym);
+    const live = feed.status === "live";
+    $("fresh").classList.toggle("live", live);
+    $("quote").classList.toggle("stale", !!t && (feed.status === "down" || !!t.saved));
+    setText($("freshText"), t ? `${updated(t.ts - skew)} 更新` : live ? "等待报价" : $("empty").hidden ? "正在连接" : "未连接");
+    document.title = t ? `${price(t.last, DP)} ${sym} · six 666` : "six 666";
+  }
+  var dirty = /* @__PURE__ */ new Set();
+  var queued = 0;
+  function touch(id) {
+    dirty.add(id);
+    if (queued) return;
+    queued = setTimeout(() => {
+      queued = 0;
+      if (document.hidden) return;
+      requestAnimationFrame(() => {
+        dirty.forEach(drawRow);
+        if (dirty.has(sym)) {
+          drawQuote();
+          drawFresh();
+          if (current() && !current().saved) {
+            chart.live(tickers.get(sym)?.last);
+            chart.flush();
+          }
+        }
+        dirty.clear();
+      });
+    }, 200);
+  }
+  function drawSelection(animate) {
+    const root = document.documentElement;
+    if (!animate) root.classList.add("still");
+    rows.forEach((r, id) => r.el.setAttribute("aria-current", String(id === sym)));
+    const el2 = rows.get(sym).el;
+    watch.style.setProperty("--x", el2.offsetLeft);
+    watch.style.setProperty("--y", el2.offsetTop);
+    const target = el2.offsetLeft - (watch.clientWidth - el2.offsetWidth) / 2;
+    watch.scrollTo({ left: target, behavior: animate && !calm.matches ? "smooth" : "instant" });
+    frames.querySelectorAll("button").forEach((b, i) => {
+      const on = b.dataset.id === tf;
+      b.setAttribute("aria-pressed", String(on));
+      if (on) frames.style.setProperty("--i", i);
+    });
+    if (!animate) requestAnimationFrame(() => root.classList.remove("still"));
+  }
+  function showSeries(s, fade = true) {
+    chartEl.classList.remove("loading");
+    $("empty").hidden = true;
+    drawQuote();
+    chart.show(s.cs, { tfMs: frameOf(tf).ms, dp: DP, label: tickers.get(sym)?.last, fade });
+  }
+  var loadRetry = 0;
+  var loadFails = 0;
+  async function load() {
+    clearTimeout(loadRetry);
+    const key = keyOf(sym, tf);
+    const [s0, t0] = [sym, tf];
+    try {
+      const { src, rows: fresh } = await feed.candles(s0, t0, { limit: PAGE });
+      loadFails = 0;
+      const old = series.get(key);
+      const shownNow = key === keyOf(sym, tf);
+      if (old && old.src === src && !old.saved && old.cs.at(-1).t >= fresh[0].t) {
+        old.cs = old.cs.filter((c) => c.t < fresh[0].t).concat(fresh);
+        if (shownNow) chart.cs.length ? chart.replace(old.cs) : showSeries(old);
+      } else {
+        const s = { src, cs: fresh, done: fresh.length < 2 };
+        series.set(key, s);
+        if (shownNow) showSeries(s);
+      }
+      if (shownNow) {
+        $("empty").hidden = true;
+        warm();
+      }
+    } catch {
+      if (key !== keyOf(sym, tf)) return;
+      if (!current()) showEmpty();
+      loadRetry = setTimeout(load, Math.min(2e4, 2e3 * 2 ** loadFails++));
+    }
+  }
+  var warming = 0;
+  function warm() {
+    clearTimeout(warming);
+    warming = setTimeout(async () => {
+      const s0 = sym;
+      for (const t of TIMEFRAMES) {
+        if (s0 !== sym || feed.status !== "live") return;
+        const key = keyOf(s0, t.id);
+        if (series.has(key)) continue;
+        try {
+          const { src, rows: cs } = await feed.candles(s0, t.id, { limit: PAGE, src: feed.venue.src });
+          if (!series.has(key)) series.set(key, { src, cs });
+        } catch {
+          return;
+        }
+      }
+    }, 600);
+  }
+  async function loadHistory() {
+    const s = current();
+    if (!s || s.done || s.busy || s.saved || Date.now() < (s.pause || 0)) return;
+    s.busy = true;
+    try {
+      const { rows: older } = await feed.candles(sym, tf, { end: s.cs[0].t - 1, limit: PAGE, src: s.src });
+      const add = older.filter((c) => c.t < s.cs[0].t);
+      if (!add.length) s.done = true;
+      else {
+        s.cs.unshift(...add);
+        if (s === current()) chart.prepended(add.length);
+      }
+    } catch {
+      s.pause = Date.now() + 3e3;
+    } finally {
+      s.busy = false;
+    }
+  }
+  function showEmpty() {
+    chartEl.classList.remove("loading");
+    $("empty").hidden = false;
+    let title = "暂时拿不到行情";
+    let text;
+    if (navigator.onLine === false) {
+      title = "没有网络";
+      text = "连上网络后会自动显示。";
+    } else if (caged) {
+      title = "这个窗口不允许联网";
+      text = "你现在是在预览窗口里打开的，它会拦住所有行情。请改用手机或电脑的浏览器打开。";
+    } else {
+      const why = /* @__PURE__ */ new Map();
+      VENUES.forEach(({ label }) => {
+        const r = feed.report[label];
+        if (r) why.set(r, [.../* @__PURE__ */ new Set([...why.get(r) || [], label])]);
+      });
+      text = `${[...why].map(([r, names]) => `${names.join("、")} ${r}`).join("；")}。可以换个网络试试，页面也会一直自动重试。`;
+    }
+    $("retry").hidden = caged;
+    setText($("emptyTitle"), title);
+    setText($("emptyText"), text);
+    drawFresh();
+  }
+  var caged = false;
+  document.addEventListener("securitypolicyviolation", (e2) => {
+    if (!e2.effectiveDirective.startsWith("connect-src") || caged) return;
+    caged = true;
+    if (!$("empty").hidden) showEmpty();
+  });
+  function select(nextSym, nextTf) {
+    if (nextSym === sym && nextTf === tf) {
+      chart.toLatest();
+      return;
+    }
+    sym = nextSym;
+    tf = nextTf;
+    store.set("pref", { sym, tf });
+    loadFails = 0;
+    drawSelection(true);
+    drawQuote();
+    drawFresh();
+    feed.focus(sym, tf);
+    const s = current();
+    $("empty").hidden = true;
+    if (s && (s.src === feed.venue.src || feed.status !== "live")) showSeries(s);
+    else {
+      chart.clear();
+      chartEl.classList.add("loading");
+    }
+    load();
+  }
+  watch.addEventListener("click", (e2) => {
+    const b = e2.target.closest(".sym");
+    if (b) select(b.dataset.id, tf);
+  });
+  frames.addEventListener("click", (e2) => {
+    const b = e2.target.closest("button");
+    if (b) select(sym, b.dataset.id);
+  });
+  $("retry").addEventListener("click", () => {
+    $("empty").hidden = true;
+    drawFresh();
+    chartEl.classList.add("loading");
+    loadFails = 0;
+    feed.kick();
+    load();
+  });
+  function noteTime(ts) {
+    const d = ts - Date.now();
+    if (Math.abs(d - skew) > 1500) skew = Math.abs(d) < 1500 ? 0 : d;
+  }
+  function pushPrice(id, price2, ts) {
+    const t = tickers.get(id);
+    if (t && ts >= t.ts) {
+      t.last = price2;
+      t.ts = ts;
+      delete t.saved;
+      touch(id);
+    }
+  }
+  function onTrade({ sym: id, price: price2, ts, src }) {
+    pushPrice(id, price2, ts);
+    if (id !== sym) return;
+    const s = current();
+    if (!s || s.src !== src || s.saved) return;
+    const last = s.cs.at(-1);
+    const ms = frameOf(tf).ms;
+    if (ts < last.t) return;
+    if (ts < last.t + ms) {
+      last.c = price2;
+      if (price2 > last.h) last.h = price2;
+      if (price2 < last.l) last.l = price2;
+      s.tradeTs = ts;
+    } else if (ts < last.t + 2 * ms) {
+      s.cs.push({ t: last.t + ms, o: price2, h: price2, l: price2, c: price2, v: 0 });
+      chart.live(price2);
+    } else return void load();
+  }
+  function onCandle({ sym: id, tf: t, candle, ts, src }) {
+    const s = series.get(keyOf(id, t));
+    if (!s || s.src !== src || s.saved) return;
+    const last = s.cs.at(-1);
+    if (candle.t < last.t) {
+      const i = s.cs.findLastIndex((c) => c.t === candle.t);
+      if (i >= 0) s.cs[i] = candle;
+    } else if (candle.t === last.t) {
+      const c = s.tradeTs > ts && ts ? last.c : candle.c;
+      s.cs[s.cs.length - 1] = { ...candle, c, h: Math.max(candle.h, c), l: Math.min(candle.l, c) };
+    } else if (candle.t === last.t + frameOf(t).ms) s.cs.push(candle);
+    else return void load();
+    if (s === current()) s.cs.length === chart.n ? touch(id) : chart.live(candle.c);
+  }
+  function onTicker({ sym: id, last, open, high, low, vol, ts }) {
+    const old = tickers.get(id);
+    const newer = old && !old.saved && old.ts > ts;
+    tickers.set(id, { last: newer ? old.last : last, ts: newer ? old.ts : ts, open, high, low, vol });
+    if (id === "BTC") noteTime(ts);
+    touch(id);
+  }
+  var pill = $("pill");
+  var pillTimer = 0;
+  var warned = false;
+  function onStatus(s) {
+    clearTimeout(pillTimer);
+    if (s === "down") {
+      pillTimer = setTimeout(() => {
+        warned = true;
+        pill.classList.remove("done");
+        setText($("pillText"), "连接中断，正在重连");
+        pill.classList.toggle("on", $("empty").hidden);
+      }, 700);
+    } else if (s === "live") {
+      if (warned) {
+        warned = false;
+        pill.classList.add("done");
+        setText($("pillText"), "已恢复连接");
+        pillTimer = setTimeout(() => pill.classList.remove("on"), 1400);
+      }
+      load();
+    }
+    drawFresh();
+  }
+  var feed = new Feed(SYMBOLS, (type, ev) => {
+    if (type === "trade") onTrade(ev);
+    else if (type === "candle") onCandle(ev);
+    else if (type === "ticker") onTicker(ev);
+    else if (type === "status") onStatus(ev);
+  });
+  function save() {
+    const s = current();
+    if (!s || !tickers.size) return;
+    store.set("snap", { key: keyOf(sym, tf), src: s.src, cs: s.cs.slice(-300), tickers: [...tickers] });
+  }
+  function restore() {
+    const snap = store.get("snap");
+    if (!snap?.tickers) return;
+    snap.tickers.forEach(([id, t]) => rows.has(id) && tickers.set(id, { ...t, saved: true }));
+    if (snap.key === keyOf(sym, tf) && snap.cs?.length) {
+      series.set(snap.key, { src: snap.src, cs: snap.cs, saved: true });
+    }
+  }
+  setInterval(save, 2e4);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) save();
+    else {
+      SYMBOLS.forEach((s) => touch(s.id));
+    }
+  });
+  window.addEventListener("pagehide", save);
+  $("more").addEventListener("click", () => {
+    const s = symbolOf(sym);
+    const t = tickers.get(sym);
+    const cs = current()?.cs;
+    const venue = VENUES.find((v) => v.src === current()?.src) || feed.venue;
+    const data = [
+      ["来源", `${venue.label} 现货公开行情`],
+      ["交易对", venue.inst(s)],
+      ["最近更新", t ? updated(t.ts - skew) : "还没有数据"],
+      ["已加载 K 线", cs ? `${cs.length} 根，从 ${ymd(cs[0].t)} 起` : "还没有数据"],
+      ["显示时区", zone()]
+    ];
+    $("sRows").replaceChildren(...data.map(([k, v]) => {
+      const row2 = document.createElement("div");
+      row2.append(Object.assign(document.createElement("dt"), { textContent: k }), Object.assign(document.createElement("dd"), { textContent: v }));
+      return row2;
+    }));
+    $("sStock").hidden = !s.stock;
+    sheet.open();
+  });
+  var wire = new Wire({
+    button: $("wire"),
+    view: $("wireView"),
+    sheet: new Sheet($("news"), $("app")),
+    store,
+    calm,
+    lists: { events: $("nEvents"), news: $("nNews"), foot: $("nFoot") },
+    now: () => Date.now() + skew
+  });
+  document.addEventListener("touchstart", () => {
+  }, { passive: true });
+  restore();
+  drawSelection(false);
+  drawQuote();
+  SYMBOLS.forEach((s) => drawRow(s.id));
+  if (current()) showSeries(current(), false);
+  else chartEl.classList.add("loading");
+  feed.focus(sym, tf);
+  feed.start();
+  drawFresh();
+  load();
+  wire.start();
+  document.fonts?.ready.then(() => {
+    chart.widths.clear();
+    chart.paint();
+    drawSelection(false);
+  });
+  new ResizeObserver(() => drawSelection(false)).observe(watch);
+})();
+</script>
+</body>
+</html>
