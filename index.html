@@ -2912,7 +2912,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       this.sig = new Signals({ candles, store: store2, now, onChange: () => this.refresh() });
       this.sheets = { more: new Sheet($("sheet"), app), sig: new Sheet($("sig"), app), calc: new Sheet($("calc"), app) };
       this.tab = "test";
-      this.risk = [0.5, 1, 2].includes(store2.get("risk")) ? store2.get("risk") : 0.5;
+      this.risk = [0.5, 1, 2].includes(store2.get("risk")) ? store2.get("risk") : 1;
       this.cash = store2.get("cash") || "";
       this.bind();
     }
