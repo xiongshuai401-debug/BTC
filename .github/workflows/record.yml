@@ -1,0 +1,31 @@
+name: 记录信号
+on:
+  schedule:
+    # 4 小时线在 UTC 0、4、8、12、16、20 点收盘。GitHub 的定时可能晚到，所以收盘后一小时内多试几次
+    - cron: '1,8,18,32,50 0,4,8,12,16,20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['recorder/**', 'js/rules.js', '.github/workflows/record.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: record
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node recorder/record.mjs
+      - name: 写入存档
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add record
+          if git diff --cached --quiet; then echo 没有变化; exit 0; fi
+          git config user.name 'six 666 recorder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "存档 $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git push && break; sleep 3; git pull --rebase; done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo 网页稍后更新
