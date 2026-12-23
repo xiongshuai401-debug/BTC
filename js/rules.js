@@ -178,7 +178,22 @@ export function readLog(events) {
   return { list, open };
 }
 
-/** 从存档里的开仓记录接着算：把止损推进到最新一根已收盘的 K 线 */
-export function resume(rec) {
-  return rec && { dir: rec.dir, bar: rec.bar, t: rec.t, entry: rec.entry, stop0: rec.stop0, stop: rec.stop0, target: rec.target, level: rec.level, close: rec.close, ma: rec.ma, risk: rec.dir * (rec.entry - rec.stop0), right: false };
+/**
+ * 从存档接着推。rec 是还没结束的开仓记录，done 是存档已经判断到的那根，last 是最新一根已收盘的。
+ * 返回当前持仓，以及 done 之后发生的每一次开仓和离场。自动记录器和网页都走这里。
+ */
+export function follow(ctx, rec, done, last) {
+  let pos = rec ? { dir: rec.dir, bar: rec.bar, t: rec.t, entry: rec.entry, stop0: rec.stop0, stop: rec.stop0, target: rec.target, level: rec.level, close: rec.close, ma: rec.ma, risk: rec.dir * (rec.entry - rec.stop0), right: false } : null;
+  const steps = [];
+  for (let i = 0; i <= last; i++) {
+    const { t } = ctx.bars[i];
+    if (t <= done) { if (pos && t >= pos.t) pos = advance(ctx, i, pos).pos || pos; continue; }
+    const s = advance(ctx, i, pos);
+    pos = s.pos;
+    if (s.closed || s.opened) steps.push({ i, closed: s.closed, opened: s.opened });
+  }
+  return { pos, steps };
 }
+
+/** 最新一根已经收盘、并且下一根已经开盘的 K 线 */
+export const lastClosed = (bars, ms, now) => bars.findLastIndex((b, i) => b.t + ms <= now && bars[i + 1]);

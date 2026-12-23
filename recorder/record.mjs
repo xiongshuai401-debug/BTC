@@ -1,6 +1,6 @@
 // 自动记录器：每根 4 小时 / 日线收盘后由 GitHub 定时运行。只往后追加，不改旧记录。
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { RULE, prepare, advance, waiting, readLog, resume, fingerprint, verify, SIGNAL_SYMS, SIGNAL_TFS, TF_MS } from '../js/rules.js';
+import { RULE, prepare, follow, lastClosed, waiting, readLog, fingerprint, verify, SIGNAL_SYMS, SIGNAL_TFS, TF_MS } from '../js/rules.js';
 
 const DIR = process.env.RECORD_DIR || 'record';
 const HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com'];
@@ -41,19 +41,15 @@ for (const sym of SIGNAL_SYMS) {
     const key = `${sym}|${tf}`;
     const ms = TF_MS[tf];
     const ctx = prepare(tf === '1d' ? daily : await candles(sym, tf), daily, tf);
-    const last = ctx.bars.findLastIndex((b, i) => b.t + ms <= now && ctx.bars[i + 1]); // 已收盘，且下一根已经开盘
-    const begin = status.done[key]; // 上次判断到哪一根，从下一根接着来
-    if (last < 0 || ctx.bars[last].t <= begin) continue;
-    if (ctx.bars[0].t > begin) throw new Error(`${key} 停得太久，行情接不上了`);
-    let pos = resume(open.get(key));
-    if (pos) for (let i = 0; i < ctx.bars.length; i++) if (ctx.bars[i].t >= pos.t && ctx.bars[i].t <= begin) pos = advance(ctx, i, pos).pos ?? pos;
-    for (let i = 0; i <= last; i++) {
-      if (ctx.bars[i].t <= begin) continue;
-      const step = advance(ctx, i, pos);
+    const last = lastClosed(ctx.bars, ms, now);
+    const done = status.done[key]; // 上次判断到哪一根，从下一根接着来
+    if (last < 0 || ctx.bars[last].t <= done) continue;
+    if (ctx.bars[0].t > done) throw new Error(`${key} 停得太久，行情接不上了`);
+    const { pos, steps } = follow(ctx, open.get(key), done, last);
+    for (const { i, closed: x, opened: o } of steps) {
       const late = now - (ctx.bars[i].t + ms) > LATE;
-      if (step.closed) await add({ type: 'close', sym, tf, bar: step.closed.bar, t: step.closed.t, price: step.closed.price, r: step.closed.r, right: step.closed.right });
-      if (step.opened) { const o = step.opened; await add({ type: 'open', sym, tf, dir: o.dir, bar: o.bar, t: o.t, entry: o.entry, stop: o.stop0, target: o.target, level: o.level, close: o.close, ma: o.ma, late }); }
-      pos = step.pos;
+      if (x) await add({ type: 'close', sym, tf, bar: x.bar, t: x.t, price: x.price, r: x.r, right: x.right });
+      if (o) await add({ type: 'open', sym, tf, dir: o.dir, bar: o.bar, t: o.t, entry: o.entry, stop: o.stop0, target: o.target, level: o.level, close: o.close, ma: o.ma, late });
     }
     status.done[key] = ctx.bars[last].t;
     status.view[key] = pos ? { call: pos.dir > 0 ? '开多' : '开空', stop: pos.stop } : { call: '观望', next: waiting(ctx, last) };
@@ -63,6 +59,7 @@ for (const sym of SIGNAL_SYMS) {
 }
 if (changed) {
   status.at = now;
+  status.n = log.events.length;
   await mkdir(DIR, { recursive: true });
   await writeFile(`${DIR}/log.json`, `${JSON.stringify(log, null, 1)}\n`);
   await writeFile(`${DIR}/status.json`, `${JSON.stringify(status, null, 1)}\n`);
