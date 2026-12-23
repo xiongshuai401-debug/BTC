@@ -3,20 +3,42 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { RULE, prepare, follow, lastClosed, waiting, readLog, fingerprint, verify, SIGNAL_SYMS, SIGNAL_TFS, TF_MS } from '../js/rules.js';
 
 const DIR = process.env.RECORD_DIR || 'record';
-const HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com'];
 const LATE = 3_600_000; // 收盘一小时后才记上的，标为补记，不计入成绩
 const read = async (f) => JSON.parse(await readFile(`${DIR}/${f}`, 'utf8'));
 
+// 永续合约行情：先用 OKX，和网页一样；连不上再用 Gate 的合约
+const json = async (url) => {
+  const r = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+};
+const SOURCES = {
+  async OKX(sym, tf) {
+    const page = async (after) => {
+      const r = await json(`https://www.okx.com/api/v5/market/candles?instId=${sym}-USDT-SWAP&bar=${tf === '1d' ? '1Dutc' : '4H'}&limit=300${after ? `&after=${after}` : ''}`);
+      if (r.code !== '0' || r.data.length < 300) throw new Error(`OKX 返回 ${r.code}，${r.data?.length} 根`);
+      return r.data.map((x) => ({ t: +x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4] })).reverse();
+    };
+    const near = await page();
+    return [...await page(near[0].t), ...near];
+  },
+  async Gate(sym, tf) {
+    return (await json(`https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=${sym}_USDT&interval=${tf}&limit=600`)).map((x) => ({ t: x.t * 1000, o: +x.o, h: +x.h, l: +x.l, c: +x.c }));
+  },
+};
+const used = new Set();
 async function candles(sym, tf) {
-  let err;
-  for (let k = 0; k < 6; k++) {
+  const why = [];
+  for (const name of ['OKX', 'OKX', 'OKX', 'Gate', 'Gate', 'Gate']) {
     try {
-      const r = await fetch(`${HOSTS[k % 2]}/api/v3/klines?symbol=${sym}USDT&interval=${tf}&limit=1000`, { signal: AbortSignal.timeout(15_000) });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return (await r.json()).map((x) => ({ t: x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4] }));
-    } catch (e) { err = e; await new Promise((r) => setTimeout(r, 1500)); }
+      const rows = await SOURCES[name](sym, tf);
+      const gap = rows.findIndex((x, i) => i && x.t - rows[i - 1].t !== TF_MS[tf]);
+      if (rows.length < 400 || gap > 0) throw new Error(`${name} 的数据不完整`);
+      used.add(name);
+      return rows;
+    } catch (e) { why.push(`${name}：${e.message}`); await new Promise((r) => setTimeout(r, 1500)); }
   }
-  throw new Error(`取不到 ${sym} ${tf} 的行情：${err.message}`);
+  throw new Error(`取不到 ${sym} ${tf} 的合约行情。${why.join('；')}`);
 }
 
 // 定时任务会提前十几分钟启动，在这里等到收盘，这样收盘后几十秒内就能判断和提醒，不怕 GitHub 晚点
@@ -67,7 +89,8 @@ for (const sym of SIGNAL_SYMS) {
 if (changed) {
   status.at = now;
   status.n = log.events.length;
+  status.src = `${[...used].join('、')} 永续合约`;
   await mkdir(DIR, { recursive: true });
   await writeFile(`${DIR}/log.json`, `${JSON.stringify(log, null, 1)}\n`);
   await writeFile(`${DIR}/status.json`, `${JSON.stringify(status, null, 1)}\n`);
-} else console.log('没有新收盘的 K 线');
+} else console.log(`没有新收盘的 K 线（行情来自 ${[...used].join('、')} 永续合约）`);

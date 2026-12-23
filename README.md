@@ -1,8 +1,8 @@
 # six 666
 
-BTC、ETH 与美股代币的实时行情网页。纯静态，不需要密钥，不连接交易账户。
+BTC、ETH 与知名美国公司股票的永续合约行情网页。纯静态，不需要密钥，不连接交易账户。
 
-行情来自 Binance、OKX、Gate、Bybit 的公开接口。数字字体为 IBM Plex Sans（SIL OFL 1.1，见 `fonts/OFL.txt`）。
+行情来自 OKX 永续合约的公开接口，连不上时换 Binance、Gate、Bybit 的合约。公司图标是各公司的商标，这里只用来辨认合约。数字字体为 Hanken Grotesk（SIL OFL 1.1，见 `fonts/OFL.txt`）。
 
 每根 4 小时和日线收盘后，`recorder/` 会自动判断 BTC 和 ETH 该开多、开空还是观望，并写进 `record/`。`log.json` 只追加，不修改，每条都带着上一条的指纹；每次写入的时间可以在提交记录里核对。
 
