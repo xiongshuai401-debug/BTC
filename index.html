@@ -224,6 +224,11 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .dim { color: var(--ink-2); }
 .s-fine { margin-top: 12px; font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; }
 
+/* 名词解释 */
+.s-terms { display: grid; gap: 8px; margin-top: 12px; font-size: 12px; line-height: 18px; color: var(--ink-2); }
+.s-terms li { display: grid; grid-template-columns: 64px 1fr; text-wrap: pretty; }
+.s-terms b { font-weight: 500; color: var(--ink); }
+
 /* 详情里的分类，和周期切换同一种样子 */
 .tabs, .k-risk { position: relative; display: flex; isolation: isolate; flex: none; }
 .tabs { margin: 0 16px 8px; }
@@ -2920,7 +2925,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   var tone = (v) => v > 0 ? "up" : v < 0 ? "down" : "";
   var act = (dir) => dir > 0 ? "开多" : "开空";
   var pct = (v, dp = 0) => `${(v * 100).toFixed(dp)}%`;
-  var share = (r) => `${signed(r, 2)} 份`;
+  var cash = (r) => signed(Math.round(r * 100), 0);
+  var EXAMPLE = "按 1 万 USDT 本金、每次冒险 1%（碰到止损亏 100 USDT）算";
+  var YEAR = 365.25 * 864e5;
   var day = (t) => {
     const d = new Date(t);
     return `${d.getFullYear() === (/* @__PURE__ */ new Date()).getFullYear() ? "" : `${d.getFullYear()}年`}${d.getMonth() + 1}月${d.getDate()}日`;
@@ -3045,7 +3052,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         } else {
           const [n, , avg] = FRAMES[tf2];
           c.sub = `${label}不给信号`;
-          c.why = avg < 0 ? `同一套规则放到 ${label}上，2022 年以来的 ${n} 次信号，扣掉成本后平均每次亏 ${Math.abs(avg).toFixed(2)} 份风险。` : `同一套规则放到 ${label}上，2022 年以来的 ${n} 次信号，扣掉成本后几乎不赚，中途最多回撤 ${pct(FRAMES[tf2][3])}。`;
+          c.why = avg < 0 ? `同一套规则放到 ${label}上，2022 年以来的 ${n} 次信号，扣掉手续费后平均每次亏 ${Math.round(Math.abs(avg) * 100)} USDT（${EXAMPLE}）。` : `同一套规则放到 ${label}上，2022 年以来的 ${n} 次信号，扣掉成本后几乎不赚，中途最多回撤 ${pct(FRAMES[tf2][3])}。`;
           c.act = ["切到 4 小时", () => this.select(sym2, "4h")];
         }
       } else if (s.kind === "wait-data") {
@@ -3078,8 +3085,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
           } else {
             c.call = pos.dir > 0 ? "持有多单" : "持有空单";
             c.tone = tone(pos.dir);
-            c.sub = `${day(pos.t)}${act(pos.dir)}${now}`;
-            c.why = `${this.reached(pos, price2) ? "已经到过目标，规则会继续拿着，" : ""}${pos.dir > 0 ? "跌到" : "涨到"}现在的止损才离场。当时没进的话，现在别追：回测没有验证过中途追进去。${again}。`;
+            c.sub = `${day(pos.t)}${act(pos.dir)}的单，还没结束${now}`;
+            c.why = `${this.reached(pos, price2) ? "已经到过目标，规则会继续拿着。" : ""}${pos.dir > 0 ? "跌到" : "涨到"}止损 ${p(pos.stop)} 这张单才结束，结束后才会有下一次信号。当时没进的话，现在别追：回测没有验证过中途追进去。${again}。`;
           }
         } else if (!next) {
           c.sub = "历史不够，算不出 200 日均线";
@@ -3149,13 +3156,13 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         ["开仓价", p(x.entry)],
         ["开仓时止损", p(x.stop0)],
         ["目标", p(x.target)],
-        ...x.end ? [["离场时间", x.tf === "4h" ? `${at(x.end)} 到 ${hm(x.end + TF_MS["4h"])} 之间` : day(x.end)], ["离场价", p(x.exit)], ["持有", `约 ${span(x.end - x.t + TF_MS[x.tf] / 2)}`]] : [["现在止损", live ? p(live.stop) : "—"], ["持有", span(this.now() - x.t)]],
+        ...x.end ? [["离场时间", x.tf === "4h" ? `${at(x.end)} 到 ${hm(x.end + TF_MS["4h"])} 之间` : day(x.end)], ["离场价", p(x.exit)], ["持有", `约 ${span(x.end - x.t + TF_MS[x.tf] / 2)}`], ["方向", x.right ? "先走对了" : "没走对"]] : [["现在止损", live ? p(live.stop) : "—"], ["持有", span(this.now() - x.t)]],
         ["来自", x.from === "回测" ? "历史回测" : x.from === "待存档" ? "刚判断，等写入存档" : x.late ? `存档第 ${x.no} 条，补记` : `存档第 ${x.no} 条`]
       ];
       const v = x.end ? x.r : NaN;
       $("sigBody").replaceChildren(
         el("p", `g-out ${x.end ? tone(v) : ""}`, x.end ? `${percent(move(x) * 100)}` : "还没结束"),
-        el("p", "s-note dim", x.end ? `${v > 0 ? "赚" : "亏"} ${Math.abs(v).toFixed(2)} 份风险，已扣成本。${x.right ? "先朝判断方向走出了 1 份风险" : "没能先朝判断方向走出 1 份风险"}，${v > 0 ? "之后被跟上来的止损带出场。" : x.exit === x.stop0 ? "碰到开仓时的止损离场。" : "最后碰到止损离场。"}` : "还在持有，结果要等碰到止损才算数。"),
+        el("p", "s-note dim", x.end ? `${EXAMPLE}，这次${v > 0 ? "赚" : "亏"}约 ${Math.abs(Math.round(v * 100)).toLocaleString("en-US")} USDT，已扣手续费。${v > 0 ? "止损一路跟着行情走，最后在赚钱的位置离场。" : x.exit === x.stop0 ? "碰到开仓时定的止损离场。" : "止损已经往有利方向移过，最后还是差一点没赚到。"}` : "还在持有，结果要等碰到止损才算数。"),
         this.rows(rows2),
         el("h3", "", "为什么"),
         el("p", "s-note", reason(x, spaced(tf2)))
@@ -3180,13 +3187,13 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         b.setAttribute("aria-pressed", String(on));
         if (on) $("kRisk").style.setProperty("--i", i);
       });
-      const cash = Number(String(this.cash).replace(/[,，\s]/g, ""));
+      const cash2 = Number(String(this.cash).replace(/[,，\s]/g, ""));
       const per = q && Math.abs(q.entry - q.stop) + RULE.cost * (q.entry + q.stop);
-      const ok = q && cash > 0 && Number.isFinite(cash);
+      const ok = q && cash2 > 0 && Number.isFinite(cash2);
       const dp = 5;
-      const size = ok ? Math.floor(cash * risk / per * 10 ** dp) / 10 ** dp : 0;
+      const size = ok ? Math.floor(cash2 * risk / per * 10 ** dp) / 10 ** dp : 0;
       const worth = ok ? size * q.entry : 0;
-      const times = ok ? worth / cash : 0;
+      const times = ok ? worth / cash2 : 0;
       set($("kLabel"), q ? `${act(q.dir)}最多开` : "最多开");
       set($("kSize"), !q ? "现在不适合开仓" : ok ? `${size} ${sym2}` : `— ${sym2}`);
       set($("kNote"), !q ? "等下一次信号出来再算。" : !ok ? "填上本金就能算。" : size === 0 ? "本金太少，按这个风险开不了仓。" : `约 ${p(worth)} USDT。碰到止损大约亏 ${p(size * per)} USDT，含手续费和滑点。`);
@@ -3199,7 +3206,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         $("kRows").after(tip);
       }
       const tips = [];
-      if (ok && times > 1) tips.push(`超过本金，需要 ${Math.ceil(times)} 倍杠杆。不想用杠杆，就最多开 ${Math.floor(cash / q.entry * 1e5) / 1e5} ${sym2}。`);
+      if (ok && times > 1) tips.push(`超过本金，需要 ${Math.ceil(times)} 倍杠杆。不想用杠杆，就最多开 ${Math.floor(cash2 / q.entry * 1e5) / 1e5} ${sym2}。`);
       if (q?.dir < 0) tips.push("做空要用合约，资金费没有算进去。");
       if (q && !q.live) tips.push("现在还没触发，这是提前算好的，触发前不要开。");
       set(tip, tips.join(""));
@@ -3237,27 +3244,34 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         const a = score(all.filter((x) => x.t >= CUT));
         const b = score(all.filter((x) => x.t < CUT));
         out.push(
-          el("p", "s-note dim", `用 ${sym2} 的真实历史逐根推演，每边扣 0.1% 成本，每次最多亏本金的 1%。`),
+          el("p", "s-note dim", `用 ${sym2} 的真实历史，从头到尾一根一根推演出来的。金额${EXAMPLE}，已扣手续费。`),
           this.curve(all.filter((x) => x.t >= CUT)),
           this.table(["", "2022 年至今", "2018 到 2021"], [
+            ["平均一年", `约 ${Math.round(a.n / ((this.now() - CUT) / YEAR))} 次`, `约 ${Math.round(b.n / 4)} 次`],
             ["总盈亏", [percent(a.ret * 100), tone(a.ret)], [percent(b.ret * 100), tone(b.ret)]],
             ["胜率", pct(a.win), pct(b.win)],
             ["准确率", pct(a.right), pct(b.right)],
-            ["平均每次", share(a.avg), share(b.avg)],
+            ["平均每次", `${cash(a.avg)} USDT`, `${cash(b.avg)} USDT`],
             ["最大回撤", ...DEEPEST[`${sym2}|${tf2}`].map((v) => pct(v, 1))],
             ["最长连亏", `${a.worst} 次`, `${b.worst} 次`],
             ["信号次数", `${a.n} 次`, `${b.n} 次`]
           ]),
-          el("p", "s-fine", "1 份等于碰到开仓时止损会亏的钱。最大回撤包含拿着时的浮亏。胜率是扣掉成本后真赚钱的比例；准确率是先朝判断方向走出 1 份，而不是先碰止损的比例。做空的资金费没有算进去。过去有效，不保证以后有效。")
+          this.terms([
+            ["平均每次", "赚的亏的全加起来，平均到每一次信号。"],
+            ["胜率", "扣掉手续费后，真正赚到钱的次数占多少。"],
+            ["准确率", "价格先往判断的方向走，而不是先碰到止损，这样的次数占多少。"],
+            ["最大回撤", "本金从最高点往下，中途最多缩水多少，拿着时的浮亏也算。"]
+          ]),
+          el("p", "s-fine", "做空的资金费没有算进去。过去有效，不保证以后有效。")
         );
       } else if (symbolOf(sym2).stock) out.push(el("p", "s-note", `${sym2} 代币上市才几个月，历史太短，回测出来的数字没有意义，所以不显示。`));
       out.push(
         el("h3", "", "为什么只看 4 小时和 1 天"),
-        this.table(["", "次数", "胜率", "平均每次", "最大回撤"], ["15m", "1h", "4h", "1d"].map((k) => {
+        this.table(["", "一年", "胜率", "平均每次", "最大回撤"], ["15m", "1h", "4h", "1d"].map((k) => {
           const [n, win, avg, dd] = FRAMES[k];
-          return [spaced(k), String(n), pct(win), [signed(avg, 2), tone(Math.round(avg * 10))], pct(dd)];
+          return [spaced(k), `${Math.round(n / ((this.now() - CUT) / YEAR))} 次`, pct(win), [cash(avg), tone(Math.round(avg * 10))], pct(dd)];
         })),
-        el("p", "s-fine", "BTC 和 ETH 合计，2022 年至今。周期越短，手续费吃掉的越多。")
+        el("p", "s-fine", "BTC 和 ETH 合计，2022 年至今，平均每次的单位是 USDT。周期越短，信号越多，手续费吃掉的也越多。")
       );
       return out;
     }
@@ -3307,6 +3321,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       svg.addEventListener("pointercancel", leave);
       return box;
     }
+    // 每个词是什么意思，一行说一个
+    terms(list) {
+      return el("ul", "s-terms", ...list.map(([k, v]) => el("li", "", el("b", "", k), v)));
+    }
     table(head, body) {
       const cell = (tag, v) => {
         const [text, cls] = Array.isArray(v) ? v : [v, ""];
@@ -3344,7 +3362,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       ].filter(Boolean);
       const list = [...all].sort((a2, b) => b.t - a2.t);
       out.push(el("ul", "g-list", ...list.map((x) => {
-        const b = el("button", "", el("span", "g-a", el("b", tone(x.dir), act(x.dir)), `${x.sym} ${spaced(x.tf)}`), el("span", `g-b ${x.end ? tone(x.r) : ""}`, x.end ? share(x.r) : "进行中"), el("span", "g-c", `${at(x.t)}${x.late ? " · 补记，不计入成绩" : ""}`), el("span", "g-d", p(x.entry)));
+        const b = el("button", "", el("span", "g-a", el("b", tone(x.dir), act(x.dir)), `${x.sym} ${spaced(x.tf)}`), el("span", `g-b ${x.end ? tone(x.r) : ""}`, x.end ? `${cash(x.r)} USDT` : "进行中"), el("span", "g-c", `${at(x.t)}${x.late ? " · 补记，不计入成绩" : ""}`), el("span", "g-d", p(x.entry)));
         b.type = "button";
         b.addEventListener("click", () => {
           this.sheets.more.close();
@@ -3354,7 +3372,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       })));
       const a = el("a", "s-link", "在 GitHub 上看每一次写入的公开记录");
       Object.assign(a, { href: PROOF, target: "_blank", rel: "noopener" });
-      out.push(a, el("p", "s-fine", "每条记录都带着上一条的指纹，改动任何一条，后面全部对不上。补记是开始记录前就已经开仓的信号，只为了和图上对得上。"));
+      out.push(a, el("p", "s-fine", `每条记录都带着上一条的指纹，改动任何一条，后面全部对不上。补记是开始记录前就已经开仓的信号，只为了和图上对得上。每次盈亏${EXAMPLE}。`));
       return out;
     }
     ruleView(sym2, tf2) {
@@ -3365,9 +3383,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         "r-list",
         step("先看大方向", "来自保罗·都铎·琼斯", "日线收在 200 日均线上方只做多，下方只做空。"),
         step("突破了才进", "来自海龟交易员、利弗莫尔", "收盘突破前 55 根的最高价开多，跌破最低价开空。没突破就观望，不提前猜。"),
-        step("进场就定好止损", "来自海龟交易员", "止损放在 2 倍平均波动以外，波动大就放远，波动小就放近。"),
+        step("进场就定好止损", "来自海龟交易员", "止损放在 2 倍平均波动以外，波动大就放远，波动小就放近。开多少，按碰到止损只亏本金的 1% 来算。"),
         step("让利润奔跑", "来自艾德·塞柯塔", "止损跟着最近 20 根的最低价（做空是最高价）走，只往有利方向移，碰到就离场。"),
-        step("赚要远大于亏", "来自保罗·都铎·琼斯", "目标是风险的 5 倍。到了不强制离场，因为强制走的回测更差。")
+        step("赚要远大于亏", "来自保罗·都铎·琼斯", "目标定在止损距离的 5 倍，也就是冒险亏 100，去争取赚 500。到了不强制离场，因为强制走的回测更差。")
       )];
       if (s.ma) {
         out.push(el("h3", "", "现在的指标"), this.rows([
