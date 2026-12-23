@@ -2973,6 +2973,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         if (pos) {
           const cut = price2 && (pos.dir > 0 ? Math.min(price2, bar?.t === s.bar + s.ms ? bar.l : price2) <= pos.stop : Math.max(price2, bar?.t === s.bar + s.ms ? bar.h : price2) >= pos.stop);
           const gain = price2 ? pos.dir * (price2 - pos.entry) / pos.entry : NaN;
+          const now = price2 ? `，到现在 ${percent(gain * 100)}` : "，正在等最新报价";
           c.heads = ["开仓价", s.kind === "fresh" ? "止损" : "现在止损", "目标"];
           c.levels = [p(pos.entry), p(pos.stop), p(pos.target)];
           if (cut) {
@@ -2981,14 +2982,14 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
           } else if (s.kind === "fresh") {
             c.call = act(pos.dir);
             c.tone = tone(pos.dir);
-            c.sub = `${hm(pos.t)} 收盘刚触发，到现在 ${percent(gain * 100)}`;
+            c.sub = `${hm(pos.t)} 收盘刚触发${now}`;
             c.why = reason(pos, label);
             c.act = ["计算仓位", () => this.openCalc()];
             this.quote = { dir: pos.dir, entry: price2 || pos.entry, stop: pos.stop0, live: true };
           } else {
             c.call = pos.dir > 0 ? "持有多单" : "持有空单";
             c.tone = tone(pos.dir);
-            c.sub = `${day(pos.t)}${act(pos.dir)}，到现在 ${percent(gain * 100)}`;
+            c.sub = `${day(pos.t)}${act(pos.dir)}${now}`;
             c.why = `${this.reached(pos, price2) ? "已经到过目标，规则会继续拿着，" : ""}${pos.dir > 0 ? "跌到" : "涨到"}现在的止损才离场。当时没进的话，现在别追：回测没有验证过中途追进去。${again}。`;
           }
         } else if (!next) {
@@ -2999,12 +3000,12 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
           const gap = price2 ? Math.abs(price2 - next.level) / price2 : NaN;
           c.heads = ["触发价", "到时止损", "到时目标"];
           c.levels = [p(next.level), p(next.stop), p(next.target)];
-          c.sub = past55 ? `已经${next.dir > 0 ? "涨过" : "跌破"}触发价，要等 ${close}确认` : `再${next.dir > 0 ? "涨" : "跌"} ${pct(gap, 1)} 才到${act(next.dir)}价`;
+          c.sub = !price2 ? "正在等最新报价" : past55 ? `已经${next.dir > 0 ? "涨过" : "跌破"}触发价，要等 ${close}确认` : `再${next.dir > 0 ? "涨" : "跌"} ${pct(gap, 1)} 才到${act(next.dir)}价`;
           c.why = `日线在 200 日均线 ${p(next.ma)} ${next.dir > 0 ? "上方，只考虑做多" : "下方，只考虑做空"}。${label} K 线收盘${next.dir > 0 ? "突破前 55 根最高价" : "跌破前 55 根最低价"} ${p(next.level)} 才${act(next.dir)}，${again}。`;
           c.act = ["计算仓位", () => this.openCalc()];
           this.quote = { dir: next.dir, entry: next.level, stop: next.stop, live: false };
         }
-        this.brakes(sym2, tf2, c);
+        this.brakes(sym2, tf2, c, s.src);
       }
       set($("cCall"), c.call);
       $("cCall").className = `c-call ${c.tone}`;
@@ -3037,7 +3038,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       return [price2, ...cs.map((b) => pos.dir > 0 ? b.h : b.l)].some((v) => pos.dir * (v - pos.target) >= 0);
     }
     // 风险刹车：大事件、连亏、规则体检
-    brakes(sym2, tf2, c) {
+    brakes(sym2, tf2, c, src) {
       const now = this.now();
       const ev = upcoming(now, 8).find((x) => x.data && x.at - now < 24 * 36e5);
       if (ev) c.alerts.push([ev.at > now ? `${when(ev, now).join(" ")} 公布${ev.title}，前后波动大，开仓可以等它过去。` : `${ev.title}刚公布，波动可能很大，先别急着开仓。`]);
@@ -3045,6 +3046,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       if (n >= 4) c.alerts.push([n > worst ? `已经连亏 ${n} 次，超过历史最长的 ${worst} 次。建议先暂停，看清楚再说。` : `已经连亏 ${n} 次，历史最长是 ${worst} 次。建议每次风险减半。`]);
       const h = this.sig.health();
       if (h.level === "bad") c.alerts.push([`规则体检不合格：存档成绩比回测里 95% 的情况都差，规则可能失效了，建议停用。`]);
+      if (src !== "binance") c.alerts.push(["币安暂时连不上，这里先按别家的行情算，点位可能和存档差一点点。"]);
       if (this.sig.intact === false) c.alerts.push(["存档核对不上，可能被改动过，先不要相信上面的成绩。"]);
     }
     /* ---------- 点箭头：这次信号的来龙去脉 ---------- */
@@ -3396,10 +3398,20 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     }
     return out;
   }
+  var UNIT = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, thousand: 1e3, k: 1e3, 万亿: 1e12, 亿: 1e8, 千万: 1e7, 百万: 1e6, 万: 1e4, 千: 1e3 };
+  var sums = (text, re) => [...text.matchAll(re)].map((m) => Number(m[1].replace(/,/g, "")) * (UNIT[(m[2] || "").toLowerCase()] || 1));
+  function sameMoney(zh, en) {
+    const want = [
+      ...sums(en, /\$\s?(\d[\d,]*(?:\.\d+)?)[\s-]?(trillion|billion|million|thousand|tn|bn|mn|[tbmk])?\b/gi),
+      ...sums(en, /(?<![$\d.,])(\d[\d,]*(?:\.\d+)?)[\s-]?(trillion|billion|million)\b/gi)
+    ];
+    const got = sums(zh, /(\d[\d,]*(?:\.\d+)?)\s?(万亿|亿|千万|百万|万|千|trillion|billion|million|thousand|[tbmk](?![a-z]))?/gi);
+    return want.every((v) => got.some((x) => Math.abs(x - v) <= v * 1e-3));
+  }
   function clean(zh, en) {
     const t = String(zh).split(/\n|\*\*|[\s（(。]注[：:]/)[0].trim();
     const pct2 = en.match(/\d+(\.\d+)?%/g) || [];
-    return /[\u4e00-\u9fa5]{2}/.test(t) && t.length <= en.length && pct2.every((p3) => t.replace(/\s/g, "").includes(p3)) ? t : "";
+    return /[\u4e00-\u9fa5]{2}/.test(t) && t.length <= en.length && pct2.every((p3) => t.replace(/\s/g, "").includes(p3)) && sameMoney(t, en) ? t : "";
   }
   async function get(url, init, ms = 12e3) {
     const ctl = new AbortController();
@@ -3418,6 +3430,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       this.onChange = onChange;
       const saved = store2.get("news");
       this.items = (saved?.items || []).filter((n) => Date.now() - n.at < FRESH);
+      this.items.forEach((n) => {
+        if (n.zh) n.zh = clean(n.zh, n.en);
+      });
       this.at = saved?.at || 0;
       this.failed = false;
     }
