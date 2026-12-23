@@ -19,6 +19,13 @@ async function candles(sym, tf) {
   throw new Error(`取不到 ${sym} ${tf} 的行情：${err.message}`);
 }
 
+// 定时任务会提前十几分钟启动，在这里等到收盘，这样收盘后几十秒内就能判断和提醒，不怕 GitHub 晚点
+const left = TF_MS['4h'] - (Date.now() % TF_MS['4h']);
+if (process.env.WAIT === 'true' && left < 20 * 60_000) {
+  console.log(`离收盘还有 ${Math.round(left / 1000)} 秒，等着`);
+  await new Promise((r) => setTimeout(r, left + 15_000));
+}
+
 const now = Date.now();
 const log = await read('log.json');
 const status = await read('status.json');

@@ -3722,8 +3722,15 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     }
   };
   var pref = store.get("pref") || {};
-  var sym = symbolOf(pref.sym || DEFAULTS.sym).id;
-  var tf = frameOf(pref.tf || DEFAULTS.tf).id;
+  var linked = () => {
+    const [s, t] = location.hash.slice(1).split("-");
+    if (!SYMBOLS.some((x) => x.id === s) || !TIMEFRAMES.some((x) => x.id === t)) return null;
+    history.replaceState(null, "", location.pathname + location.search);
+    return { sym: s, tf: t };
+  };
+  var asked = linked();
+  var sym = symbolOf(asked?.sym || pref.sym || DEFAULTS.sym).id;
+  var tf = frameOf(asked?.tf || pref.tf || DEFAULTS.tf).id;
   var tickers = /* @__PURE__ */ new Map();
   var series = /* @__PURE__ */ new Map();
   var keyOf = (s, t) => `${s}|${t}`;
@@ -3984,6 +3991,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   frames.addEventListener("click", (e2) => {
     const b = e2.target.closest("button");
     if (b) select(sym, b.dataset.id);
+  });
+  window.addEventListener("hashchange", () => {
+    const x = linked();
+    if (x) select(x.sym, x.tf);
   });
   $2("retry").addEventListener("click", () => {
     $2("empty").hidden = true;
