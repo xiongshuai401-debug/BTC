@@ -5,18 +5,12 @@ on:
     - cron: '43 3,7,11,15,19,23 * * *'
     - cron: '1,8,18,32,50 0,4,8,12,16,20 * * *'
   workflow_dispatch:
-    inputs:
-      test:
-        description: 发一条测试提醒
-        type: boolean
-        default: false
   push:
     branches: [main]
     paths: ['recorder/**', 'js/rules.js', '.github/workflows/record.yml']
 permissions:
   contents: write
   pages: write
-  issues: write
 concurrency: record
 jobs:
   record:
@@ -38,10 +32,3 @@ jobs:
           git commit -m "存档 $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3; do git push && break; sleep 3; git pull --rebase; done
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo 网页稍后更新
-      - name: 提醒手机
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PUSH: ${{ secrets.PUSH }}
-          TEST: ${{ inputs.test }}
-        run: node recorder/notify.mjs
