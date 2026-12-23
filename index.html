@@ -107,7 +107,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .q-stats dd { font-weight: 500; text-align: right; }
 
 /* 骨架：占位文字透明，尺寸和真实内容一致，数据到了不会跳 */
-.sk .q-price span, .sk .q-chg span, .sk .q-stats dd, .sym.sk .ch, .sym.sk .px { color: transparent !important; background: var(--bone); border-radius: 4px; animation: breathe 1.4s ease-in-out infinite; }
+.sk .q-price span, .sk .q-chg span, .sk .q-stats dd, .card.sk .c-levels dd, .sym.sk .ch, .sym.sk .px { color: transparent !important; background: var(--bone); border-radius: 4px; animation: breathe 1.4s ease-in-out infinite; }
 .sk .q-price span { line-height: 36px; margin: 4px 0; }
 .sym.sk .ch { width: 36px; height: 12px; }
 .sym.sk .px { width: 64px; height: 14px; }
@@ -127,9 +127,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .still .mark { transition: none !important; }
 
 /* ---------- 图表 ---------- */
-.chart { position: relative; flex: 1 0 auto; height: clamp(340px, 54svh, 620px); overflow: hidden; }
+.chart { position: relative; flex: 1 0 auto; height: clamp(332px, 50svh, 620px); overflow: hidden; }
 .cv, .cv-ghost { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .cv { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
+.cv.on-mark { cursor: pointer; }
 .cv.grabbing { cursor: grabbing; }
 .cv-ghost { opacity: 0; pointer-events: none; }
 .legend { position: absolute; top: 8px; left: var(--gutter); right: var(--gutter); font-size: 11px; line-height: 16px; color: var(--ink-2); pointer-events: none; opacity: 0; transition: opacity var(--fast); }
@@ -166,6 +167,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .empty p { color: var(--ink-2); max-width: 280px; text-wrap: balance; }
 .btn { height: 44px; margin-top: 12px; padding: 0 24px; border-radius: var(--r); background: var(--ink); color: var(--bg); font-weight: 600; transition: opacity var(--base); }
 .btn:active { opacity: .6; transition-duration: 0s; }
+.btn.wide { display: block; width: 100%; margin-top: 16px; }
 
 /* ---------- 判断卡片 ---------- */
 .card { flex: none; margin: 16px var(--gutter) 0; padding: 4px 16px 16px; border-radius: var(--r-lg); background: var(--surface); }
@@ -174,11 +176,17 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .more { display: flex; align-items: center; height: 44px; margin-right: -4px; padding-left: 16px; font-size: 13px; color: var(--ink-2); transition: opacity var(--base); }
 .more svg { width: 18px; height: 18px; }
 .more:active { opacity: .5; transition-duration: 0s; }
-.c-call { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--ink-2); }
-.c-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+.c-call { font-size: 28px; line-height: 36px; font-weight: 600; }
+.c-sub { font-weight: 500; }
+.c-why { margin-top: 12px; }
+.c-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
 .c-levels dt { font-size: 12px; line-height: 16px; color: var(--ink-2); }
 .c-levels dd { margin-top: 4px; font-size: 16px; line-height: 24px; font-weight: 500; }
-.c-why { color: var(--ink-2); }
+.c-why { color: var(--ink-2); text-wrap: pretty; }
+.c-alerts { display: grid; gap: 8px; }
+.c-alerts:not(:empty) { margin-top: 12px; }
+.c-alerts li { display: flex; gap: 8px; text-wrap: pretty; }
+.c-alerts svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
 
 .foot { flex: none; padding: 24px var(--gutter); font-size: 12px; line-height: 16px; color: var(--ink-3); text-align: center; }
 
@@ -198,10 +206,64 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .s-body h3 { margin: 16px 0 4px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--ink-2); }
 .s-body h3:first-child { margin-top: 4px; }
 .s-note { text-wrap: pretty; }
+.s-note + .s-note { margin-top: 8px; }
 .s-rows + .s-note { margin-top: 12px; color: var(--ink-2); font-size: 13px; }
 .s-rows div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
 .s-rows dt { color: var(--ink-2); flex: none; }
 .s-rows dd { text-align: right; font-weight: 500; }
+
+.dim { color: var(--ink-2); }
+.s-fine { margin-top: 12px; font-size: 12px; line-height: 18px; color: var(--ink-2); text-wrap: pretty; }
+
+/* 详情里的分类，和周期切换同一种样子 */
+.tabs, .k-risk { position: relative; display: flex; isolation: isolate; flex: none; }
+.tabs { margin: 0 16px 8px; }
+.tabs button, .k-risk button { flex: 1; height: 44px; font-size: 13px; font-weight: 500; color: var(--ink-2); transition: color var(--fast), opacity var(--base); }
+.tabs button:active, .k-risk button:active { opacity: .5; transition-duration: 0s; }
+.tabs [aria-selected="true"], .k-risk [aria-pressed="true"] { color: var(--ink); }
+.tabs .mark, .k-risk .mark { position: absolute; z-index: -1; top: 6px; left: 0; height: 32px; width: 25%; border-radius: var(--r); background: var(--raised); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform var(--base) var(--ease); }
+.k-risk .mark { width: calc(100% / 3); }
+
+.s-table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+.s-table th, .s-table td { padding: 10px 0 10px 8px; text-align: right; font-weight: 500; white-space: nowrap; }
+.s-table th { font-weight: 400; color: var(--ink-2); }
+.s-table thead th { padding-top: 0; font-size: 12px; line-height: 16px; }
+.s-table th:first-child { padding-left: 0; text-align: left; }
+
+.curve { margin: 16px 0; }
+.curve figcaption { display: flex; justify-content: space-between; }
+.curve svg { width: 100%; height: auto; margin-top: 4px; overflow: visible; touch-action: pan-y; cursor: crosshair; }
+.cu-line { stroke: var(--ink); stroke-width: 2; }
+.cu-base { stroke: #d2d2d8; stroke-width: 1; stroke-dasharray: 3 3; }
+.cu-dot { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.curve text { fill: var(--ink-2); stroke: none; font-size: 11px; }
+
+.g-list button { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%; min-height: 44px; padding: 10px 0; text-align: left; transition: opacity var(--base); }
+.g-list button:active { opacity: .5; transition-duration: 0s; }
+.g-a { display: flex; gap: 8px; font-weight: 500; }
+.g-b, .g-d { text-align: right; }
+.g-b { font-weight: 500; }
+.g-c, .g-d { font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.g-out { font-size: 28px; line-height: 36px; font-weight: 600; }
+.s-link { display: flex; align-items: center; min-height: 44px; margin-top: 4px; color: inherit; font-weight: 500; text-underline-offset: 3px; }
+
+.r-list { list-style: none; display: grid; gap: 16px; padding-top: 4px; }
+.r-list h4 { font-size: 14px; line-height: 20px; }
+.r-list .dim { font-size: 12px; line-height: 18px; }
+
+/* 计算仓位 */
+.k-label { color: var(--ink-2); }
+.k-size { font-size: 28px; line-height: 36px; font-weight: 600; }
+.k-note { min-height: 40px; margin-top: 4px; text-wrap: pretty; }
+.k-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; }
+.k-row > span:first-child { flex: none; }
+.k-input { display: flex; align-items: center; gap: 8px; width: 200px; height: 44px; padding: 0 12px; border-radius: var(--r); background: var(--surface); }
+.k-input:focus-within { outline: 2px solid var(--ink); }
+.k-input input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 500; }
+.k-input input::placeholder { color: var(--ink-3); font-weight: 400; }
+.k-input i { font-style: normal; font-size: 12px; color: var(--ink-2); }
+.k-risk { width: 200px; }
+#kRows { margin-top: 8px; }
 
 /* 新闻和事件列表 */
 .n-events li { display: grid; grid-template-columns: 88px 1fr; column-gap: 12px; padding: 10px 0; }
@@ -254,17 +316,18 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   .q-price { font-size: 44px; line-height: 48px; }
   .frames { grid-area: frames; width: 320px; }
   .chart { grid-area: chart; height: auto; margin-bottom: 8px; }
-  .card { grid-area: card; margin: 16px var(--gutter) 0 0; }
-  .foot { grid-area: foot; padding: 16px 0; margin-right: var(--gutter); }
+  .card { grid-area: card; margin: 8px var(--gutter) 0 0; }
+  .c-levels { margin-top: 12px; }
+  .foot { grid-area: foot; padding: 12px 0; margin-right: var(--gutter); }
 
   .watch { grid-area: watch; flex-direction: column; overflow: hidden auto; padding: 0; margin-right: var(--gutter); min-height: 0; }
-  .sym { grid-template: 20px 16px / 1fr auto; gap: 2px 8px; width: 100%; height: 54px; padding: 8px 16px; color: var(--ink); border-radius: var(--r); }
+  .sym { grid-template: 20px 16px / 1fr auto; gap: 0 8px; width: 100%; height: 44px; padding: 4px 16px; color: var(--ink); border-radius: var(--r); }
   .sym .id { grid-area: 1 / 1; font-size: 14px; }
   .sym .nm { display: block; grid-area: 2 / 1; font-size: 12px; line-height: 16px; color: var(--ink-2); }
   .sym .px { grid-area: 1 / 2; font-weight: 500; text-align: right; }
   .sym .ch { grid-area: 2 / 2; font-size: 12px; line-height: 16px; text-align: right; }
   .sym.sk .px, .sym.sk .ch { margin-left: auto; }
-  .watch .mark { width: 100%; height: 54px; border-radius: var(--r); background: var(--surface); transform: translateY(calc(var(--y, 0) * 1px)); top: 0; bottom: auto; }
+  .watch .mark { width: 100%; height: 44px; border-radius: var(--r); background: var(--surface); transform: translateY(calc(var(--y, 0) * 1px)); top: 0; bottom: auto; }
 }
 @media (hover: hover) {
   .sym:hover, .frames button:hover, .more:hover, .s-close:hover, .wire:hover svg { color: var(--ink); }
@@ -328,18 +391,23 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     </button>
   </section>
 
-  <section class="card" id="card" aria-label="判断">
+  <section class="card sk" id="card" aria-label="判断">
     <div class="c-top">
-      <h2>判断</h2>
+      <h2 id="cHead">判断</h2>
       <button class="more" id="more" type="button" aria-haspopup="dialog">查看详情<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
     </div>
-    <p class="c-call" id="cCall">尚未启用</p>
-    <dl class="c-levels">
-      <div><dt>参考点位</dt><dd id="cEntry">—</dd></div>
-      <div><dt>止损位</dt><dd id="cStop">—</dd></div>
-      <div><dt>目标位</dt><dd id="cTarget">—</dd></div>
+    <div aria-live="polite">
+      <p class="c-call" id="cCall">观望</p>
+      <p class="c-sub" id="cSub">正在读取行情和存档</p>
+    </div>
+    <dl class="c-levels" id="cLevels">
+      <div><dt id="cEntryL">开仓价</dt><dd id="cEntry">00,000.00</dd></div>
+      <div><dt id="cStopL">止损</dt><dd id="cStop">00,000.00</dd></div>
+      <div><dt id="cTargetL">目标</dt><dd id="cTarget">00,000.00</dd></div>
     </dl>
-    <p class="c-why" id="cWhy">信号规则还没有接入，所以现在不给任何方向。</p>
+    <p class="c-why" id="cWhy"></p>
+    <ul class="c-alerts" id="cAlerts"></ul>
+    <button class="btn wide" id="cAct" type="button">计算仓位</button>
   </section>
 
   <footer class="foot">仅供参考，不构成投资建议</footer>
@@ -353,12 +421,57 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       <h2 id="sheetTitle">详情</h2>
       <button class="s-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
     </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="详情分类">
+      <button type="button" role="tab" id="tab-test" aria-controls="p-test">回测</button>
+      <button type="button" role="tab" id="tab-log" aria-controls="p-log">存档</button>
+      <button type="button" role="tab" id="tab-rule" aria-controls="p-rule">规则</button>
+      <button type="button" role="tab" id="tab-data" aria-controls="p-data">数据</button>
+      <i class="mark" aria-hidden="true"></i>
+    </div>
+    <div class="s-body" id="sBody">
+      <div role="tabpanel" id="p-test" aria-labelledby="tab-test"></div>
+      <div role="tabpanel" id="p-log" aria-labelledby="tab-log"></div>
+      <div role="tabpanel" id="p-rule" aria-labelledby="tab-rule"></div>
+      <div role="tabpanel" id="p-data" aria-labelledby="tab-data">
+        <dl class="s-rows" id="sRows"></dl>
+        <p class="s-note" id="sStock" hidden>这是股票代币的价格，不是股票本身的价格。代币全天可以交易，美股休市时两者可能有差距。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sig" hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sigTitle" tabindex="-1">
+    <div class="s-grip" aria-hidden="true"></div>
+    <div class="s-head">
+      <h2 id="sigTitle">信号</h2>
+      <button class="s-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    </div>
+    <div class="s-body" id="sigBody"></div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="calc" hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="calcTitle" tabindex="-1">
+    <div class="s-grip" aria-hidden="true"></div>
+    <div class="s-head">
+      <h2 id="calcTitle">计算仓位</h2>
+      <button class="s-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    </div>
     <div class="s-body">
-      <h3>回测</h3>
-      <p class="s-note">还没有结果。信号规则接入后，胜率、总盈亏、最大回撤和信号次数会如实显示在这里。</p>
-      <h3>数据</h3>
-      <dl class="s-rows" id="sRows"></dl>
-      <p class="s-note" id="sStock" hidden>这是股票代币的价格，不是股票本身的价格。代币全天可以交易，美股休市时两者可能有差距。</p>
+      <div aria-live="polite">
+        <p class="k-label" id="kLabel">最多开</p>
+        <p class="k-size" id="kSize">—</p>
+        <p class="k-note" id="kNote"></p>
+      </div>
+      <label class="k-row" for="kCash"><span>你的本金</span><span class="k-input"><input id="kCash" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="填一个数字"><i>USDT</i></span></label>
+      <div class="k-row"><span id="kRiskL">每次最多亏</span>
+        <div class="k-risk" id="kRisk" role="group" aria-labelledby="kRiskL"><button type="button" data-v="0.5">0.5%</button><button type="button" data-v="1">1%</button><button type="button" data-v="2">2%</button><i class="mark" aria-hidden="true"></i></div>
+      </div>
+      <dl class="s-rows" id="kRows"></dl>
+      <p class="s-fine">本金只存在这台设备上，不会上传。网页不连接交易账户，也不会替你下单。</p>
     </div>
   </div>
 </div>
@@ -1014,15 +1127,20 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     return out;
   }
   function niceStep(raw, floor) {
-    const p = 10 ** Math.floor(Math.log10(raw));
-    const m = raw / p;
-    return Math.max(floor, (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p);
+    const p3 = 10 ** Math.floor(Math.log10(raw));
+    const m = raw / p3;
+    return Math.max(floor, (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p3);
   }
   var Chart = class {
-    constructor(root, { onHistory, now = Date.now } = {}) {
+    constructor(root, { onHistory, onMark, now = Date.now } = {}) {
       this.root = root;
       this.onHistory = onHistory || (() => {
       });
+      this.onMark = onMark || (() => {
+      });
+      this.marks = /* @__PURE__ */ new Map();
+      this.levels = [];
+      this.hits = [];
       this.now = now;
       this.cv = root.querySelector(".cv");
       this.ghost = root.querySelector(".cv-ghost");
@@ -1082,6 +1200,25 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       this.move = null;
       this.paint();
     }
+    // 信号箭头，以及当前信号的点位线
+    annotate(marks, levels) {
+      this.marks = new Map(marks.map((m) => [m.bar, m]));
+      this.levels = levels;
+      this.paint();
+    }
+    // 点在箭头附近就算点中，手指范围 44 像素
+    markAt(p3) {
+      let best = null;
+      let far = 22;
+      this.hits.forEach((h) => {
+        const d = Math.hypot(h.x - p3.x, h.y - p3.y);
+        if (d <= far) {
+          far = d;
+          best = h.m;
+        }
+      });
+      return best;
+    }
     // 实时更新：最后一根变化，或者新开了一根。label 是顶部大字正在显示的价格，两处保持同一个数
     live(label) {
       const cs = this.cs;
@@ -1122,9 +1259,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       return this.n - 1 + LEAD / this.step;
     }
     bounds() {
-      const span = this.plotW / this.step;
-      const max = this.n - 1 + span * 0.5;
-      return [Math.min(max, Math.min(this.n - 1 + LEAD / this.step, span * 0.8)), max];
+      const span2 = this.plotW / this.step;
+      const max = this.n - 1 + span2 * 0.5;
+      return [Math.min(max, Math.min(this.n - 1 + LEAD / this.step, span2 * 0.8)), max];
     }
     xOf(i) {
       return this.plotW - (this.right - i) * this.step;
@@ -1164,8 +1301,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     }
     toLatest() {
       this.cross = null;
-      const span = this.plotW / this.step;
-      if (this.home() - this.right > span * 1.5) this.right = this.home() - span * 1.5;
+      const span2 = this.plotW / this.step;
+      if (this.home() - this.right > span2 * 1.5) this.right = this.home() - span2 * 1.5;
       this.glide(this.home());
     }
     zoom(step, x) {
@@ -1193,14 +1330,14 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       this.paint();
     }
     /* ---------------- 手势 ---------------- */
-    local(p) {
+    local(p3) {
       const r = this.cv.getBoundingClientRect();
-      return { x: p.clientX - r.left, y: p.clientY - r.top };
+      return { x: p3.clientX - r.left, y: p3.clientY - r.top };
     }
-    setCross(p) {
+    setCross(p3) {
       if (!this.cs.length) return;
-      const i = clamp(Math.round(this.indexAt(clamp(p.x, 0, this.plotW))), 0, this.n - 1);
-      this.cross = { i, y: clamp(p.y, TOP - 20, this.h - AXIS_H - 1) };
+      const i = clamp(Math.round(this.indexAt(clamp(p3.x, 0, this.plotW))), 0, this.n - 1);
+      this.cross = { i, y: clamp(p3.y, TOP - 20, this.h - AXIS_H - 1) };
       this.paint();
     }
     // t 用手指事件自带的时间：页面偶尔卡一下，也不会把松手速度算错
@@ -1233,7 +1370,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       }
     }
     bindTouch() {
-      const el2 = this.cv;
+      const el3 = this.cv;
       let mode = null;
       let start = null;
       let timer = 0;
@@ -1243,7 +1380,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         const b = this.local(ts[1]);
         return { x: (a.x + b.x) / 2, d: Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)) };
       };
-      el2.addEventListener("touchstart", (e2) => {
+      el3.addEventListener("touchstart", (e2) => {
         if (!this.cs.length) return;
         clearTimeout(timer);
         this.touching = true;
@@ -1258,9 +1395,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
           return;
         }
         if (e2.targetTouches.length > 2) return;
-        const p = this.local(e2.targetTouches[0]);
-        start = { ...p, moving: !!this.move, had: !!this.cross };
-        this.panStart(p.x, e2.timeStamp);
+        const p3 = this.local(e2.targetTouches[0]);
+        start = { ...p3, moving: !!this.move, had: !!this.cross };
+        this.panStart(p3.x, e2.timeStamp);
         mode = "wait";
         timer = setTimeout(() => {
           if (mode !== "wait") return;
@@ -1269,7 +1406,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
           this.setCross(start);
         }, LONG_PRESS);
       }, { passive: false });
-      el2.addEventListener("touchmove", (e2) => {
+      el3.addEventListener("touchmove", (e2) => {
         if (!mode || mode === "pass") return;
         if (mode === "pinch") {
           e2.preventDefault();
@@ -1282,10 +1419,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
           this.paint();
           return;
         }
-        const p = this.local(e2.targetTouches[0]);
+        const p3 = this.local(e2.targetTouches[0]);
         if (mode === "wait") {
-          const dx = Math.abs(p.x - start.x);
-          const dy = Math.abs(p.y - start.y);
+          const dx = Math.abs(p3.x - start.x);
+          const dy = Math.abs(p3.y - start.y);
           if (Math.max(dx, dy) < SLOP) return;
           clearTimeout(timer);
           if (dy > dx) {
@@ -1294,11 +1431,11 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
           }
           mode = "pan";
           this.cross = null;
-          this.panStart(p.x, e2.timeStamp);
+          this.panStart(p3.x, e2.timeStamp);
         }
         if (e2.cancelable) e2.preventDefault();
-        if (mode === "pan") this.panMove(p.x, e2.timeStamp);
-        if (mode === "cross") this.setCross(p);
+        if (mode === "pan") this.panMove(p3.x, e2.timeStamp);
+        if (mode === "cross") this.setCross(p3);
       }, { passive: false });
       const end = (e2) => {
         clearTimeout(timer);
@@ -1310,50 +1447,62 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         if (e2.targetTouches.length) return;
         this.touching = false;
         if (mode === "pan") this.panEnd(e2.timeStamp);
-        if (mode === "wait" && start.had) {
-          this.cross = null;
-          this.paint();
+        if (mode === "wait") {
+          const m = start.moving ? null : this.markAt(start);
+          if (start.had) {
+            this.cross = null;
+            this.paint();
+          }
+          if (m) this.onMark(m);
         }
         mode = null;
       };
-      el2.addEventListener("touchend", (e2) => {
+      el3.addEventListener("touchend", (e2) => {
         if (e2.cancelable) e2.preventDefault();
         end(e2);
       }, { passive: false });
-      el2.addEventListener("touchcancel", end);
-      el2.addEventListener("contextmenu", (e2) => e2.preventDefault());
-      el2.addEventListener("gesturestart", (e2) => e2.preventDefault());
+      el3.addEventListener("touchcancel", end);
+      el3.addEventListener("contextmenu", (e2) => e2.preventDefault());
+      el3.addEventListener("gesturestart", (e2) => e2.preventDefault());
     }
     bindMouse() {
-      const el2 = this.cv;
-      let down = false;
-      el2.addEventListener("mousedown", (e2) => {
+      const el3 = this.cv;
+      let down = null;
+      el3.addEventListener("mousedown", (e2) => {
         if (e2.button || !this.cs.length) return;
-        down = true;
+        down = this.local(e2);
         this.touching = true;
         this.panStart(this.local(e2).x, e2.timeStamp);
-        el2.classList.add("grabbing");
+        el3.classList.add("grabbing");
       });
       window.addEventListener("mousemove", (e2) => {
         if (down) {
           this.cross = null;
           this.panMove(this.local(e2).x, e2.timeStamp);
-        } else if (e2.target === el2) this.setCross(this.local(e2));
+        } else if (e2.target === el3) {
+          this.setCross(this.local(e2));
+          el3.classList.toggle("on-mark", !!this.markAt(this.local(e2)));
+        }
       });
       window.addEventListener("mouseup", (e2) => {
         if (!down) return;
-        down = this.touching = false;
-        el2.classList.remove("grabbing");
+        const p3 = this.local(e2);
+        const still = Math.hypot(p3.x - down.x, p3.y - down.y) < 4;
+        down = null;
+        this.touching = false;
+        el3.classList.remove("grabbing");
         this.panEnd(e2.timeStamp);
+        const m = still && this.markAt(p3);
+        if (m) this.onMark(m);
       });
-      el2.addEventListener("mouseleave", () => {
+      el3.addEventListener("mouseleave", () => {
         if (!down) {
           this.cross = null;
           this.paint();
         }
       });
-      el2.addEventListener("dblclick", () => this.toLatest());
-      el2.addEventListener("wheel", (e2) => {
+      el3.addEventListener("dblclick", () => this.toLatest());
+      el3.addEventListener("wheel", (e2) => {
         e2.preventDefault();
         if (!this.cs.length) return;
         this.move = null;
@@ -1492,7 +1641,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       const volH = plotH * VOL_SHARE;
       const top = TOP + 14;
       const bottom = plotH - volH - 26;
-      const yOf = (p) => top + (s.hi - p) / (s.hi - s.lo) * (bottom - top);
+      const yOf = (p3) => top + (s.hi - p3) / (s.hi - s.lo) * (bottom - top);
       const priceAt = (y) => s.hi - (y - top) / (bottom - top) * (s.hi - s.lo);
       const px = (v) => Math.round(v * dpr);
       const line = Math.max(1, Math.round(dpr * 0.75));
@@ -1509,13 +1658,14 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       const crossY = this.cross ? this.cross.y : -99;
       const left = lastC.t + this.tfMs - this.now();
       const timed = left > 0 && left <= this.tfMs && !(crossY > lastY && crossY < lastY + 34);
-      for (let p = Math.ceil(priceAt(bottom + 12) / tick) * tick; p <= priceAt(TOP + 6); p += tick) {
-        const y = yOf(p);
+      const marked = this.levels.map((v) => ({ ...v, y: yOf(v.price) })).filter((v) => v.y >= top - 2 && v.y <= bottom + 12);
+      for (let p3 = Math.ceil(priceAt(bottom + 12) / tick) * tick; p3 <= priceAt(TOP + 6); p3 += tick) {
+        const y = yOf(p3);
         ctx.fillStyle = GRID;
         ctx.fillRect(0, px(y), px(plotW), line);
-        if (Math.abs(y - lastY - (timed ? 7 : 0)) < (timed ? 25 : 18) || Math.abs(y - crossY) < 18) continue;
+        if (Math.abs(y - lastY - (timed ? 7 : 0)) < (timed ? 25 : 18) || Math.abs(y - crossY) < 18 || marked.some((v) => Math.abs(v.y - y) < 18)) continue;
         ctx.fillStyle = FAINT;
-        ctx.fillText(price(p, this.dp), px(w - 8), px(y));
+        ctx.fillText(price(p3, this.dp), px(w - 8), px(y));
       }
       this.timeAxis(i0, i1, plotH, small);
       ctx.save();
@@ -1579,12 +1729,39 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         ctx.stroke();
       });
       ctx.restore();
-      this.extreme(hiAt, cs[hiAt].h, yOf(cs[hiAt].h) - 8, small, line);
-      this.extreme(loAt, cs[loAt].l, yOf(cs[loAt].l) + 8, small, line);
+      marked.forEach((v) => {
+        const { y } = v;
+        ctx.strokeStyle = FAINT;
+        ctx.lineWidth = line;
+        ctx.setLineDash([6 * dpr, 4 * dpr]);
+        ctx.beginPath();
+        ctx.moveTo(0, px(y) + line / 2);
+        ctx.lineTo(px(plotW), px(y) + line / 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = small;
+        if (Math.abs(y - lastY - (timed ? 7 : 0)) < (timed ? 27 : 20) || Math.abs(y - crossY) < 20) return;
+        this.tag(plotW + 2, y - 10, this.axisW - 4, 20, RAISED);
+        ctx.textAlign = "right";
+        ctx.fillStyle = INK;
+        ctx.fillText(price(v.price, this.dp), px(w - 8), px(y + 0.5));
+      });
+      this.hits = [];
+      if (this.marks.size) {
+        for (let i = i0; i <= i1; i++) {
+          const m = this.marks.get(cs[i].t);
+          const x = this.xOf(i);
+          if (m && x > 0 && x < plotW) this.arrow(m, x, m.dir > 0 ? yOf(cs[i].l) + 4 : yOf(cs[i].h) - 4);
+        }
+      }
+      const room = (i, dir) => this.marks.get(cs[i].t)?.dir === dir ? 18 : 0;
+      const said = (y) => marked.some((v) => Math.abs(v.y - y) < 16);
+      if (!said(yOf(cs[hiAt].h))) this.extreme(hiAt, cs[hiAt].h, yOf(cs[hiAt].h) - 8 - room(hiAt, -1), small, line);
+      if (!said(yOf(cs[loAt].l))) this.extreme(loAt, cs[loAt].l, yOf(cs[loAt].l) + 8 + room(loAt, 1), small, line);
       const rising = lastC.c >= lastC.o;
       const seen = this.xOf(this.n - 1) < plotW + this.step;
-      const tone2 = seen ? rising ? UP : DOWN : RAISED;
-      ctx.strokeStyle = seen ? tone2 : FAINT;
+      const tone3 = seen ? rising ? UP : DOWN : RAISED;
+      ctx.strokeStyle = seen ? tone3 : FAINT;
       ctx.lineWidth = line;
       ctx.setLineDash([2 * dpr, 3 * dpr]);
       ctx.beginPath();
@@ -1592,7 +1769,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       ctx.lineTo(px(plotW), px(lastY) + line / 2);
       ctx.stroke();
       ctx.setLineDash([]);
-      this.tag(plotW + 2, lastY - 10, this.axisW - 4, timed ? 33 : 20, tone2);
+      this.tag(plotW + 2, lastY - 10, this.axisW - 4, timed ? 33 : 20, tone3);
       ctx.fillStyle = seen ? PAPER : INK;
       ctx.font = strong;
       ctx.textAlign = "right";
@@ -1601,6 +1778,14 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         ctx.font = `500 ${10 * dpr}px ${FONT}`;
         ctx.fillText(countdown(left), px(w - 8), px(lastY + 14));
       }
+      ctx.font = small;
+      ctx.textAlign = "center";
+      marked.forEach((v) => {
+        const tw = this.textW(v.label, small) / dpr + 12;
+        this.tag(plotW - tw - 2, v.y - 9, tw, 18, RAISED);
+        ctx.fillStyle = INK;
+        ctx.fillText(v.label, px(plotW - tw / 2 - 2), px(v.y + 0.5));
+      });
       if (this.cross) {
         const { i, y } = this.cross;
         const x = this.xOf(i);
@@ -1644,6 +1829,21 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       ctx.roundRect(Math.round(x * dpr), Math.round(y * dpr), Math.round(w * dpr), Math.round(h * dpr), 4 * dpr);
       ctx.fill();
     }
+    arrow(m, x, y) {
+      const { ctx, dpr } = this;
+      const s = m.dir > 0 ? 1 : -1;
+      const at2 = (dx, dy) => [(x + dx) * dpr, (y + dy * s) * dpr];
+      ctx.beginPath();
+      [[0, 0], [6, 7], [2, 7], [2, 14], [-2, 14], [-2, 7], [-6, 7]].forEach((p3, k) => k ? ctx.lineTo(...at2(...p3)) : ctx.moveTo(...at2(...p3)));
+      ctx.closePath();
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = PAPER;
+      ctx.lineWidth = 3 * dpr;
+      ctx.stroke();
+      ctx.fillStyle = m.dir > 0 ? UP : DOWN;
+      ctx.fill();
+      this.hits.push({ x, y: y + 7 * s, m });
+    }
     timeAxis(i0, i1, plotH, font) {
       const { ctx, cs, dpr, plotW } = this;
       const need = 76 / this.step * this.tfMs;
@@ -1663,9 +1863,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         const dayStart = i > 0 && new Date(cs[i - 1].t).getDate() !== d.getDate();
         const yearStart = i > 0 && new Date(cs[i - 1].t).getFullYear() !== d.getFullYear();
         const text = yearStart ? String(d.getFullYear()) : stepMs >= D || dayStart ? md(cs[i].t) : hm(cs[i].t);
-        const edge = Math.min(x - 18, plotW - 14 - x);
-        if (edge <= 0 || this.cross && Math.abs(x - this.crossX()) < 68) continue;
-        ctx.globalAlpha = Math.min(1, edge / 14);
+        const edge2 = Math.min(x - 18, plotW - 14 - x);
+        if (edge2 <= 0 || this.cross && Math.abs(x - this.crossX()) < 68) continue;
+        ctx.globalAlpha = Math.min(1, edge2 / 14);
         ctx.fillStyle = FAINT;
         ctx.fillText(text, Math.round(x * dpr), Math.round((plotH + 13.5) * dpr));
       }
@@ -1688,17 +1888,17 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       ctx.font = font;
       ctx.textBaseline = "middle";
       ctx.textAlign = right ? "left" : "right";
-      const at = [price(v, this.dp), Math.round((x + dir * 18) * dpr), Math.round((y + 0.5) * dpr)];
+      const at2 = [price(v, this.dp), Math.round((x + dir * 18) * dpr), Math.round((y + 0.5) * dpr)];
       ctx.strokeStyle = PAPER;
       ctx.lineWidth = 4 * dpr;
-      ctx.strokeText(...at);
-      ctx.fillText(...at);
+      ctx.strokeText(...at2);
+      ctx.fillText(...at2);
     }
     // 图例用真正的文字，内容没变就不碰页面
     syncDom(i) {
       const g = this.legend;
-      const set = (el2, text) => {
-        if (el2.textContent !== text) el2.textContent = text;
+      const set2 = (el3, text) => {
+        if (el3.textContent !== text) el3.textContent = text;
       };
       this.root.classList.toggle("has-data", i >= 0);
       this.root.classList.toggle("inspecting", !!this.cross);
@@ -1707,18 +1907,18 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       this.latest.tabIndex = away ? 0 : -1;
       this.latest.style.right = `${this.axisW + 4}px`;
       if (i < 0) return;
-      set(g.a, price(this.ma[0][i], this.dp));
-      set(g.b, price(this.ma[1][i], this.dp));
+      set2(g.a, price(this.ma[0][i], this.dp));
+      set2(g.b, price(this.ma[1][i], this.dp));
       if (!this.cross) return;
       const c = this.cs[i];
       const chg = (c.c - c.o) / c.o * 100;
-      set(g.time, this.stamp(c.t));
-      set(g.chg, percent(chg));
+      set2(g.time, this.stamp(c.t));
+      set2(g.chg, percent(chg));
       g.chg.className = `lg-chg ${chg >= 0 ? "up" : "down"}`;
-      set(g.o, price(c.o, this.dp));
-      set(g.h, price(c.h, this.dp));
-      set(g.l, price(c.l, this.dp));
-      set(g.c, price(c.c, this.dp));
+      set2(g.o, price(c.o, this.dp));
+      set2(g.h, price(c.h, this.dp));
+      set2(g.l, price(c.l, this.dp));
+      set2(g.c, price(c.c, this.dp));
     }
   };
 
@@ -1797,13 +1997,826 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         const v = b && b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0;
         this.wrap.classList.remove("dragging");
         this.scrim.style.opacity = "";
-        if (dy > this.panel.offsetHeight * 0.3 || v > 0.5) this.close();
+        if (dy > Math.min(140, this.panel.offsetHeight * 0.3) || v > 0.5) this.close();
         else this.panel.style.setProperty("--drag", "0px");
       };
       this.panel.addEventListener("touchend", end);
       this.panel.addEventListener("touchcancel", end);
     }
   };
+
+  // js/rules.js
+  var RULE = {
+    id: "v1",
+    // 规则改了就换编号，旧信号永远归旧规则
+    gate: 200,
+    // 日线收盘在 200 日均线上方只做多，下方只做空（琼斯）
+    breakout: 55,
+    // 收盘突破前 55 根的最高 / 最低价才开仓（海龟）
+    atr: 20,
+    // 平均波动 N 取 20 根（海龟）
+    stopN: 2,
+    // 止损放在 2 个 N 以外（海龟）
+    trail: 20,
+    // 之后止损跟着最近 20 根的最低 / 最高价走，只往有利方向移（海龟、塞柯塔）
+    target: 5,
+    // 目标位：风险的 5 倍，只作参考，不强制离场（琼斯）
+    cost: 1e-3
+    // 每边 0.1%，手续费加滑点
+  };
+  var SIGNAL_SYMS = ["BTC", "ETH"];
+  var SIGNAL_TFS = ["4h", "1d"];
+  var TF_MS = { "15m": 9e5, "1h": 36e5, "4h": 144e5, "1d": 864e5 };
+  var DAY = 864e5;
+  var round = (v) => Math.round(v * 100) / 100;
+  function atrOf(bars) {
+    const out = new Float64Array(bars.length).fill(NaN);
+    const n = RULE.atr;
+    let a = 0;
+    for (let i = 1; i < bars.length; i++) {
+      const [x, y] = [bars[i], bars[i - 1]];
+      const tr = Math.max(x.h - x.l, Math.abs(x.h - y.c), Math.abs(x.l - y.c));
+      a = i <= n ? a + tr / n : (a * (n - 1) + tr) / n;
+      if (i >= n) out[i] = a;
+    }
+    return out;
+  }
+  function gateOf(daily) {
+    const at2 = /* @__PURE__ */ new Map();
+    let sum = 0;
+    daily.forEach((b, i) => {
+      sum += b.c;
+      if (i >= RULE.gate) sum -= daily[i - RULE.gate].c;
+      if (i >= RULE.gate - 1) at2.set(b.t, { ma: sum / RULE.gate, close: b.c, dir: b.c > sum / RULE.gate ? 1 : -1 });
+    });
+    return (closeTime) => at2.get(Math.floor(closeTime / DAY) * DAY - DAY) || null;
+  }
+  var edge = (bars, i, k, dir) => {
+    let v = dir > 0 ? -Infinity : Infinity;
+    for (let j = Math.max(0, i - k + 1); j <= i; j++) v = dir > 0 ? Math.max(v, bars[j].h) : Math.min(v, bars[j].l);
+    return v;
+  };
+  function prepare(bars, daily, tf2) {
+    return { bars, tf: tf2, ms: TF_MS[tf2], atr: atrOf(bars), gate: gateOf(daily) };
+  }
+  function judge(ctx, i) {
+    const { bars, ms, atr, gate: gate2 } = ctx;
+    if (i < RULE.breakout + 1 || !Number.isFinite(atr[i])) return null;
+    const g = gate2(bars[i].t + ms);
+    if (!g) return null;
+    const level = edge(bars, i - 1, RULE.breakout, g.dir);
+    if (g.dir * (bars[i].c - level) <= 0) return null;
+    return { dir: g.dir, level: round(level), close: bars[i].c, n: atr[i], ma: round(g.ma) };
+  }
+  function waiting(ctx, i) {
+    const { bars, ms, atr, gate: gate2 } = ctx;
+    const g = gate2(bars[i].t + ms);
+    if (!g || i < RULE.breakout) return null;
+    const level = edge(bars, i, RULE.breakout, g.dir);
+    const risk = RULE.stopN * atr[i];
+    return { dir: g.dir, level: round(level), stop: round(level - g.dir * risk), target: round(level + g.dir * RULE.target * risk), ma: round(g.ma) };
+  }
+  function advance(ctx, i, pos) {
+    const { bars } = ctx;
+    const x = bars[i];
+    let closed = null;
+    if (pos && x.t >= pos.t) {
+      const s = pos.dir;
+      if (s > 0 ? x.l <= pos.stop : x.h >= pos.stop) {
+        closed = settle(pos, s > 0 ? Math.min(x.o, pos.stop) : Math.max(x.o, pos.stop), x.t);
+        pos = null;
+      } else {
+        const best = s > 0 ? x.h : x.l;
+        const lv = edge(bars, i, RULE.trail, -s);
+        pos = { ...pos, right: pos.right || s * (best - pos.entry) >= pos.risk, stop: round(s > 0 ? Math.max(pos.stop, lv) : Math.min(pos.stop, lv)) };
+      }
+    }
+    let opened = null;
+    if (!pos && bars[i + 1]) {
+      const v = judge(ctx, i);
+      if (v) {
+        const entry = bars[i + 1].o;
+        const stop = round(v.close - v.dir * RULE.stopN * v.n);
+        const risk = v.dir * (entry - stop);
+        if (risk > entry * 1e-3) {
+          opened = { dir: v.dir, bar: x.t, t: bars[i + 1].t, entry, stop0: stop, target: round(entry + v.dir * RULE.target * risk), level: v.level, close: v.close, ma: v.ma };
+          pos = { ...opened, stop, risk, right: false };
+        }
+      }
+    }
+    return { pos, closed, opened };
+  }
+  function settle(pos, price2, bar) {
+    const gross = pos.dir * (price2 - pos.entry);
+    const fee = RULE.cost * (price2 + pos.entry);
+    return { t: pos.t, bar, price: round(price2), r: Math.round((gross - fee) / pos.risk * 1e3) / 1e3, right: pos.right };
+  }
+  function score(trades, risk = 0.01) {
+    const n = trades.length;
+    if (!n) return { n: 0 };
+    let [eq, peak, dd, wins, right, sum, streak, worst] = [1, 1, 0, 0, 0, 0, 0, 0];
+    const curve = [1];
+    [...trades].sort((a, b) => a.end - b.end).forEach((x) => {
+      eq *= 1 + risk * x.r;
+      peak = Math.max(peak, eq);
+      dd = Math.max(dd, 1 - eq / peak);
+      sum += x.r;
+      if (x.right) right++;
+      if (x.r > 0) {
+        wins++;
+        streak = 0;
+      } else worst = Math.max(worst, ++streak);
+      curve.push(eq);
+    });
+    const avg = sum / n;
+    const sd = Math.sqrt(trades.reduce((s, x) => s + (x.r - avg) ** 2, 0) / n);
+    return { n, win: wins / n, right: right / n, avg, sum, sd, dd, now: 1 - eq / peak, ret: eq - 1, streak, worst, curve };
+  }
+  var FIELDS = ["no", "rule", "type", "sym", "tf", "dir", "bar", "t", "entry", "stop", "target", "level", "close", "ma", "price", "r", "right", "at", "late", "prev"];
+  async function fingerprint(e2) {
+    const text = JSON.stringify(FIELDS.map((k) => e2[k] ?? null));
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+  }
+  async function verify(events) {
+    let prev = "";
+    for (const [i, e2] of events.entries()) {
+      if (e2.no !== i + 1 || e2.prev !== prev || e2.hash !== await fingerprint(e2)) return i + 1;
+      prev = e2.hash;
+    }
+    return 0;
+  }
+  function readLog(events) {
+    const list = [];
+    const open = /* @__PURE__ */ new Map();
+    events.forEach((e2) => {
+      const k = `${e2.sym}|${e2.tf}`;
+      if (e2.type === "open") {
+        const s = { ...e2, stop0: e2.stop };
+        list.push(s);
+        open.set(k, s);
+      } else if (open.has(k)) {
+        Object.assign(open.get(k), { end: e2.bar, exit: e2.price, r: e2.r, right: e2.right });
+        open.delete(k);
+      }
+    });
+    return { list, open };
+  }
+  function follow(ctx, rec, done, last) {
+    let pos = rec ? { dir: rec.dir, bar: rec.bar, t: rec.t, entry: rec.entry, stop0: rec.stop0, stop: rec.stop0, target: rec.target, level: rec.level, close: rec.close, ma: rec.ma, risk: rec.dir * (rec.entry - rec.stop0), right: false } : null;
+    const steps = [];
+    for (let i = 0; i <= last; i++) {
+      const { t } = ctx.bars[i];
+      if (t <= done) {
+        if (pos && t >= pos.t) pos = advance(ctx, i, pos).pos || pos;
+        continue;
+      }
+      const s = advance(ctx, i, pos);
+      pos = s.pos;
+      if (s.closed || s.opened) steps.push({ i, closed: s.closed, opened: s.opened });
+    }
+    return { pos, steps };
+  }
+  var lastClosed = (bars, ms, now) => bars.findLastIndex((b, i) => b.t + ms <= now && bars[i + 1]);
+
+  // js/backtest.js
+  var FRAMES = { "4h": [203, 0.355, 0.363, 0.17], "1d": [44, 0.568, 0.709, 0.046], "1h": [767, 0.27, 0.05, 0.337], "15m": [3051, 0.239, -0.259, 1] };
+  var TRADES = {
+    "BTC|4h": [
+      [1520208e6, 15202224e5, 1, 11558.47, 11048.58, 14107.92, 11565, 8756.49, 15203232e5, 11048.58, -1.044, 0],
+      [15210576e5, 1521072e6, -1, 8184.01, 8950.88, 4349.66, 8201, 9024.54, 15214608e5, 8611.64, -0.58, 1],
+      [1522296e6, 15223104e5, -1, 7541.98, 8040.46, 5049.58, 7728, 9298.18, 1522728e6, 7223.36, 0.61, 1],
+      [15259968e5, 15260112e5, -1, 8916.23, 9247.56, 7259.58, 8965, 10103.88, 1526328e6, 8823.99, 0.225, 1],
+      [15264288e5, 15264432e5, -1, 8138.03, 8578.9, 5933.68, 8153, 10173.67, 15268176e5, 8390.8, -0.611, 0],
+      [1527048e6, 15270624e5, -1, 7838, 8137.84, 6338.8, 7860, 10235.51, 15277392e5, 7569, 0.846, 1],
+      [15285888e5, 15286032e5, -1, 7261.03, 7472.61, 6203.13, 7355.54, 10262.57, 15293376e5, 6666.66, 2.743, 1],
+      [15296976e5, 1529712e6, -1, 6045.92, 6309.72, 4726.92, 6070.61, 10061.14, 1529928e6, 6309.72, -1.047, 1],
+      [1531368e6, 15313824e5, -1, 6176.21, 6383.11, 5141.71, 6263, 9152.89, 15316416e5, 6380.28, -1.047, 0],
+      [15332544e5, 15332688e5, -1, 7325.91, 7598.75, 5961.71, 7430, 8371.94, 15343488e5, 6545, 2.811, 1],
+      [15361776e5, 1536192e6, -1, 6697.27, 6931.88, 5524.22, 6710.2, 7803.43, 15367968e5, 6404, 1.194, 1],
+      [1539216e6, 15392304e5, -1, 6340.52, 6474.42, 5671.02, 6430, 7248.68, 1539576e6, 6416, -0.659, 1],
+      [15406416e5, 1540656e6, -1, 6493.86, 6579.41, 6066.11, 6502.8, 7194.82, 15411024e5, 6429.79, 0.598, 1],
+      [15421968e5, 15422112e5, -1, 6231.36, 6341.45, 5680.91, 6340, 7022.33, 15434064e5, 4233, 18.057, 1],
+      [15441264e5, 15441408e5, -1, 3508.75, 3765.09, 2227.05, 3613.13, 6508.02, 1545048e6, 3325, 0.69, 1],
+      [1547136e6, 15471504e5, -1, 3596.73, 3740.07, 2880.03, 3642, 5919.11, 15474816e5, 3658, -0.478, 1],
+      [15487344e5, 15487488e5, -1, 3366.63, 3454.97, 2924.93, 3380.27, 5651.44, 15488496e5, 3454.97, -1.077, 0],
+      [15542352e5, 15542496e5, 1, 4857.19, 4701.72, 5634.54, 4841.44, 4662.37, 15549696e5, 5039, 1.106, 1],
+      [15559488e5, 15559632e5, 1, 5354.69, 5222.81, 6014.09, 5348.39, 4527.8, 15562224e5, 5250.9, -0.867, 1],
+      [1556856e6, 15568704e5, 1, 5695.66, 5560.25, 6372.71, 5600, 4463.88, 15580944e5, 7e3, 9.539, 1],
+      [15588864e5, 15589008e5, 1, 8480, 8100.11, 10379.45, 8275.09, 4530.58, 15592464e5, 8406.6, -0.238, 1],
+      [15604416e5, 1560456e6, 1, 8225.62, 7921.68, 9745.32, 8219.49, 4765.3, 15616512e5, 10800, 8.407, 1],
+      [15626304e5, 15626448e5, 1, 12655.52, 11894.57, 16460.27, 12338.03, 5665.95, 15627888e5, 11894.57, -1.032, 0],
+      [15646752e5, 15646896e5, 1, 10283.71, 9906.97, 12167.41, 10227.98, 6426.17, 1565424e6, 11382.84, 2.86, 1],
+      [1567512e6, 15675264e5, 1, 10684.69, 10355.95, 12328.39, 10604, 7590.29, 15677856e5, 10355.95, -1.064, 0],
+      [15713712e5, 15713856e5, -1, 7911.59, 8116.58, 6886.64, 7917, 8776.64, 15715872e5, 8116.58, -1.078, 0],
+      [1571832e6, 15718464e5, -1, 7425.96, 7662.77, 6241.91, 7816.01, 8859.13, 15720048e5, 7662.77, -1.064, 0],
+      [1573776e6, 15737904e5, -1, 8558.13, 8761.68, 7540.38, 8567.6, 9287.91, 15738048e5, 8761.68, -1.085, 0],
+      [15738192e5, 15738336e5, -1, 8479.45, 8711.34, 7320, 8517, 9287.91, 15748704e5, 7377.69, 4.683, 1],
+      [15763248e5, 15763392e5, -1, 7061.61, 7232.32, 6208.06, 7080.3, 9370.65, 15766992e5, 7150, -0.601, 1],
+      [15779808e5, 15779952e5, -1, 6982.63, 7147.36, 6158.98, 7076.42, 9273.31, 1578024e6, 7147.36, -1.086, 0],
+      [15797664e5, 15797808e5, -1, 8422.98, 8685.85, 7108.63, 8453.35, 8998.8, 15800688e5, 8618, -0.807, 0],
+      [15802416e5, 1580256e6, 1, 9375.34, 9074.13, 10881.39, 9188, 8902.22, 1580616e6, 9204.44, -0.629, 0],
+      [15809184e5, 15809328e5, 1, 9655.93, 9396.54, 10952.88, 9618.79, 8866.05, 1581768e6, 10080, 1.559, 1],
+      [15836976e5, 1583712e6, -1, 8034.76, 8337.01, 6523.51, 8149.27, 8681.41, 15846048e5, 5525, 8.259, 1],
+      [15882048e5, 15882192e5, 1, 9289.97, 8932.4, 11077.82, 8952.89, 7973.22, 15882336e5, 8932.4, -1.051, 0],
+      [15888528e5, 15888672e5, 1, 9516.43, 9104.49, 11576.13, 9460, 8001.27, 15890688e5, 9104.49, -1.045, 1],
+      [15908688e5, 15908832e5, 1, 9697.72, 9392.79, 11222.37, 9625.47, 8055.83, 15909552e5, 9392.79, -1.063, 0],
+      [15910416e5, 1591056e6, 1, 10202.71, 9862.37, 11904.41, 9740, 8066.95, 15910992e5, 9862.37, -1.059, 0],
+      [1592856e6, 15928704e5, 1, 9685.69, 9469.5, 10766.64, 9629.34, 8269.1, 15929856e5, 9469.5, -1.089, 0],
+      [15940368e5, 15940512e5, 1, 9305.02, 9132.47, 10167.77, 9292, 8397.31, 15943536e5, 9160, -0.947, 0],
+      [1595448e6, 15954624e5, 1, 9518.16, 9385.26, 10182.66, 9437.73, 8568.86, 15963408e5, 10831, 9.725, 1],
+      [15976656e5, 159768e7, 1, 12421.84, 12051.72, 14272.44, 12067.35, 8910.13, 1597752e6, 12051.72, -1.066, 0],
+      [15989328e5, 15989472e5, 1, 11923.74, 11666.87, 13208.09, 11824.9, 9054.84, 15990336e5, 11666.87, -1.092, 0],
+      [16000848e5, 16000992e5, 1, 10698.03, 10394.84, 12213.98, 10580.11, 9106.29, 16006176e5, 10745.83, 0.087, 1],
+      [16022304e5, 16022448e5, 1, 11050.44, 10843.61, 12084.59, 10950, 9542.34, 16028208e5, 11250.83, 0.861, 1],
+      [16031088e5, 16031232e5, 1, 11800, 11569.58, 12952.1, 11720.01, 9788.42, 16063488e5, 18e3, 26.778, 1],
+      [16079904e5, 16080048e5, 1, 19479.69, 18882.53, 22465.49, 19420.91, 12113.86, 16085376e5, 22350, 4.737, 1],
+      [16088832e5, 16088976e5, 1, 24574.4, 23401.48, 30439, 24295, 12767.13, 16097472e5, 28624.57, 3.408, 1],
+      [16099632e5, 16099776e5, 1, 36769.36, 33923.98, 50996.26, 35766.58, 14084.61, 16103088e5, 36500, -0.12, 1],
+      [16119072e5, 16119216e5, 1, 37023.83, 34035.02, 51967.88, 35939.12, 16954.2, 1611936e6, 34035.02, -1.024, 0],
+      [16125696e5, 1612584e6, 1, 39386.92, 37237.9, 50132.02, 38708.27, 18003.81, 16133472e5, 46125, 3.096, 1],
+      [16135344e5, 16135488e5, 1, 51116.77, 48275.65, 65322.37, 50689.18, 19956.14, 16139952e5, 50918, -0.106, 1],
+      [1615248e6, 16152624e5, 1, 53840.63, 50972.03, 68183.63, 52640, 23826.1, 16157952e5, 54962.84, 0.353, 1],
+      [16170912e5, 16171056e5, 1, 59240.33, 56737.41, 71754.93, 58430.73, 28587.52, 161748e7, 57641.06, -0.686, 0],
+      [16180272e5, 16180416e5, 1, 60480.4, 58393.84, 70913.2, 60200, 31196.73, 16180848e5, 58393.84, -1.057, 0],
+      [16183008e5, 16183152e5, 1, 62942.21, 60840.78, 73449.36, 61500, 31937.35, 161856e7, 60840.78, -1.059, 0],
+      [1619784e6, 16197984e5, 1, 57180.05, 54421.86, 70971, 56428, 35781.25, 16200864e5, 56035.25, -0.456, 0],
+      [16231104e5, 16231248e5, -1, 32817.09, 35068.67, 21559.19, 33300, 41804.24, 162324e7, 35068.67, -1.03, 0],
+      [1624176e6, 16241904e5, -1, 33870.56, 35921.11, 23617.81, 34600.36, 42939.61, 16242192e5, 35921.11, -1.034, 0],
+      [1624248e6, 16242624e5, -1, 33025.5, 35266.52, 21820.4, 33336, 43021.59, 16245504e5, 34881, -0.858, 1],
+      [16257168e5, 16257312e5, -1, 32487.56, 34043.9, 24705.86, 32699, 44215.84, 16258608e5, 34043.9, -1.043, 0],
+      [16262208e5, 16262352e5, -1, 31830.01, 33115.81, 25401.01, 32077, 44508.89, 16263072e5, 33115.81, -1.051, 0],
+      [16264224e5, 16264368e5, -1, 31086.52, 32321.33, 24912.47, 31133, 44568.51, 16265664e5, 32321.33, -1.051, 0],
+      [1626696e6, 16267104e5, -1, 30687.84, 31860.76, 24823.24, 31020, 44625.23, 16268688e5, 31860.76, -1.053, 1],
+      [16288848e5, 16288992e5, 1, 47799.99, 45876.9, 57415.44, 46743.47, 45225.04, 1629e9, 45876.9, -1.049, 0],
+      [16294608e5, 16294752e5, 1, 48718.38, 46712.3, 58748.78, 48144, 45616.53, 16298208e5, 48050, -0.381, 0],
+      [16306704e5, 16306848e5, 1, 50550.45, 48787.34, 59366, 50485, 46070.66, 1631016e6, 49370, -0.726, 1],
+      [16319376e5, 1631952e6, 1, 48622.01, 46902.17, 57221.21, 48557, 45861.64, 16320816e5, 46902.17, -1.056, 0],
+      [16332768e5, 16332912e5, 1, 48774.76, 46948.12, 57907.96, 48495, 45132.12, 16333488e5, 46948.12, -1.052, 0],
+      [16333632e5, 16333776e5, 1, 49380, 47418.49, 59187.55, 49228.08, 45078.56, 16340688e5, 54080, 2.343, 1],
+      [16341696e5, 1634184e6, 1, 58065.99, 55598.16, 70405.14, 57839.04, 45029.54, 1634904e6, 61322.22, 1.271, 1],
+      [16358544e5, 16358688e5, 1, 64018.74, 61530.68, 76459.04, 63710.63, 45254.6, 16359552e5, 61530.68, -1.05, 0],
+      [16363296e5, 1636344e6, 1, 65200, 63156.7, 75416.5, 64270, 45403.88, 16365744e5, 63156.7, -1.063, 1],
+      [16402752e5, 16402896e5, 1, 51110, 49241.69, 60451.55, 49576.13, 47259.24, 1640664e6, 49412, -0.963, 0],
+      [16409664e5, 16409808e5, -1, 45728.28, 47618.66, 36276.38, 45900, 47789.1, 16410528e5, 47618.66, -1.049, 0],
+      [16413984e5, 16414128e5, -1, 44685.93, 46431.82, 35956.48, 45500, 47992.01, 16419168e5, 42786.7, 1.038, 1],
+      [16427088e5, 16427232e5, -1, 40680.92, 42235.32, 32908.92, 41138.56, 48661.8, 16431696e5, 37550, 1.964, 1],
+      [16451136e5, 1645128e6, -1, 41204.22, 42861.85, 32916.07, 41550.56, 49406.87, 16457328e5, 39283.07, 1.11, 1],
+      [16492464e5, 16492608e5, -1, 44168.36, 45650.97, 36755.31, 44200, 48262.5, 16502976e5, 40870.36, 2.167, 1],
+      [16508592e5, 16508736e5, -1, 38453.92, 39659.74, 32424.82, 38536.51, 47827.35, 16509024e5, 39659.74, -1.065, 0],
+      [16513488e5, 16513632e5, -1, 37630.8, 38904.25, 31263.55, 37702.26, 47342, 1651464e6, 38904.25, -1.06, 0],
+      [1651752e6, 16517664e5, -1, 36909.67, 38293.44, 29990.82, 37386.38, 46927.75, 16526448e5, 31083.37, 4.161, 1],
+      [16548768e5, 16548912e5, -1, 28980.03, 30121.12, 23274.58, 29218.96, 41251.94, 1655784e6, 21090, 6.871, 1],
+      [16565616e5, 1656576e6, -1, 19435.89, 20330.21, 14964.29, 19770.51, 38088.41, 16566336e5, 20330.21, -1.044, 0],
+      [16588368e5, 16588512e5, -1, 20746.81, 21733.7, 15812.36, 20750.01, 34629.78, 16589376e5, 21733.7, -1.043, 0],
+      [16608816e5, 1660896e6, -1, 21907.37, 22725.94, 17814.52, 22664.69, 32634.93, 16613568e5, 21800, 0.078, 1],
+      [1661544e6, 16615584e5, -1, 20239.14, 20984.88, 16510.44, 20529.74, 31880.13, 1662696e6, 20180, 0.025, 1],
+      [16635456e5, 166356e7, -1, 18775.89, 19508.8, 15111.34, 19320.01, 29463.79, 16636032e5, 19508.8, -1.052, 0],
+      [1665648e6, 16656624e5, -1, 18754.09, 19165.71, 16695.99, 18860, 26894.42, 16656768e5, 19165.71, -1.092, 1],
+      [166788e7, 16678944e5, -1, 19796.9, 20377.7, 16892.9, 20031.24, 23873.88, 16679232e5, 20377.7, -1.069, 0],
+      [16679232e5, 16679376e5, -1, 18255.24, 19177.15, 13645.69, 19229, 23873.88, 1669248e6, 16706, 1.643, 1],
+      [16712208e5, 16712352e5, -1, 16631.5, 17061.95, 14479.25, 16732.36, 20644.61, 16715376e5, 16880.58, -0.657, 0],
+      [167364e7, 16736544e5, 1, 19930.01, 19425.14, 22454.36, 19406.26, 19514.26, 16740576e5, 20573.13, 1.194, 1],
+      [16742448e5, 16742592e5, 1, 22666, 21944.94, 26271.3, 21650, 19564.92, 16750944e5, 22841.19, 0.18, 1],
+      [16764912e5, 16765056e5, 1, 24322.87, 23679.5, 27539.72, 23452, 19705.39, 16765776e5, 23679.5, -1.075, 1],
+      [16787088e5, 16787232e5, 1, 23981.72, 22893.82, 29421.22, 22662.09, 19704.1, 16795008e5, 26872, 2.61, 1],
+      [16811424e5, 16811568e5, 1, 29173.05, 28579.18, 32142.4, 28775, 20727.07, 16816896e5, 29966, 1.236, 1],
+      [16852896e5, 1685304e6, 1, 27525.99, 27018.25, 30064.69, 27495.83, 22766.81, 16855056e5, 27018.25, -1.107, 1],
+      [16872768e5, 16872912e5, 1, 27982.77, 27311.72, 31338.02, 27179.03, 23916.28, 1687968e6, 29930, 2.815, 1],
+      [1689264e6, 16892784e5, 1, 31606, 30928.11, 34995.45, 31500, 25446.91, 16893504e5, 30928.11, -1.092, 0],
+      [16923024e5, 16923168e5, -1, 26623.41, 27306.55, 23207.71, 27700, 27262.65, 16928064e5, 26299, 0.397, 1],
+      [16944336e5, 1694448e6, -1, 25115.98, 25552.28, 22934.48, 25372.51, 27610.98, 16944768e5, 25552.28, -1.116, 0],
+      [16955856e5, 16956e8, -1, 26248.39, 26624.82, 24366.24, 26315.02, 27858.45, 16958016e5, 26624.82, -1.14, 0],
+      [16969824e5, 16969968e5, -1, 27016.04, 27504.59, 24573.29, 27033.1, 28031.18, 16974e8, 27130, -0.344, 0],
+      [16980192e5, 16980336e5, 1, 30736.68, 30008.47, 34377.73, 30379.99, 28044.11, 16999056e5, 36534.04, 7.869, 1],
+      [17008272e5, 17008416e5, 1, 38221.1, 37214.73, 43252.95, 38035.46, 29121.07, 17010144e5, 37214.73, -1.075, 0],
+      [17014176e5, 1701432e6, 1, 38580.17, 37761.89, 42671.57, 38450, 29487.22, 17022528e5, 43058.42, 5.373, 1],
+      [17030736e5, 1703088e6, 1, 44027.2, 42742.11, 50452.65, 43497, 30925.68, 1703448e6, 43291.1, -0.641, 0],
+      [17041392e5, 17041536e5, 1, 44179.55, 43142.84, 49363.1, 43946, 32026.43, 17042832e5, 43142.84, -1.084, 1],
+      [17047296e5, 1704744e6, 1, 46979.36, 45399.86, 54876.86, 45879.63, 32524.61, 17048304e5, 45399.86, -1.058, 0],
+      [17064144e5, 17064288e5, 1, 42388.82, 41361, 47527.92, 42246.82, 33738.07, 17085168e5, 50760.37, 8.054, 1],
+      [17089632e5, 17089776e5, 1, 54487.1, 53248.59, 60679.65, 52985, 36345.73, 17096544e5, 61320, 5.424, 1],
+      [17101296e5, 1710144e6, 1, 71019.99, 68394.61, 84146.89, 69990, 38867.06, 1710432e6, 68620.82, -0.967, 1],
+      [1711368e6, 17113824e5, 1, 69792.06, 66814.98, 84677.46, 69436.24, 41780.12, 1711944e6, 69009, -0.31, 0],
+      [17125632e5, 17125776e5, 1, 72404, 70238.04, 83233.8, 71366, 44770.28, 17126352e5, 70238.04, -1.066, 0],
+      [17157888e5, 17158032e5, 1, 66006.23, 64119.94, 75437.68, 65057.26, 51350.64, 17164944e5, 66753.42, 0.326, 1],
+      [17175888e5, 17176032e5, 1, 71580.01, 69980.84, 79575.86, 71379.21, 54766.65, 1717776e6, 69980.84, -1.089, 0],
+      [17201376e5, 1720152e6, -1, 55228, 57366.68, 44534.6, 56771, 58480.85, 17202672e5, 57366.68, -1.053, 0],
+      [17209296e5, 1720944e6, 1, 60062.01, 58223.81, 69253.01, 59850, 59122.99, 17217504e5, 65777, 3.041, 1],
+      [17220816e5, 1722096e6, 1, 68844, 67029.12, 77918.4, 68474.55, 60550.79, 17221104e5, 67029.12, -1.075, 0],
+      [17227728e5, 17227872e5, -1, 59086.01, 61474.72, 47142.46, 59850, 61396.7, 17231184e5, 57736.05, 0.516, 1],
+      [17244432e5, 17244576e5, 1, 64037.24, 61914.22, 74652.34, 63819.16, 63119.37, 17247456e5, 62657, -0.71, 0],
+      [1725408e6, 17254224e5, -1, 56653.99, 58519.45, 47326.69, 57128, 63767.88, 17258976e5, 57008, -0.251, 1],
+      [17274384e5, 17274528e5, 1, 66006.01, 64412.64, 73972.86, 65986, 63859.83, 17276544e5, 64633.52, -0.943, 0],
+      [17277984e5, 17278128e5, -1, 61755.99, 63306.5, 54003.44, 61814.01, 63722.66, 1728216e6, 62484.85, -0.55, 1],
+      [1728576e6, 17285904e5, -1, 59727.27, 61343.63, 51645.47, 59828.11, 63524.28, 1728648e6, 61343.63, -1.075, 0],
+      [17292528e5, 17292672e5, 1, 68735.34, 66999.59, 77414.09, 68424, 63319.78, 1729512e6, 67544, -0.765, 0],
+      [17301312e5, 17301456e5, 1, 69629.99, 68173.14, 76914.24, 69519.52, 63271.19, 17304768e5, 68830, -0.644, 1],
+      [17308512e5, 17308656e5, 1, 74348.53, 71917.52, 86503.58, 73620.12, 63509.77, 1732536e6, 95734.77, 8.727, 1],
+      [17333568e5, 17333712e5, 1, 102964, 99746.19, 119053.05, 99e3, 67513.09, 17334144e5, 99746.19, -1.063, 0],
+      [17342928e5, 17343072e5, 1, 104463.99, 101733.21, 118117.89, 103490, 69228.56, 1734552e6, 102473.01, -0.805, 1],
+      [17361216e5, 1736136e6, 1, 99037.57, 97084.97, 108800.57, 98976.91, 72310.86, 17362512e5, 97276.79, -1.002, 1],
+      [1737072e6, 17370864e5, 1, 101051.73, 98063.59, 115992.43, 100866.66, 74195.43, 1737936e6, 102195.7, 0.315, 1],
+      [17415504e5, 17415648e5, -1, 80734.48, 84754.11, 60636.33, 81500, 83275.59, 17419536e5, 84539.85, -0.988, 1],
+      [17424144e5, 17424288e5, 1, 86845.93, 84230.98, 99920.68, 85950, 84371.89, 17424864e5, 84230.98, -1.065, 0],
+      [17428032e5, 17428176e5, 1, 87689.52, 85862.57, 96824.27, 87453.67, 84903.61, 17430048e5, 85862.57, -1.095, 0],
+      [17432352e5, 17432496e5, -1, 82293.56, 84328.29, 72119.91, 83175.25, 85689.81, 17434944e5, 84328.29, -1.082, 0],
+      [17439552e5, 17439696e5, -1, 79614.34, 82164.34, 66864.34, 81211.24, 86663.04, 17442144e5, 82164.34, -1.063, 1],
+      [1745352e6, 17453664e5, 1, 93442.99, 91186.35, 104726.19, 91695, 88392.48, 17463888e5, 95209.07, 0.699, 1],
+      [17466624e5, 17466768e5, 1, 99152.79, 97074.52, 109544.14, 97895.68, 90704.42, 17470656e5, 102315.14, 1.425, 1],
+      [17475984e5, 17476128e5, 1, 106454.27, 104162.85, 117911.37, 105980, 92638.49, 17476128e5, 104162.85, -1.092, 0],
+      [17478288e5, 17478432e5, 1, 108973.34, 106223.35, 122723.29, 107985.05, 93001.67, 17478432e5, 106223.35, -1.078, 0],
+      [1747872e6, 17478864e5, 1, 111780.84, 108524.53, 128062.39, 110797.38, 93203.02, 17480016e5, 108524.53, -1.068, 0],
+      [1749456e6, 17494704e5, 1, 107759.21, 105901.49, 117047.81, 106794.67, 95307.71, 17497584e5, 106600, -0.739, 1],
+      [1751184e6, 17511984e5, 1, 108477.12, 106775.49, 116985.27, 108272.45, 96193.51, 17512848e5, 106775.49, -1.126, 0],
+      [1751472e6, 17514864e5, 1, 109676.14, 107844.51, 118834.29, 108789.99, 96286.66, 17516304e5, 107844.51, -1.119, 0],
+      [17520768e5, 17520912e5, 1, 111749.99, 109996.67, 120516.59, 110529.18, 96523.95, 1752552e6, 116840.01, 2.773, 1],
+      [1754784e6, 17547984e5, 1, 118500, 116578.31, 128108.45, 117944.05, 99652.17, 17551728e5, 118050.11, -0.357, 1],
+      [17575056e5, 175752e7, 1, 113853.99, 111862.77, 123810.09, 113384.62, 101890.23, 17579232e5, 114740.99, 0.331, 1],
+      [17580384e5, 17580528e5, 1, 116800.13, 115142.27, 125089.43, 116757.99, 102640.27, 17581248e5, 115142.27, -1.14, 0],
+      [17581536e5, 1758168e6, 1, 117581.67, 115661.19, 127184.07, 117286.73, 102954.38, 17582832e5, 115661.19, -1.121, 0],
+      [17593056e5, 175932e7, 1, 116789.57, 114926.06, 126107.12, 114792, 104744.39, 17598384e5, 121510, 2.405, 1],
+      [17615088e5, 17615232e5, 1, 114559.41, 112128.53, 126713.81, 114e3, 108769.66, 1761696e6, 112128.53, -1.093, 0],
+      [17622288e5, 17622432e5, -1, 104490.73, 107430.47, 89792.03, 105306.56, 109834.15, 1762704e6, 104168, 0.039, 1],
+      [17630496e5, 1763064e6, -1, 98682.13, 101887.81, 82653.73, 98944.36, 110410.14, 1764e9, 88127.64, 3.234, 1],
+      [17658e8, 17658144e5, -1, 87033.21, 89346.04, 75469.06, 87577.36, 108543.32, 17659728e5, 89346.04, -1.076, 0],
+      [17660736e5, 1766088e6, -1, 84483.8, 87349.63, 70154.65, 85146.64, 108275.18, 17661024e5, 87349.63, -1.06, 0],
+      [17689248e5, 17689392e5, -1, 89725.77, 91565.36, 80527.82, 89859.06, 105726.22, 17695872e5, 89523.16, 0.013, 1],
+      [1769688e6, 17697024e5, -1, 84934.02, 87224.71, 73480.57, 86074.72, 104701.58, 17705808e5, 71751.33, 5.686, 1],
+      [17718048e5, 17718192e5, -1, 64934.18, 66828.81, 55461.03, 65631.83, 98941.55, 17720208e5, 66828.81, -1.07, 1],
+      [17741664e5, 17741808e5, -1, 68217.94, 70200.99, 58302.69, 68228.5, 92804.26, 17742528e5, 70200.99, -1.07, 0],
+      [17745984e5, 17746128e5, -1, 66702.78, 68941.14, 55510.98, 67360.66, 91779.54, 17749152e5, 68169.65, -0.716, 0],
+      [1778904e6, 17789184e5, -1, 78369.78, 80011.87, 70159.33, 78659, 81956.41, 17793504e5, 78180.01, 0.02, 1],
+      [17794656e5, 177948e7, -1, 75860.44, 77348.78, 68418.74, 76051, 80972.02, 17795664e5, 77348.78, -1.103, 1],
+      [17799264e5, 17799408e5, -1, 73258, 74905.74, 65019.3, 74243.99, 80162.49, 17812512e5, 63933.02, 5.576, 1],
+      [17823024e5, 17823168e5, -1, 60250, 61968.72, 51656.4, 61938, 76490.61, 1782936e6, 60780.57, -0.379, 1],
+      [17854992e5, 17855136e5, -1, 62716.57, 64065.44, 55972.22, 62742.47, 71639.49, 17857728e5, 64011.99, -1.054, 0],
+      [17872128e5, 17872272e5, 1, 71927.07, 70292.48, 80100.02, 70022, 69034.94, 17879328e5, 77632.58, 3.399, 1],
+      [17884512e5, 17884656e5, 1, 81755.41, 79753.35, 91765.71, 81478.87, 69541.6, 17885232e5, 79753.35, -1.081, 0],
+      [17897328e5, 17897472e5, 1, 80725.6, 78818.86, 90259.3, 79890, 70372.64, 1790568e6, 83183, 1.203, 1],
+      [1792584e6, 17925984e5, 1, 84540.01, 82912.5, 92677.56, 84168, 72689.98, 17926272e5, 82912.5, -1.103, 0],
+      [1794528e6, 17945424e5, -1, 68965.01, 70975.84, 58910.86, 71113.06, 73136.87, 17954352e5, 62341.94, 3.228, 1],
+      [17962704e5, 17962848e5, -1, 56173.55, 58451.73, 44782.65, 57300.38, 71368.3, 17968032e5, 48766.96, 3.205, 1],
+      [17974224e5, 17974368e5, -1, 42846.72, 45111.83, 31521.17, 43411, 69476.34, 17974656e5, 45111.83, -1.039, 0]
+    ],
+    "BTC|1d": [
+      [15285888e5, 15286752e5, -1, 6765, 7545.82, 2860.9, 7032.95, 10255.37, 15317856e5, 6818.16, -0.085, 1],
+      [15421536e5, 154224e7, -1, 5917.2, 6271.11, 4147.65, 6205, 7005.2, 15456096e5, 4139.99, 4.993, 1],
+      [15541632e5, 15542496e5, 1, 4857.19, 4603.64, 6124.94, 4198, 4662.37, 15632352e5, 9727, 19.149, 1],
+      [15717888e5, 15718752e5, -1, 7468.47, 8224.16, 3690.02, 7710, 8871.24, 15719616e5, 8224.16, -1.021, 0],
+      [15743808e5, 15744672e5, -1, 7268.23, 8089.75, 3160.63, 7300, 9389.01, 15782688e5, 7695.38, -0.538, 1],
+      [15801696e5, 1580256e6, 1, 9375.34, 8685.1, 12826.54, 9198.98, 8902.22, 15826752e5, 9250, -0.209, 1],
+      [15836256e5, 1583712e6, -1, 8034.76, 8834.01, 4038.51, 8055.89, 8681.41, 15857856e5, 6957.96, 1.329, 1],
+      [15888096e5, 1588896e6, 1, 9986.3, 9020.24, 14816.6, 9460, 8010.08, 15890688e5, 9020.24, -1.02, 0],
+      [15909696e5, 1591056e6, 1, 10202.71, 9194.28, 15244.86, 10067, 8066.95, 15918336e5, 9194.28, -1.019, 0],
+      [1595808e6, 15958944e5, 1, 11029.96, 10420.24, 14078.56, 10228.99, 8622.2, 15990912e5, 11117.64, 0.107, 1],
+      [16032384e5, 16033248e5, 1, 12780.75, 12028.75, 16540.75, 12050.85, 9868.7, 1618704e6, 54800.01, 55.787, 1],
+      [16213824e5, 16214688e5, -1, 36671.23, 45470.27, -7323.97, 42001, 39777.76, 16236288e5, 40841, -0.483, 0],
+      [16284672e5, 16285536e5, 1, 46248.87, 41340.83, 70789.07, 45310, 44956.25, 16309728e5, 43927.7, -0.491, 1],
+      [16334784e5, 16335648e5, 1, 55315, 49885.29, 82463.55, 52920, 44989.72, 16371936e5, 58373, 0.542, 1],
+      [16415136e5, 16416e8, -1, 41566.48, 46585.18, 16472.98, 42000.3, 48119.04, 1644192e6, 43505, -0.403, 1],
+      [16517088e5, 16517952e5, -1, 36552.97, 40231.41, 18160.77, 37386.38, 46802.87, 16539552e5, 32222, 1.159, 1],
+      [1654992e6, 16550784e5, -1, 26574.53, 29841.77, 10238.33, 26700, 40817.76, 16572384e5, 21888, 1.42, 1],
+      [16624224e5, 16625088e5, -1, 18790.61, 20615.39, 9666.71, 18910.94, 30621.35, 16626816e5, 20615.39, -1.022, 0],
+      [1667952e6, 16680384e5, -1, 15922.68, 17733.49, 6868.63, 17166.83, 23650.48, 16680384e5, 17733.49, -1.019, 0],
+      [1673568e6, 16736544e5, 1, 19930.01, 19027.31, 24443.51, 19117.04, 19514.26, 16759872e5, 21688, 1.901, 1],
+      [16764192e5, 16765056e5, 1, 24322.87, 22786.23, 32006.07, 24255, 19705.39, 16772832e5, 22786.23, -1.031, 0],
+      [16790112e5, 16790976e5, 1, 27395.13, 25076.63, 38987.63, 26386.87, 19823.03, 16820352e5, 27200.24, -0.108, 1],
+      [16873056e5, 1687392e6, 1, 29993.89, 27981.42, 40056.24, 29969.39, 24037.9, 16901568e5, 29512, -0.269, 0],
+      [16922304e5, 16923168e5, -1, 26623.41, 28107.37, 19203.61, 28585.7, 27262.65, 16932672e5, 28107.37, -1.037, 0],
+      [16943904e5, 16944768e5, -1, 25162.53, 26559.09, 18179.73, 25166, 27617.09, 16944768e5, 26559.09, -1.037, 0],
+      [16980192e5, 16981056e5, 1, 33069.99, 31118.04, 42829.74, 30379.99, 28069.29, 1705536e6, 40750, 3.897, 1],
+      [1707696e6, 17077824e5, 1, 49917.28, 46807.03, 65468.53, 48969.48, 34898.79, 17129664e5, 63772.29, 4.418, 1],
+      [17200512e5, 17201376e5, -1, 57050.02, 61269.36, 35953.32, 58402, 58480.85, 17209152e5, 61269.36, -1.028, 0],
+      [17289504e5, 17290368e5, 1, 67074.14, 62674.75, 89071.09, 66500, 63348.88, 17355168e5, 92232.54, 5.682, 1],
+      [17460576e5, 1746144e6, 1, 96489.9, 90286.86, 127505.1, 95758.04, 89851.36, 17490816e5, 102e3, 0.856, 1],
+      [17521056e5, 1752192e6, 1, 116010.01, 110435.98, 143880.16, 111999.79, 96697.78, 17540064e5, 114723.16, -0.272, 1],
+      [17550432e5, 17551296e5, 1, 123306.44, 117700.18, 151337.74, 123218, 99973.11, 17551296e5, 117700.18, -1.043, 0],
+      [17622144e5, 17623008e5, -1, 101497.23, 109204.34, 62961.68, 102e3, 109919.26, 17652384e5, 94150, 0.928, 1],
+      [17698176e5, 1769904e6, -1, 78741.1, 84712.09, 48886.15, 81118, 104156.41, 17725824e5, 70983, 1.274, 1],
+      [17803584e5, 17804448e5, -1, 66760.84, 71101.79, 45056.09, 70466, 79277.85, 17839872e5, 64700, 0.444, 1],
+      [17870976e5, 1787184e6, 1, 69334.78, 66147.28, 85272.28, 66956.15, 69034.94, 17894304e5, 76046.58, 2.06, 1],
+      [17899488e5, 17900352e5, 1, 86620.01, 81822.08, 110609.66, 82300, 70618.67, 17914176e5, 81822.08, -1.035, 0]
+    ],
+    "ETH|4h": [
+      [15213168e5, 15213312e5, -1, 547.98, 593.62, 319.78, 547.28, 596.49, 15216048e5, 572.01, -0.551, 1],
+      [1522296e6, 15223104e5, -1, 414.46, 451.34, 230.06, 440.14, 606.53, 15227712e5, 410, 0.099, 1],
+      [1524528e6, 15245424e5, 1, 669.06, 633.87, 845.01, 649.11, 630.4, 15246288e5, 633.87, -1.037, 1],
+      [15253056e5, 152532e7, 1, 717.99, 678.11, 917.39, 712.99, 646.46, 15256512e5, 748, 0.716, 1],
+      [15270192e5, 15270336e5, -1, 640.86, 675.22, 469.06, 656, 688.68, 15277824e5, 585.83, 1.566, 1],
+      [15286032e5, 15286176e5, -1, 559.5, 583.28, 440.6, 564.93, 712.39, 15293376e5, 512.04, 1.951, 1],
+      [15298128e5, 15298272e5, -1, 436.71, 466.74, 286.56, 450, 716.48, 15299136e5, 466.74, -1.03, 0],
+      [15302448e5, 15302592e5, -1, 415.59, 441.67, 285.19, 416.45, 716.77, 15303024e5, 441.67, -1.033, 0],
+      [15312096e5, 1531224e6, -1, 435.09, 457.33, 323.89, 443.73, 703.85, 15316416e5, 445.36, -0.501, 0],
+      [1533024e6, 15330384e5, -1, 438.25, 452.97, 364.65, 446.1, 660.18, 15344928e5, 304.45, 9.039, 1],
+      [15361344e5, 15361488e5, -1, 257.55, 271.62, 187.2, 271.88, 536.95, 153684e7, 200.51, 4.021, 1],
+      [1539216e6, 15392304e5, -1, 205.62, 214.06, 163.42, 216.51, 442.95, 1539576e6, 203.56, 0.196, 1],
+      [15408144e5, 15408288e5, -1, 198.56, 202.7, 177.86, 202.14, 424.36, 15411168e5, 201.45, -0.795, 1],
+      [15421824e5, 15421968e5, -1, 204.57, 210.18, 176.52, 207.62, 394.77, 15434208e5, 122.35, 14.598, 1],
+      [15440544e5, 15440688e5, -1, 102.1, 109.18, 66.7, 102.36, 330.26, 1545048e6, 87.64, 2.016, 1],
+      [15471072e5, 15471216e5, -1, 130.98, 139.66, 87.58, 131, 252.55, 15474672e5, 127.12, 0.415, 1],
+      [15486336e5, 1548648e6, -1, 107.77, 111.92, 87.02, 111.04, 222.22, 15491376e5, 110.61, -0.737, 1],
+      [1551672e6, 15516864e5, -1, 126.78, 132.64, 97.48, 126.84, 171.17, 15517872e5, 132.64, -1.044, 0],
+      [15542352e5, 15542496e5, 1, 163.26, 157.67, 191.21, 160.24, 152.88, 15543216e5, 157.67, -1.057, 1],
+      [15546816e5, 1554696e6, 1, 179.87, 169.48, 231.82, 177.81, 151.71, 15549264e5, 169.48, -1.034, 0],
+      [15571584e5, 15571728e5, 1, 174.95, 167.89, 210.25, 171.3, 143.74, 15572592e5, 167.89, -1.049, 1],
+      [15575616e5, 1557576e6, 1, 188.12, 178.63, 235.57, 182.76, 142.85, 1558584e6, 238, 5.211, 1],
+      [15589008e5, 15589152e5, 1, 264.35, 249.34, 339.4, 264, 145.39, 15592464e5, 260, -0.325, 1],
+      [15606144e5, 15606288e5, 1, 268.29, 257.25, 323.49, 266.15, 153.64, 15616224e5, 298, 2.64, 1],
+      [15649632e5, 15649776e5, 1, 229.28, 221.12, 270.08, 224.51, 190.01, 15651936e5, 221.12, -1.055, 1],
+      [1567008e6, 15670224e5, -1, 171.32, 179.89, 128.47, 179.53, 200.23, 156744e7, 174.98, -0.467, 0],
+      [15687792e5, 15687936e5, 1, 216.04, 208.02, 256.14, 215.13, 205.03, 15688512e5, 208.02, -1.053, 0],
+      [15689088e5, 15689232e5, 1, 221.47, 212.02, 268.72, 217.27, 205.42, 15691104e5, 212.02, -1.046, 0],
+      [15693408e5, 15693552e5, -1, 164.86, 178.74, 95.46, 186.75, 207.41, 15698448e5, 176.72, -0.879, 0],
+      [15717888e5, 15718032e5, -1, 166.41, 172.19, 137.51, 168.66, 212.66, 15720048e5, 172.19, -1.059, 1],
+      [15738192e5, 15738336e5, -1, 179.89, 185.45, 152.09, 180.63, 214.5, 1573992e6, 185.45, -1.066, 0],
+      [15741504e5, 15741648e5, -1, 174.65, 179.73, 149.25, 175.01, 214.92, 1574856e6, 151.5, 4.493, 1],
+      [15760656e5, 157608e7, -1, 142.81, 146.61, 123.81, 143.15, 208.43, 15770304e5, 130.99, 3.038, 1],
+      [15804144e5, 15804288e5, 1, 184.71, 177.93, 218.61, 182.24, 175.32, 1580472e6, 177.93, -1.053, 0],
+      [1580616e6, 15806304e5, 1, 187.17, 179.86, 223.72, 187, 175.01, 15818544e5, 256.08, 9.366, 1],
+      [15835248e5, 15835392e5, 1, 244.93, 232.81, 305.53, 241.4, 179.37, 15836256e5, 232.81, -1.039, 0],
+      [15840432e5, 15840576e5, -1, 107.67, 132.14, -14.68, 123, 179.35, 15840576e5, 132.14, -1.01, 0],
+      [158724e7, 15872544e5, 1, 187.4, 177.98, 234.5, 185.32, 171.91, 15872976e5, 177.98, -1.039, 0],
+      [15877872e5, 15878016e5, 1, 194.76, 184.83, 244.41, 193.63, 172.01, 15885504e5, 202.07, 0.696, 1],
+      [158976e7, 15897744e5, 1, 215.1, 205.77, 261.75, 214.81, 174.72, 1589976e6, 205.77, -1.045, 0],
+      [1590696e6, 15907104e5, 1, 220.24, 212.76, 257.64, 215.75, 175.95, 15915312e5, 236, 2.046, 1],
+      [15928272e5, 15928416e5, 1, 241.49, 235.16, 273.14, 238.73, 184.81, 1593e9, 235.16, -1.075, 1],
+      [1594008e6, 15940224e5, 1, 232.82, 226.94, 262.22, 232.71, 190.96, 1594872e6, 236.83, 0.602, 1],
+      [1595448e6, 15954624e5, 1, 263.75, 256.57, 299.65, 246.66, 200.46, 15968016e5, 380.77, 16.208, 1],
+      [15973488e5, 15973632e5, 1, 424.54, 402.73, 533.59, 407, 222.7, 15978096e5, 412.47, -0.592, 0],
+      [15987888e5, 15988032e5, 1, 416.81, 400.65, 497.61, 412.81, 239.31, 15991344e5, 418.04, 0.024, 1],
+      [16015392e5, 16015536e5, 1, 368.55, 356, 431.3, 368.2, 261.86, 1601568e6, 356, -1.058, 0],
+      [1602288e6, 16023024e5, 1, 376.29, 363.61, 439.69, 370.45, 271.95, 16028208e5, 369.85, -0.567, 1],
+      [16033536e5, 1603368e6, 1, 415.34, 400.62, 488.94, 401.49, 286.41, 16036992e5, 401.3, -1.009, 0],
+      [16045776e5, 1604592e6, 1, 414.18, 397.26, 498.78, 410.25, 302.7, 1605456e6, 452, 2.184, 1],
+      [16056288e5, 16056432e5, 1, 483.07, 464.98, 573.52, 478.01, 318.43, 1605672e6, 464.98, -1.052, 0],
+      [16058592e5, 16058736e5, 1, 505.19, 484.13, 610.49, 495.31, 322.41, 16063488e5, 532.51, 1.248, 1],
+      [160812e7, 16081344e5, 1, 620.19, 596.53, 738.49, 600.89, 370.29, 16084944e5, 625.76, 0.183, 1],
+      [16090704e5, 16090848e5, 1, 697.74, 655.22, 910.34, 669.95, 391.64, 16103232e5, 1065, 8.596, 1],
+      [16110288e5, 16110432e5, 1, 1374.73, 1250.5, 1995.88, 1348.33, 484.05, 16111296e5, 1250.5, -1.021, 0],
+      [16122816e5, 1612296e6, 1, 1516.29, 1410.78, 2043.84, 1475, 559.46, 16126992e5, 1554.44, 0.332, 1],
+      [16131456e5, 161316e7, 1, 1840.36, 1725.65, 2413.91, 1837.86, 630.47, 16133472e5, 1739.88, -0.907, 0],
+      [16136064e5, 16136208e5, 1, 1892.45, 1786.03, 2424.55, 1871.72, 674.68, 16139808e5, 1803.14, -0.874, 1],
+      [16151472e5, 16151616e5, 1, 1726.46, 1609.17, 2312.91, 1696, 786.34, 16155504e5, 1725, -0.042, 1],
+      [16156512e5, 16156656e5, 1, 1926.9, 1816.23, 2480.25, 1900, 821.8, 16157808e5, 1816.23, -1.034, 0],
+      [16170912e5, 16171056e5, 1, 1848.86, 1773.95, 2223.41, 1841, 937.86, 16171776e5, 1773.95, -1.048, 0],
+      [16172064e5, 16172208e5, 1, 1900.63, 1818.61, 2310.73, 1862.55, 945.19, 16177824e5, 1975.24, 0.862, 1],
+      [16183008e5, 16183152e5, 1, 2229.16, 2138.35, 2683.21, 2203.46, 1055.76, 1618704e6, 2300, 0.73, 1],
+      [16190928e5, 16191072e5, 1, 2610.76, 2410.79, 3610.61, 2574, 1145.2, 16191216e5, 2410.79, -1.025, 0],
+      [16195248e5, 16195392e5, 1, 2663.01, 2458.28, 3686.66, 2644.47, 1195.67, 1620864e6, 3650, 4.79, 1],
+      [16250832e5, 16250976e5, 1, 2275.68, 2114.08, 3083.68, 2250, 1934.89, 16251264e5, 2114.08, -1.027, 0],
+      [16253712e5, 16253856e5, 1, 2334.47, 2193.88, 3037.42, 2287.78, 1958.5, 1625472e6, 2193.88, -1.032, 0],
+      [16262208e5, 16262352e5, -1, 1884.21, 1996.98, 1320.36, 1918, 2035.23, 1626264e6, 1996.98, -1.034, 0],
+      [16264224e5, 16264368e5, -1, 1852.26, 1965.99, 1283.61, 1865, 2048.19, 16265664e5, 1965.99, -1.034, 0],
+      [1626696e6, 16267104e5, -1, 1820.25, 1924.23, 1300.35, 1844.45, 2065.45, 16268688e5, 1924.23, -1.036, 1],
+      [16270704e5, 16270848e5, 1, 2124.26, 2009.72, 2696.96, 2094.28, 2092.9, 1629216e6, 3111.13, 8.57, 1],
+      [16296768e5, 16296912e5, 1, 3340.22, 3187.4, 4104.32, 3335, 2328.5, 16298208e5, 3187.4, -1.043, 0],
+      [16303968e5, 16304112e5, 1, 3429.9, 3279.56, 4181.6, 3377.89, 2389.17, 16310016e5, 3830, 2.613, 1],
+      [16330752e5, 16330896e5, 1, 3235.48, 3043.89, 4193.43, 3174.5, 2640.12, 1633896e6, 3480, 1.241, 1],
+      [16341984e5, 16342128e5, 1, 3735.74, 3569.65, 4566.19, 3695, 2754.36, 16345008e5, 3720.04, -0.139, 1],
+      [16347312e5, 16347456e5, 1, 4081, 3907.55, 4948.25, 3971, 2812.33, 16349184e5, 3907.55, -1.046, 1],
+      [16354656e5, 163548e7, 1, 4379.84, 4174.24, 5407.84, 4375, 2903.81, 16356816e5, 4174.24, -1.042, 0],
+      [16358544e5, 16358688e5, 1, 4511.43, 4313.92, 5498.98, 4477.46, 2943.63, 16361856e5, 4420.08, -0.508, 0],
+      [16363296e5, 1636344e6, 1, 4720.51, 4558.76, 5529.26, 4665.87, 3011.16, 16365744e5, 4574.04, -0.963, 0],
+      [16378416e5, 1637856e6, 1, 4475.65, 4255.9, 5574.4, 4451, 3140.16, 16379136e5, 4255.9, -1.04, 0],
+      [16382592e5, 16382736e5, 1, 4590.47, 4364.98, 5717.92, 4551, 3149.24, 16385472e5, 4390.94, -0.925, 0],
+      [16402752e5, 16402896e5, 1, 4133.64, 3956.36, 5020.04, 4113.43, 3302.31, 16406496e5, 4e3, -0.8, 0],
+      [16416576e5, 1641672e6, -1, 3028.75, 3218.56, 2079.7, 3064.42, 3411.98, 16419168e5, 3218.56, -1.033, 0],
+      [16427232e5, 16427376e5, -1, 2837.21, 3007.21, 1987.21, 2987.15, 3486.02, 16431984e5, 2556.78, 1.618, 1],
+      [16451856e5, 16452e8, -1, 2800.46, 2959.9, 2003.26, 2829.01, 3579.01, 16458192e5, 2753.55, 0.259, 1],
+      [16465968e5, 16466112e5, -1, 2551.3, 2688.54, 1865.1, 2557.98, 3553.61, 1646784e6, 2685.12, -1.013, 0],
+      [16492752e5, 16492896e5, -1, 3168.52, 3307.33, 2474.47, 3171.26, 3486.72, 16494048e5, 3307.33, -1.047, 0],
+      [1649664e6, 16496784e5, -1, 3051.57, 3172.42, 2447.32, 3143.15, 3490.38, 16503264e5, 3086.1, -0.337, 1],
+      [16508448e5, 16508592e5, -1, 2875.58, 2972.71, 2389.93, 2883.22, 3480.55, 16509024e5, 2972.71, -1.06, 0],
+      [16513488e5, 16513632e5, -1, 2726.67, 2843.57, 2142.17, 2767, 3460.61, 16514352e5, 2843.57, -1.048, 0],
+      [1651824e6, 16518384e5, -1, 2676.04, 2796.64, 2073.04, 2683, 3436.65, 16526448e5, 2147.54, 4.342, 1],
+      [1653552e6, 16535664e5, -1, 1816.56, 1914.51, 1326.81, 1903.18, 3226.21, 16538832e5, 1890, -0.788, 1],
+      [16548768e5, 16548912e5, -1, 1669.01, 1757.03, 1228.91, 1708.01, 3025.7, 16556688e5, 1153, 5.83, 1],
+      [1656576e6, 16565904e5, -1, 1018.48, 1095.44, 633.68, 1043.65, 2718.62, 16566336e5, 1095.44, -1.027, 0],
+      [16609392e5, 16609536e5, -1, 1609, 1705.42, 1126.9, 1675.3, 2237.25, 16612704e5, 1655.44, -0.515, 0],
+      [1661544e6, 16615584e5, -1, 1508.18, 1602.37, 1037.23, 1523.67, 2192.14, 1661832e6, 1568.72, -0.675, 0],
+      [16635168e5, 16635312e5, -1, 1380.78, 1463.48, 967.28, 1405.52, 2051.98, 16642368e5, 1349.33, 0.347, 1],
+      [1665648e6, 16656624e5, -1, 1243.09, 1280.96, 1053.74, 1267.01, 1869.79, 16656768e5, 1280.96, -1.067, 1],
+      [166788e7, 16678944e5, -1, 1492, 1566.6, 1119, 1502.32, 1640.1, 16679232e5, 1566.6, -1.041, 0],
+      [16679232e5, 16679376e5, -1, 1315.39, 1422.46, 780.04, 1422.94, 1640.1, 1668888e6, 1234, 0.736, 1],
+      [16689312e5, 16689456e5, -1, 1167.76, 1221.34, 899.86, 1171.13, 1542.01, 16692336e5, 1190, -0.459, 1],
+      [16711776e5, 1671192e6, -1, 1212.84, 1253.31, 1010.49, 1218.01, 1425.72, 16715088e5, 1211.99, -0.039, 1],
+      [167364e7, 16736544e5, 1, 1451.21, 1410.77, 1653.41, 1438, 1395.75, 16740576e5, 1518.76, 1.597, 1],
+      [16742448e5, 16742592e5, 1, 1658.53, 1598.65, 1957.93, 1610, 1412.24, 16744752e5, 1598.65, -1.054, 0],
+      [1675296e6, 16753104e5, 1, 1671.13, 1610.81, 1972.73, 1660, 1437.59, 16756128e5, 1625.93, -0.804, 0],
+      [16765488e5, 16765632e5, 1, 1724.14, 1664.49, 2022.39, 1712.24, 1439.97, 16765776e5, 1664.49, -1.057, 0],
+      [16787088e5, 16787232e5, 1, 1664.69, 1587.43, 2050.99, 1622.6, 1422.19, 16793712e5, 1722, 0.698, 1],
+      [16805952e5, 16806096e5, 1, 1864.9, 1808.48, 2147, 1847.28, 1439.9, 16810128e5, 1841.46, -0.481, 1],
+      [16813728e5, 16813872e5, 1, 1985.39, 1931.25, 2256.09, 1942.98, 1463.84, 16818912e5, 2051, 1.137, 1],
+      [16833024e5, 16833168e5, 1, 1990.97, 1934.54, 2273.12, 1964.72, 1532.13, 168336e7, 1934.54, -1.07, 0],
+      [16848e8, 16848144e5, 1, 1866.01, 1832.2, 2035.06, 1846.7, 1566.99, 16848864e5, 1832.2, -1.109, 0],
+      [1685304e6, 16853184e5, 1, 1908.64, 1870.58, 2098.94, 1872.5, 1577.89, 16855056e5, 1870.58, -1.099, 0],
+      [16872768e5, 16872912e5, 1, 1782.09, 1738.06, 2002.24, 1778.25, 1642.38, 16877952e5, 1861.01, 1.71, 1],
+      [16883568e5, 16883712e5, 1, 1966.83, 1913.93, 2231.33, 1959.2, 1681.83, 1688544e6, 1913.93, -1.073, 0],
+      [1689264e6, 16892784e5, 1, 1995.26, 1950.45, 2219.31, 1965.57, 1715.92, 16893504e5, 1950.45, -1.088, 0],
+      [16923024e5, 16923168e5, -1, 1681.49, 1727.83, 1449.79, 1726, 1797.62, 16928064e5, 1694.75, -0.359, 1],
+      [1693584e6, 16935984e5, -1, 1619.23, 1658.49, 1422.93, 1621.75, 1802.17, 16939152e5, 1647.5, -0.803, 0],
+      [16944192e5, 16944336e5, -1, 1586.54, 1613.58, 1451.34, 1600, 1801.63, 16945056e5, 1613.58, -1.118, 1],
+      [16968384e5, 16968528e5, -1, 1590.65, 1623.3, 1427.4, 1606.73, 1801.18, 16974288e5, 1575.36, 0.371, 1],
+      [16991424e5, 16991568e5, 1, 1888.59, 1838.42, 2139.44, 1875, 1774.78, 16999776e5, 2012.1, 2.384, 1],
+      [17008128e5, 17008272e5, 1, 2097.01, 2030.24, 2430.86, 2092.46, 1785.15, 17010144e5, 2040.35, -0.911, 0],
+      [17015328e5, 17015472e5, 1, 2158.76, 2105.3, 2426.06, 2133.02, 1794.77, 17022528e5, 2316.38, 2.865, 1],
+      [17037072e5, 17037216e5, 1, 2378.35, 2306.03, 2739.95, 2376.59, 1849.23, 17038656e5, 2306.03, -1.065, 0],
+      [1704888e6, 17049024e5, 1, 2449.3, 2351.44, 2938.6, 2431.3, 1883.75, 17055936e5, 2500.05, 0.468, 1],
+      [17073216e5, 1707336e6, 1, 2419.97, 2363.77, 2700.97, 2392.4, 1952.58, 17096544e5, 3360, 16.624, 1],
+      [1709712e6, 17097264e5, 1, 3879.74, 3657.17, 4992.59, 3822.04, 2111.7, 17101152e5, 3791.26, -0.432, 0],
+      [17101296e5, 1710144e6, 1, 4001.4, 3827.31, 4871.85, 3993.75, 2166.78, 17104176e5, 3828.98, -1.035, 0],
+      [1712592e6, 17126064e5, 1, 3702.8, 3573.72, 4348.2, 3672.11, 2432.91, 1712664e6, 3573.72, -1.056, 0],
+      [17139456e5, 171396e7, 1, 3281.97, 3167.17, 3855.97, 3277.85, 2560.83, 17139744e5, 3167.17, -1.056, 0],
+      [17142624e5, 17142768e5, 1, 3308.86, 3195.35, 3876.41, 3293.56, 2592.17, 17143488e5, 3195.35, -1.057, 0],
+      [17159472e5, 17159616e5, 1, 3111.54, 3017.04, 3584.04, 3059.53, 2722.15, 17169984e5, 3750.6, 6.69, 1],
+      [17201232e5, 17201376e5, -1, 3059.7, 3170.92, 2503.6, 3088.25, 3088.72, 1720512e6, 3097.06, -0.391, 1],
+      [17209872e5, 17210016e5, 1, 3245.2, 3148.51, 3728.65, 3225.13, 3129.74, 17217504e5, 3411.4, 1.65, 1],
+      [17226e8, 17226144e5, -1, 3039, 3169.28, 2387.6, 3080.02, 3219.61, 17231328e5, 2556.23, 3.663, 1],
+      [17247888e5, 17248032e5, -1, 2457.33, 2557.71, 1955.43, 2536.22, 3255.27, 1724904e6, 2557.71, -1.05, 0],
+      [1725408e6, 17254224e5, -1, 2372.99, 2475.49, 1860.49, 2392.96, 3249.16, 17254656e5, 2475.49, -1.047, 0],
+      [1725624e6, 17256384e5, -1, 2290.21, 2398.14, 1750.56, 2306.65, 3244.92, 1725984e6, 2381.41, -0.888, 1],
+      [17278848e5, 17278992e5, -1, 2371.77, 2468.8, 1886.62, 2414, 3113.03, 1728216e6, 2441.64, -0.77, 0],
+      [17296992e5, 17297136e5, -1, 2512.51, 2588.13, 2134.41, 2529.66, 3013.8, 17301456e5, 2566.33, -0.779, 1],
+      [17307504e5, 17307648e5, -1, 2398.21, 2481.34, 1982.56, 2405.8, 2964.03, 17308512e5, 2481.34, -1.059, 0],
+      [17311248e5, 17311392e5, 1, 3030.37, 2907.53, 3644.57, 2995.22, 2956.24, 17315856e5, 3105, 0.558, 1],
+      [17323632e5, 17323776e5, 1, 3460.34, 3307.27, 4225.69, 3425.92, 2960.06, 17324496e5, 3307.27, -1.044, 0],
+      [17327088e5, 17327232e5, 1, 3552.79, 3383.34, 4400.04, 3546.66, 2967.9, 17332272e5, 3554.32, -0.033, 1],
+      [17333136e5, 1733328e6, 1, 3820.99, 3670.35, 4574.19, 3760, 2991.65, 17337456e5, 3831.9, 0.022, 1],
+      [17343648e5, 17343792e5, 1, 4056.89, 3904.86, 4817.04, 4025.18, 3003.82, 17344656e5, 3904.86, -1.052, 0],
+      [17359056e5, 173592e7, 1, 3565.14, 3454.16, 4120.04, 3547.95, 2984.19, 17362512e5, 3572.42, 1e-3, 1],
+      [17385264e5, 17385408e5, -1, 2869.68, 3039.37, 2021.23, 2894.4, 2983.15, 17393904e5, 2725.04, 0.819, 1],
+      [17404272e5, 17404416e5, -1, 2513.52, 2643.79, 1862.17, 2605.44, 2936.27, 17409312e5, 2381.6, 0.975, 1],
+      [17410464e5, 17410608e5, -1, 2074.89, 2261.24, 1143.14, 2076.26, 2925.48, 17411616e5, 2261.24, -1.023, 0],
+      [17416224e5, 17416368e5, -1, 1869.43, 2024.54, 1093.88, 1989.66, 2912.08, 17420688e5, 1948.22, -0.533, 0],
+      [17431344e5, 17431488e5, -1, 1910.21, 1978.26, 1569.96, 1927.58, 2862.94, 17435088e5, 1904.96, 0.021, 1],
+      [17439552e5, 17439696e5, -1, 1626.24, 1711.72, 1198.84, 1735, 2839.11, 17446176e5, 1669.59, -0.546, 1],
+      [17491536e5, 1749168e6, -1, 2414.02, 2520.83, 1879.97, 2468.56, 2673.09, 17492112e5, 2520.83, -1.046, 0],
+      [17494992e5, 17495136e5, 1, 2680.13, 2591.37, 3123.93, 2679.88, 2660.34, 17497728e5, 2591.37, -1.059, 1],
+      [17504352e5, 17504496e5, -1, 2414.84, 2520.42, 1886.94, 2436.98, 2615, 1750752e6, 2448.8, -0.368, 1],
+      [17520624e5, 17520768e5, 1, 2656.84, 2580.95, 3036.29, 2647, 2488.61, 1753272e6, 3616.54, 12.563, 1],
+      [17536464e5, 17536608e5, 1, 3872.11, 3723.58, 4614.76, 3868.08, 2485.58, 17538048e5, 3723.58, -1.051, 0],
+      [17545968e5, 17546112e5, 1, 3910.3, 3761.45, 4654.55, 3878.67, 2506.84, 17554752e5, 4368, 3.019, 1],
+      [17558784e5, 17558928e5, 1, 4833, 4601.09, 5992.55, 4788, 2586.59, 17560944e5, 4601.09, -1.041, 0],
+      [17576352e5, 17576496e5, 1, 4505.55, 4381.97, 5123.45, 4490.64, 2768.44, 17579376e5, 4498.22, -0.132, 1],
+      [17593488e5, 17593632e5, 1, 4348.03, 4214.53, 5015.53, 4344, 2986.97, 17598672e5, 4440, 0.623, 1],
+      [17615088e5, 17615232e5, 1, 4158.46, 4022.42, 4838.66, 4110, 3269.94, 17616816e5, 4022.42, -1.06, 0],
+      [17633952e5, 17634096e5, -1, 2982.27, 3161.87, 2084.27, 3004, 3466.5, 17634816e5, 3161.87, -1.034, 0],
+      [1763568e6, 17635824e5, -1, 2881.66, 3057.77, 2001.11, 2946.56, 3478.88, 17635968e5, 3057.77, -1.034, 0],
+      [17636544e5, 17636688e5, -1, 2847.89, 3029.36, 1940.54, 2873.64, 3484.84, 1764e9, 2885.75, -0.24, 1],
+      [17659872e5, 17660016e5, -1, 2820.28, 2955.16, 2145.88, 2876, 3564.2, 17660592e5, 2955.16, -1.043, 0],
+      [17660736e5, 1766088e6, -1, 2781.92, 2923.65, 2073.27, 2791.02, 3565.73, 17661024e5, 2923.65, -1.04, 0],
+      [17689104e5, 17689248e5, -1, 3033, 3126.36, 2566.2, 3065.55, 3660.84, 17695296e5, 2968.49, 0.627, 1],
+      [17697312e5, 17697456e5, -1, 2741.12, 2858.28, 2155.32, 2754.53, 3671.07, 17705808e5, 2145.26, 5.044, 1],
+      [17718048e5, 17718192e5, -1, 1862.88, 1931.66, 1518.98, 1907, 3488.89, 1771848e6, 1931.66, -1.055, 0],
+      [17718912e5, 17719056e5, -1, 1832.03, 1906.83, 1458.03, 1837.13, 3478.62, 17719776e5, 1906.83, -1.05, 0],
+      [17745984e5, 17746128e5, -1, 1991.8, 2076.84, 1566.6, 2023.04, 3116.23, 17748576e5, 2076.84, -1.048, 0],
+      [17774784e5, 17774928e5, -1, 2233.69, 2301.05, 1896.89, 2258.24, 2762.25, 17776368e5, 2301.05, -1.067, 0],
+      [17785872e5, 17786016e5, -1, 2261.86, 2315.94, 1991.46, 2265.61, 2656.14, 17786592e5, 2315.94, -1.085, 0],
+      [17786736e5, 1778688e6, -1, 2236.48, 2293.56, 1951.08, 2256.27, 2647.84, 177876e7, 2293.56, -1.079, 0],
+      [17788464e5, 17788608e5, -1, 2222.86, 2283.3, 1920.66, 2234.13, 2629.99, 17813808e5, 1693.59, 8.692, 1],
+      [17823024e5, 17823168e5, -1, 1618.08, 1676.71, 1324.93, 1635.65, 2351.17, 17827488e5, 1611.02, 0.065, 1],
+      [17856e8, 17856144e5, -1, 1837.29, 1886.3, 1592.24, 1848.09, 2111.24, 17856864e5, 1886.3, -1.076, 0],
+      [17871696e5, 1787184e6, 1, 2252.81, 2182.86, 2602.56, 2115, 2004.4, 17879328e5, 2414.64, 2.247, 1],
+      [1789128e6, 17891424e5, 1, 2559.43, 2475.15, 2980.83, 2546.66, 2050.03, 17892864e5, 2475.15, -1.06, 0],
+      [17899776e5, 1789992e6, 1, 2725.38, 2641.21, 3146.23, 2707.7, 2077.15, 17901792e5, 2641.21, -1.064, 0],
+      [17937936e5, 1793808e6, 1, 2426, 2350.77, 2802.15, 2391.55, 2157.8, 179388e7, 2350.77, -1.063, 0],
+      [1794168e6, 17941824e5, -1, 2127.46, 2197.47, 1777.41, 2206.28, 2156, 17954352e5, 1763.33, 5.146, 1],
+      [17962704e5, 17962848e5, -1, 1577.71, 1649.49, 1218.81, 1603.23, 2093.19, 1796328e6, 1649.49, -1.045, 1],
+      [17964144e5, 17964288e5, -1, 1414.43, 1528.48, 844.18, 1480, 2087.03, 17968176e5, 1518.35, -0.937, 1],
+      [17974224e5, 17974368e5, -1, 1315.11, 1386.6, 957.66, 1351.2, 2051.24, 17974656e5, 1386.6, -1.038, 0]
+    ],
+    "ETH|1d": [
+      [15212448e5, 15213312e5, -1, 547.98, 698.44, -204.32, 570, 596.49, 15237504e5, 530, 0.112, 1],
+      [15253056e5, 1525392e6, 1, 779, 675.64, 1295.8, 745, 648.67, 15259968e5, 675.64, -1.014, 0],
+      [15287616e5, 1528848e6, -1, 493, 584.18, 37.1, 501.12, 713.87, 15317856e5, 495.98, -0.044, 0],
+      [15336e8, 15336864e5, -1, 378.2, 431.33, 112.55, 396.61, 630.14, 15395616e5, 239, 2.608, 1],
+      [15421536e5, 154224e7, -1, 187.43, 207.74, 85.88, 189.01, 392.29, 15455232e5, 118, 3.403, 1],
+      [15546816e5, 1554768e6, 1, 178.71, 161.18, 266.36, 177.81, 151.49, 15549408e5, 161.18, -1.019, 0],
+      [15575328e5, 15576192e5, 1, 190.2, 169.56, 293.4, 185.87, 142.77, 15600384e5, 231.1, 1.961, 1],
+      [15610752e5, 15611616e5, 1, 294.25, 263.83, 446.35, 288.62, 159.13, 15628032e5, 271.22, -0.776, 1],
+      [15657408e5, 15658272e5, -1, 187.08, 217.44, 35.28, 191.84, 194.87, 1568592e6, 190.45, -0.123, 0],
+      [15743808e5, 15744672e5, -1, 149.55, 168.51, 54.75, 153.45, 214.89, 15782688e5, 138.19, 0.584, 1],
+      [15803424e5, 15804288e5, 1, 184.71, 167.45, 271.01, 179.5, 175.32, 15827616e5, 213.14, 1.624, 1],
+      [15839712e5, 15840576e5, -1, 107.67, 151.73, -112.63, 155.55, 179.35, 15846624e5, 151.73, -1.006, 0],
+      [15907968e5, 15908832e5, 1, 243.71, 218.28, 370.86, 227.3, 176.41, 15921792e5, 218.28, -1.018, 0],
+      [1595376e6, 15954624e5, 1, 263.75, 244.96, 357.7, 253.8, 200.46, 15991776e5, 370, 5.621, 1],
+      [16046208e5, 16047072e5, 1, 455.91, 413.16, 669.66, 420.73, 305.31, 16140384e5, 1490.46, 24.154, 1],
+      [16173216e5, 1617408e6, 1, 2133.69, 1876.06, 3421.84, 2042.34, 969.64, 16213824e5, 2668, 2.055, 1],
+      [16280352e5, 16281216e5, 1, 2724.55, 2373.72, 4478.7, 2697.61, 2166.9, 1632096e6, 3005, 0.783, 1],
+      [1634688e6, 16347744e5, 1, 4161.37, 3712.05, 6407.97, 4027.88, 2823.09, 16371936e5, 4063.48, -0.236, 1],
+      [16415136e5, 16416e8, -1, 3198.68, 3679.13, 796.43, 3300, 3411.98, 16444512e5, 3269.7, -0.161, 1],
+      [16520544e5, 16521408e5, -1, 2229, 2545.29, 647.55, 2484, 3407.85, 16578432e5, 1280, 2.989, 1],
+      [16634592e5, 16635456e5, -1, 1334.51, 1556.27, 225.71, 1356.17, 2043.91, 1666656e6, 1383.99, -0.235, 0],
+      [1667952e6, 16680384e5, -1, 1102.73, 1299.94, 116.68, 1190, 1622.81, 16680384e5, 1299.94, -1.012, 0],
+      [16734816e5, 1673568e6, 1, 1415.91, 1327.45, 1858.21, 1398, 1394.46, 16759872e5, 1518, 1.121, 1],
+      [16790112e5, 16790976e5, 1, 1789.26, 1629.07, 2590.21, 1780.02, 1426.25, 16823808e5, 1806, 0.082, 1],
+      [16892064e5, 16892928e5, 1, 2004.49, 1879.28, 2630.54, 1976.16, 1719.85, 1689552e6, 1879.28, -1.031, 0],
+      [16922304e5, 16923168e5, -1, 1681.49, 1779.3, 1192.44, 1798.17, 1797.62, 16959456e5, 1669.5, 0.088, 1],
+      [16991424e5, 16992288e5, 1, 1891.71, 1779.47, 2452.91, 1875, 1774.57, 170424e7, 2116.6, 1.968, 1],
+      [17048448e5, 17049312e5, 1, 2584.37, 2360.27, 3704.87, 2445.8, 1887.3, 17058816e5, 2360.27, -1.022, 0],
+      [17078688e5, 17079552e5, 1, 2774.8, 2586.42, 3716.7, 2717.32, 1979.89, 17108064e5, 3176.16, 2.099, 1],
+      [17162496e5, 1716336e6, 1, 3789.59, 3440.92, 5532.94, 3730.71, 2760.32, 1718064e6, 3498, -0.857, 0],
+      [17227296e5, 1722816e6, -1, 2688.91, 3004.64, 1110.26, 2810, 3224.38, 17267904e5, 2564.83, 0.376, 1],
+      [1731024e6, 17311104e5, 1, 2961.75, 2719.86, 4171.2, 2916.11, 2956.24, 17345664e5, 3500, 2.198, 1],
+      [17384544e5, 17385408e5, -1, 2869.68, 3271.95, 858.33, 2920, 2983.15, 17456256e5, 1834.86, 2.561, 1],
+      [17495136e5, 17496e8, 1, 2816.41, 2538.4, 4206.46, 2788, 2657.78, 17497728e5, 2538.4, -1.019, 0],
+      [17521056e5, 1752192e6, 1, 2951.29, 2682.65, 4294.49, 2879.22, 2484.11, 17584992e5, 4236, 4.756, 1],
+      [17622144e5, 17623008e5, -1, 3287.05, 3748.02, 982.2, 3435, 3370.11, 17652384e5, 3240.35, 0.087, 1],
+      [17697312e5, 17698176e5, -1, 2707.37, 2977.72, 1355.62, 2754.53, 3669.53, 17725824e5, 2148.39, 2.05, 1],
+      [17803584e5, 17804448e5, -1, 1859.84, 2018.24, 1067.84, 1956.04, 2486.12, 17839008e5, 1833.4, 0.144, 1],
+      [17870976e5, 1787184e6, 1, 2252.81, 2112.26, 2955.56, 1981.24, 2004.4, 17914176e5, 2436.89, 1.276, 1]
+    ]
+  };
+
+  // js/record.js
+  var SNAPSHOT = { "log": { "since": 1798023240007, "events": [{ "no": 1, "rule": "v1", "type": "open", "sym": "BTC", "tf": "1d", "dir": -1, "bar": 17944416e5, "t": 1794528e6, "entry": 71460, "stop": 75995.16, "target": 48784.2, "level": 72727.27, "close": 71460, "ma": 73136.87, "late": true, "at": 1798023240007, "prev": "", "hash": "59f6d80ed4824625a757424ac662c1ca" }, { "no": 2, "rule": "v1", "type": "open", "sym": "ETH", "tf": "1d", "dir": -1, "bar": 1794096e6, "t": 17941824e5, "entry": 2127.46, "stop": 2321.5, "target": 1157.26, "level": 2174.08, "close": 2127.46, "ma": 2156, "late": true, "at": 1798023240007, "prev": "59f6d80ed4824625a757424ac662c1ca", "hash": "55b427f1b17ea4f72bcd42211da63264" }] }, "status": { "at": 1798023240007, "done": { "BTC|4h": 17979984e5, "BTC|1d": 17978976e5, "ETH|4h": 17979984e5, "ETH|1d": 17978976e5 }, "view": { "BTC|4h": { "call": "观望", "next": { "dir": -1, "level": 42507, "stop": 44651.64, "target": 31783.79, "ma": 68708.39 } }, "BTC|1d": { "call": "开空", "stop": 59639.82 }, "ETH|4h": { "call": "观望", "next": { "dir": -1, "level": 1304.55, "stop": 1381.9, "target": 917.8, "ma": 2038.2 } }, "ETH|1d": { "call": "开空", "stop": 1670.97 } }, "n": 2 } };
+
+  // js/signals.js
+  var REPO = "xiongshuai401-debug/BTC";
+  var PROOF = `https://github.com/${REPO}/commits/main/record/log.json`;
+  var PLACES = [`https://xiongshuai401-debug.github.io/BTC/record/`, `https://raw.githubusercontent.com/${REPO}/main/record/`];
+  var NEED = 500;
+  var ENOUGH = 20;
+  var covered = (sym2, tf2) => SIGNAL_SYMS.includes(sym2) && SIGNAL_TFS.includes(tf2);
+  var past = (sym2, tf2) => (TRADES[`${sym2}|${tf2}`] || []).map(([bar, t, dir, entry, stop0, target, level, ma, end, exit, r, right]) => ({ sym: sym2, tf: tf2, bar, t, dir, entry, stop0, target, level, ma, end, exit, r, right: !!right, from: "回测" }));
+  function rsi(bars, n = 14) {
+    let g = 0;
+    let d = 0;
+    for (let i = 1; i < bars.length; i++) {
+      const ch = bars[i].c - bars[i - 1].c;
+      const k = i <= n ? i : n;
+      g += (Math.max(ch, 0) - g) / k;
+      d += (Math.max(-ch, 0) - d) / k;
+    }
+    return bars.length > n ? 100 - 100 / (1 + g / (d || 1e-12)) : NaN;
+  }
+  var Signals = class {
+    constructor({ candles, store: store2, now, onChange }) {
+      Object.assign(this, { candles, store: store2, now, onChange });
+      this.bars = /* @__PURE__ */ new Map();
+      this.busy = /* @__PURE__ */ new Map();
+      this.adopt(SNAPSHOT.log, SNAPSHOT.status);
+      this.online = null;
+    }
+    /* ---------- 存档 ---------- */
+    adopt(log, status) {
+      this.log = log;
+      this.status = status;
+      const { list, open } = readLog(log.events);
+      this.list = list.map((x) => ({ ...x, from: "存档" }));
+      this.open = open;
+      this.memo = null;
+      this.check();
+    }
+    // 指纹一条接一条地核对；另外记住上次见过的最后一条，它必须原样还在
+    async check() {
+      const { events } = this.log;
+      this.intact = null;
+      if (!globalThis.crypto?.subtle) return;
+      const seal = this.store.get("seal");
+      const bad = await verify(events);
+      if (events !== this.log.events) return;
+      const gone = seal && events[seal.no - 1]?.hash !== seal.hash && events.length >= seal.no;
+      this.intact = !bad && !gone;
+      if (this.intact && events.length >= (seal?.no || 0)) this.store.set("seal", { no: events.length, hash: events.at(-1)?.hash });
+      this.onChange();
+    }
+    async pull() {
+      const tag = Math.floor(Date.now() / 3e4);
+      const read = async (u) => {
+        const r = await fetch(`${u}?${tag}`, { signal: AbortSignal.timeout(12e3), cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      };
+      const tries = PLACES.map(async (base) => {
+        const [log, status] = await Promise.all([read(`${base}log.json`), read(`${base}status.json`)]);
+        if (!Array.isArray(log?.events) || status?.n !== log.events.length) throw new Error("两份文件不是同一次写入的");
+        if (status.at > this.status.at) this.adopt(log, status);
+        this.online = true;
+        this.onChange();
+      });
+      const done = await Promise.allSettled(tries);
+      if (done.every((x) => x.status === "rejected")) {
+        this.online = false;
+        this.onChange();
+      }
+    }
+    /* ---------- 行情：信号只用从接口取回的完整 K 线，不用图上拼出来的 ---------- */
+    fresh(sym2, tf2) {
+      const b = this.bars.get(`${sym2}|${tf2}`);
+      if (!b) return false;
+      const edge2 = Math.floor(this.now() / TF_MS[tf2]) * TF_MS[tf2];
+      return b.at >= edge2 && b.cs.at(-1).t >= edge2;
+    }
+    async load(sym2, tf2) {
+      if (!covered(sym2, tf2)) return;
+      await Promise.all([.../* @__PURE__ */ new Set(["1d", tf2])].map((x) => {
+        const key = `${sym2}|${x}`;
+        if (this.fresh(sym2, x) || this.busy.has(key)) return this.busy.get(key);
+        const at2 = this.now();
+        const job = this.candles(sym2, x, { limit: NEED }).then(({ src, rows: rows2 }) => {
+          this.bars.set(key, { cs: rows2, src, at: at2 });
+          this.memo = null;
+        }).finally(() => this.busy.delete(key));
+        this.busy.set(key, job);
+        return job;
+      }));
+      this.onChange();
+    }
+    // 每次收盘后立刻重新判断；收盘后一小时内勤一点去看存档写好没有
+    start(current2) {
+      const tick = async () => {
+        if (!document.hidden) {
+          const [sym2, tf2] = current2();
+          if (covered(sym2, tf2) && !(this.fresh(sym2, tf2) && this.fresh(sym2, "1d"))) await this.load(sym2, tf2).catch(() => {
+          });
+          const into = this.now() % TF_MS["4h"];
+          const behind = this.status.at < this.now() - into;
+          const gap = behind && into > 6e4 && into < 36e5 ? 6e4 : 6e5;
+          if (Date.now() - (this.pulled || 0) > gap) {
+            this.pulled = Date.now();
+            this.pull();
+          }
+        }
+        setTimeout(tick, 3e3);
+      };
+      tick();
+    }
+    /* ---------- 判断 ---------- */
+    state(sym2, tf2) {
+      if (!covered(sym2, tf2)) return { kind: "off" };
+      const key = `${sym2}|${tf2}`;
+      const [b, d] = [this.bars.get(key), this.bars.get(`${sym2}|1d`)];
+      if (!b || !d) return { kind: "wait-data" };
+      if (this.memo?.key === key && this.memo.b === b && this.memo.d === d) return this.memo.out;
+      const ms = TF_MS[tf2];
+      const ctx = prepare(b.cs, d.cs, tf2);
+      const last = lastClosed(b.cs, ms, b.at);
+      const done = this.status.done[key];
+      let out = { kind: "gap" };
+      if (last > RULE.breakout && b.cs[0].t <= done) {
+        const { pos, steps } = follow(ctx, this.open.get(key), done, last);
+        const next = waiting(ctx, last);
+        const extra = steps.flatMap((s) => s.opened ? [{ ...s.opened, sym: sym2, tf: tf2, from: "待存档" }] : []);
+        steps.forEach((s) => {
+          if (!s.closed) return;
+          const x = extra.find((e2) => e2.t === s.closed.t);
+          if (x) Object.assign(x, { end: s.closed.bar, exit: s.closed.price, r: s.closed.r, right: s.closed.right });
+        });
+        out = {
+          kind: pos ? pos.bar === b.cs[last].t ? "fresh" : "hold" : "wait",
+          pos,
+          next,
+          extra,
+          ms,
+          bar: b.cs[last].t,
+          until: b.cs[last].t + 2 * ms,
+          saved: done >= b.cs[last].t,
+          ma: next?.ma,
+          n: ctx.atr[last],
+          rsi: rsi(b.cs.slice(0, last + 1)),
+          src: b.src
+        };
+      }
+      this.memo = { key, b, d, out };
+      return out;
+    }
+    /** 一个标的一个周期的全部信号：回测 + 存档 + 刚判断出来还没写进存档的 */
+    all(sym2, tf2) {
+      if (!covered(sym2, tf2)) return [];
+      return [...past(sym2, tf2), ...this.list.filter((x) => x.sym === sym2 && x.tf === tf2), ...this.state(sym2, tf2).extra || []];
+    }
+    /** 存档成绩：只算收盘一小时内就记下的，补记的不算 */
+    record() {
+      const real = this.list.filter((x) => !x.late);
+      return { all: this.list, real, done: score(real.filter((x) => x.end)), open: real.filter((x) => !x.end).length };
+    }
+    /** 最近连着亏了几次，和历史上最长的一次比 */
+    streak(sym2, tf2) {
+      const closed = this.all(sym2, tf2).filter((x) => x.end).sort((a, b) => a.end - b.end);
+      let n = 0;
+      while (n < closed.length && closed[closed.length - 1 - n].r <= 0) n++;
+      return { n, worst: score(closed.slice(0, closed.length - n)).worst || 0 };
+    }
+    /** 规则体检：把存档成绩放进回测里随机抽同样多次来比，看它排在多靠后 */
+    health() {
+      const real = this.list.filter((x) => !x.late && x.end);
+      if (real.length < ENOUGH) return { level: "few", n: real.length, need: ENOUGH };
+      const pool = Object.fromEntries(SIGNAL_TFS.map((tf2) => [tf2, SIGNAL_SYMS.flatMap((s) => past(s, tf2)).filter((x) => x.t >= CUT).map((x) => x.r)]));
+      const sum = real.reduce((a, x) => a + x.r, 0);
+      let seed = 666;
+      const pick2 = (a) => {
+        seed = seed * 16807 % 2147483647;
+        return a[seed % a.length];
+      };
+      let worse = 0;
+      for (let k = 0; k < 2e3; k++) if (real.reduce((a, x) => a + pick2(pool[x.tf]), 0) <= sum) worse++;
+      const rank = worse / 2e3;
+      return { level: rank < 0.05 ? "bad" : rank < 0.2 ? "weak" : "ok", n: real.length, rank };
+    }
+  };
+  var CUT = Date.UTC(2022, 0, 1);
 
   // js/events.js
   var CHECKED = "2026-12-23";
@@ -1815,11 +2828,11 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     shut: "股票代币照常交易，但成交变少，价格容易突然跳动。",
     early: "比平时早三小时收盘，之后股票代币成交变少。"
   };
-  var e = (at, title, kind, org, until) => ({ at: Date.parse(at), until: until && Date.parse(until), title, why: WHY[kind], org, data: kind !== "shut" && kind !== "early" });
-  var cpi = (at, m) => e(at, `美国 ${m} 月 CPI 通胀`, "cpi", "BLS");
-  var jobs = (at, m) => e(at, `美国 ${m} 月非农就业`, "jobs", "BLS");
-  var fomc = (at) => e(at, "美联储利率决议", "fomc", "美联储");
-  var shut = (day, name, open = "14:30", close = "21:00") => e(`${day}T${open}Z`, `美股休市（${name}）`, "shut", "纽交所", `${day}T${close}Z`);
+  var e = (at2, title, kind, org, until) => ({ at: Date.parse(at2), until: until && Date.parse(until), title, why: WHY[kind], org, data: kind !== "shut" && kind !== "early" });
+  var cpi = (at2, m) => e(at2, `美国 ${m} 月 CPI 通胀`, "cpi", "BLS");
+  var jobs = (at2, m) => e(at2, `美国 ${m} 月非农就业`, "jobs", "BLS");
+  var fomc = (at2) => e(at2, "美联储利率决议", "fomc", "美联储");
+  var shut = (day2, name, open = "14:30", close = "21:00") => e(`${day2}T${open}Z`, `美股休市（${name}）`, "shut", "纽交所", `${day2}T${close}Z`);
   var EVENTS = [
     e("2026-12-23T13:30Z", "美国 11 月 PCE 通胀和 GDP", "pce", "BEA"),
     e("2026-12-24T18:00Z", "美股提前收盘（平安夜）", "early", "纽交所", "2026-12-24T21:00Z"),
@@ -1857,15 +2870,454 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     if (left <= 0) return [ev.data ? "刚公布" : "进行中"];
     if (left < HOUR) return [`${Math.max(1, Math.round(left / 6e4))} 分钟后`];
     const d = new Date(ev.at);
-    const day = (t) => {
+    const day2 = (t) => {
       const x = new Date(t);
       x.setHours(0, 0, 0, 0);
       return x.getTime();
     };
-    const days = Math.round((day(ev.at) - day(now)) / (24 * HOUR));
+    const days = Math.round((day2(ev.at) - day2(now)) / (24 * HOUR));
     const time = `${p22(d.getHours())}:${p22(d.getMinutes())}`;
     return [days === 0 ? "今天" : days === 1 ? "明天" : `${d.getMonth() + 1}月${d.getDate()}日`, time];
   }
+
+  // js/panel.js
+  var $ = (id) => document.getElementById(id);
+  var set = (el3, text) => {
+    if (el3.textContent !== text) el3.textContent = text;
+  };
+  var p = (v) => price(v, DP);
+  var el = (tag, cls, ...kids) => {
+    const x = document.createElement(tag);
+    if (cls) x.className = cls;
+    x.append(...kids.filter((k) => k !== null && k !== void 0));
+    return x;
+  };
+  var tone = (v) => v > 0 ? "up" : v < 0 ? "down" : "";
+  var act = (dir) => dir > 0 ? "开多" : "开空";
+  var pct = (v, dp = 0) => `${(v * 100).toFixed(dp)}%`;
+  var share = (r) => `${signed(r, 2)} 份`;
+  var day = (t) => {
+    const d = new Date(t);
+    return `${d.getFullYear() === (/* @__PURE__ */ new Date()).getFullYear() ? "" : `${d.getFullYear()}年`}${d.getMonth() + 1}月${d.getDate()}日`;
+  };
+  var at = (t) => `${day(t)} ${hm(t)}`;
+  var span = (ms) => ms >= 1.5 * 864e5 ? `${Math.round(ms / 864e5)} 天` : `${Math.max(1, Math.round(ms / 36e5))} 小时`;
+  var move = (x) => x.dir * (x.exit - x.entry) / x.entry - RULE.cost * (1 + x.exit / x.entry);
+  var spaced = (tf2) => frameOf(tf2).label.replace(/(\d+)/, "$1 ");
+  var reason = (x, label) => `日线在 200 日均线 ${p(x.ma)} ${x.dir > 0 ? "上方，只考虑做多" : "下方，只考虑做空"}。这根 ${label} K 线${x.close ? `收在 ${p(x.close)}，` : "收盘"}${x.dir > 0 ? "突破" : "跌破"}了前 55 根的最${x.dir > 0 ? "高" : "低"}价 ${p(x.level)}。`;
+  var Panel = class {
+    constructor({ app, store: store2, candles, now, chart: chart2, view, select: select2 }) {
+      Object.assign(this, { store: store2, now, chart: chart2, view, select: select2 });
+      this.sig = new Signals({ candles, store: store2, now, onChange: () => this.refresh() });
+      this.sheets = { more: new Sheet($("sheet"), app), sig: new Sheet($("sig"), app), calc: new Sheet($("calc"), app) };
+      this.tab = "test";
+      this.risk = [0.5, 1, 2].includes(store2.get("risk")) ? store2.get("risk") : 1;
+      this.cash = store2.get("cash") || "";
+      this.bind();
+    }
+    start() {
+      this.sig.start(() => {
+        const v = this.view();
+        return [v.sym, v.tf];
+      });
+      setInterval(() => this.draw(), 5e3);
+    }
+    // 切换标的或周期后
+    turn() {
+      const { sym: sym2, tf: tf2 } = this.view();
+      $("card").classList.toggle("sk", covered(sym2, tf2) && this.sig.state(sym2, tf2).kind === "wait-data");
+      this.refresh();
+      this.sig.load(sym2, tf2).catch(() => this.refresh());
+    }
+    refresh() {
+      if (!this.chart) return;
+      const { sym: sym2, tf: tf2 } = this.view();
+      const s = this.sig.state(sym2, tf2);
+      const marks = this.sig.all(sym2, tf2);
+      const levels = [];
+      if (s.kind === "wait" && s.next) levels.push({ label: "触发", price: s.next.level });
+      if (s.pos) levels.push({ label: "开仓", price: s.pos.entry }, { label: "止损", price: s.pos.stop }, { label: "目标", price: s.pos.target });
+      this.chart.annotate(marks, levels);
+      this.draw();
+      if (this.sheets.more.isOpen) this.drawMore();
+    }
+    /* ---------- 判断卡片 ---------- */
+    draw() {
+      const { sym: sym2, tf: tf2, price: price2, bar } = this.view();
+      const label = spaced(tf2);
+      const s = this.sig.state(sym2, tf2);
+      const c = { call: "观望", tone: "", sub: "", heads: ["开仓价", "止损", "目标"], levels: null, why: "", act: null, alerts: [] };
+      set($("cHead"), `判断 · ${sym2} ${label}`);
+      this.quote = null;
+      if (s.kind === "off") {
+        if (symbolOf(sym2).stock) {
+          c.sub = "这个标的先不给信号";
+          c.why = "股票代币上市才几个月，历史太短，这套规则没法在上面验证。没验证过的方向，不拿来让你冒险。";
+        } else {
+          const [n, , avg] = FRAMES[tf2];
+          c.sub = `${label}不给信号`;
+          c.why = avg < 0 ? `同一套规则放到 ${label}上，2022 年以来的 ${n} 次信号，扣掉成本后平均每次亏 ${Math.abs(avg).toFixed(2)} 份风险。` : `同一套规则放到 ${label}上，2022 年以来的 ${n} 次信号，扣掉成本后几乎不赚，中途最多回撤 ${pct(FRAMES[tf2][3])}。`;
+          c.act = ["切到 4 小时", () => this.select(sym2, "4h")];
+        }
+      } else if (s.kind === "wait-data") {
+        c.sub = "正在读取行情和存档";
+        c.levels = ["—", "—", "—"];
+      } else if (s.kind === "gap") {
+        c.sub = "暂时判断不了";
+        c.why = "存档和现在的行情接不上，所以先不给方向。网页会自动重试。";
+      } else {
+        const { pos, next } = s;
+        const due = s.until - this.now();
+        const close = `${hm(s.until)} 收盘`;
+        const again = due < 0 ? "正在重新判断" : `下次判断在${s.ms >= 864e5 ? ` ${at(s.until)}` : ` ${hm(s.until)}`}`;
+        if (pos) {
+          const cut = price2 && (pos.dir > 0 ? Math.min(price2, bar?.t === s.bar + s.ms ? bar.l : price2) <= pos.stop : Math.max(price2, bar?.t === s.bar + s.ms ? bar.h : price2) >= pos.stop);
+          const gain = price2 ? pos.dir * (price2 - pos.entry) / pos.entry : NaN;
+          c.heads = ["开仓价", s.kind === "fresh" ? "止损" : "现在止损", "目标"];
+          c.levels = [p(pos.entry), p(pos.stop), p(pos.target)];
+          if (cut) {
+            c.sub = "刚碰到止损，这次结束了";
+            c.why = `止损位 ${p(pos.stop)} 已经被碰到。${again}。`;
+          } else if (s.kind === "fresh") {
+            c.call = act(pos.dir);
+            c.tone = tone(pos.dir);
+            c.sub = `${hm(pos.t)} 收盘刚触发，到现在 ${percent(gain * 100)}`;
+            c.why = reason(pos, label);
+            c.act = ["计算仓位", () => this.openCalc()];
+            this.quote = { dir: pos.dir, entry: price2 || pos.entry, stop: pos.stop0, live: true };
+          } else {
+            c.call = pos.dir > 0 ? "持有多单" : "持有空单";
+            c.tone = tone(pos.dir);
+            c.sub = `${day(pos.t)}${act(pos.dir)}，到现在 ${percent(gain * 100)}`;
+            c.why = `${this.reached(pos, price2) ? "已经到过目标，规则会继续拿着，" : ""}${pos.dir > 0 ? "跌到" : "涨到"}现在的止损才离场。当时没进的话，现在别追：回测没有验证过中途追进去。${again}。`;
+          }
+        } else if (!next) {
+          c.sub = "历史不够，算不出 200 日均线";
+          c.why = "大方向都看不清的时候，不给信号。";
+        } else {
+          const past55 = next.dir > 0 ? price2 > next.level : price2 < next.level;
+          const gap = price2 ? Math.abs(price2 - next.level) / price2 : NaN;
+          c.heads = ["触发价", "到时止损", "到时目标"];
+          c.levels = [p(next.level), p(next.stop), p(next.target)];
+          c.sub = past55 ? `已经${next.dir > 0 ? "涨过" : "跌破"}触发价，要等 ${close}确认` : `再${next.dir > 0 ? "涨" : "跌"} ${pct(gap, 1)} 才到${act(next.dir)}价`;
+          c.why = `日线在 200 日均线 ${p(next.ma)} ${next.dir > 0 ? "上方，只考虑做多" : "下方，只考虑做空"}。${label} K 线收盘${next.dir > 0 ? "突破前 55 根最高价" : "跌破前 55 根最低价"} ${p(next.level)} 才${act(next.dir)}，${again}。`;
+          c.act = ["计算仓位", () => this.openCalc()];
+          this.quote = { dir: next.dir, entry: next.level, stop: next.stop, live: false };
+        }
+        this.brakes(sym2, tf2, c);
+      }
+      set($("cCall"), c.call);
+      $("cCall").className = `c-call ${c.tone}`;
+      set($("cSub"), c.sub);
+      $("cLevels").hidden = !c.levels;
+      if (c.levels) ["cEntry", "cStop", "cTarget"].forEach((id, i) => {
+        set($(id), c.levels[i]);
+        set($(`${id}L`), c.heads[i]);
+      });
+      $("card").classList.toggle("sk", s.kind === "wait-data");
+      set($("cWhy"), c.why);
+      const text = c.alerts.map((x) => x[0]).join("\n");
+      if (this.alerts !== text) {
+        this.alerts = text;
+        $("cAlerts").replaceChildren(...c.alerts.map(([t]) => {
+          const li = el("li");
+          li.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5l7 12.5H3zM10 8.5v3.5M10 14v.1"/></svg>';
+          li.append(el("span", "", t));
+          return li;
+        }));
+      }
+      this.act = c.act?.[1];
+      $("cAct").hidden = !c.act;
+      if (c.act) set($("cAct"), c.act[0]);
+      if (this.sheets.calc.isOpen) this.drawCalc();
+    }
+    reached(pos, price2) {
+      const { sym: sym2, tf: tf2 } = this.view();
+      const cs = (this.sig.bars.get(`${sym2}|${tf2}`)?.cs || []).filter((b) => b.t >= pos.t);
+      return [price2, ...cs.map((b) => pos.dir > 0 ? b.h : b.l)].some((v) => pos.dir * (v - pos.target) >= 0);
+    }
+    // 风险刹车：大事件、连亏、规则体检
+    brakes(sym2, tf2, c) {
+      const now = this.now();
+      const ev = upcoming(now, 8).find((x) => x.data && x.at - now < 24 * 36e5);
+      if (ev) c.alerts.push([ev.at > now ? `${when(ev, now).join(" ")} 公布${ev.title}，前后波动大，开仓可以等它过去。` : `${ev.title}刚公布，波动可能很大，先别急着开仓。`]);
+      const { n, worst } = this.sig.streak(sym2, tf2);
+      if (n >= 4) c.alerts.push([n > worst ? `已经连亏 ${n} 次，超过历史最长的 ${worst} 次。建议先暂停，看清楚再说。` : `已经连亏 ${n} 次，历史最长是 ${worst} 次。建议每次风险减半。`]);
+      const h = this.sig.health();
+      if (h.level === "bad") c.alerts.push([`规则体检不合格：存档成绩比回测里 95% 的情况都差，规则可能失效了，建议停用。`]);
+      if (this.sig.intact === false) c.alerts.push(["存档核对不上，可能被改动过，先不要相信上面的成绩。"]);
+    }
+    /* ---------- 点箭头：这次信号的来龙去脉 ---------- */
+    openSignal(x) {
+      const { tf: tf2 } = this.view();
+      set($("sigTitle"), `${day(x.t)}${act(x.dir)}`);
+      const live = !x.end && this.sig.state(x.sym, x.tf).pos;
+      const rows2 = [
+        ["开仓时间", at(x.t)],
+        ["开仓价", p(x.entry)],
+        ["开仓时止损", p(x.stop0)],
+        ["目标", p(x.target)],
+        ...x.end ? [["离场时间", x.tf === "4h" ? `${at(x.end)} 到 ${hm(x.end + TF_MS["4h"])} 之间` : day(x.end)], ["离场价", p(x.exit)], ["持有", `约 ${span(x.end - x.t + TF_MS[x.tf] / 2)}`]] : [["现在止损", live ? p(live.stop) : "—"], ["持有", span(this.now() - x.t)]],
+        ["来自", x.from === "回测" ? "历史回测" : x.from === "待存档" ? "刚判断，等写入存档" : x.late ? `存档第 ${x.no} 条，补记` : `存档第 ${x.no} 条`]
+      ];
+      const v = x.end ? x.r : NaN;
+      $("sigBody").replaceChildren(
+        el("p", `g-out ${x.end ? tone(v) : ""}`, x.end ? `${percent(move(x) * 100)}` : "还没结束"),
+        el("p", "s-note dim", x.end ? `${v > 0 ? "赚" : "亏"} ${Math.abs(v).toFixed(2)} 份风险，已扣成本。${x.right ? "先朝判断方向走出了 1 份风险" : "没能先朝判断方向走出 1 份风险"}，${v > 0 ? "之后被跟上来的止损带出场。" : x.exit === x.stop0 ? "碰到开仓时的止损离场。" : "最后碰到止损离场。"}` : "还在持有，结果要等碰到止损才算数。"),
+        this.rows(rows2),
+        el("h3", "", "为什么"),
+        el("p", "s-note", reason(x, spaced(tf2)))
+      );
+      this.sheets.sig.open();
+    }
+    rows(list) {
+      return el("dl", "s-rows", ...list.map(([k, v, cls]) => el("div", "", el("dt", "", k), el("dd", cls || "", v))));
+    }
+    /* ---------- 计算仓位 ---------- */
+    openCalc() {
+      $("kCash").value = this.cash;
+      this.drawCalc();
+      this.sheets.calc.open();
+    }
+    drawCalc() {
+      const { sym: sym2 } = this.view();
+      const q = this.quote;
+      const risk = this.risk / 100;
+      $("kRisk").querySelectorAll("button").forEach((b, i) => {
+        const on = Number(b.dataset.v) === this.risk;
+        b.setAttribute("aria-pressed", String(on));
+        if (on) $("kRisk").style.setProperty("--i", i);
+      });
+      const cash = Number(String(this.cash).replace(/[,，\s]/g, ""));
+      const per = q && Math.abs(q.entry - q.stop) + RULE.cost * (q.entry + q.stop);
+      const ok = q && cash > 0 && Number.isFinite(cash);
+      const dp = 5;
+      const size = ok ? Math.floor(cash * risk / per * 10 ** dp) / 10 ** dp : 0;
+      const worth = ok ? size * q.entry : 0;
+      const times = ok ? worth / cash : 0;
+      set($("kLabel"), q ? `${act(q.dir)}最多开` : "最多开");
+      set($("kSize"), !q ? "现在不适合开仓" : ok ? `${size} ${sym2}` : `— ${sym2}`);
+      set($("kNote"), !q ? "等下一次信号出来再算。" : !ok ? "填上本金就能算。" : size === 0 ? "本金太少，按这个风险开不了仓。" : `约 ${p(worth)} USDT。碰到止损大约亏 ${p(size * per)} USDT，含手续费和滑点。`);
+      const list = q ? [[q.live ? "按现价开仓" : "按触发价开仓", p(q.entry)], ["止损", p(q.stop)], ["仓位是本金的", ok ? `${times.toFixed(2)} 倍` : "—"]] : [];
+      $("kRows").replaceChildren(...this.rows(list).children);
+      let tip = $("kTip");
+      if (!tip) {
+        tip = el("p", "s-note k-tip");
+        tip.id = "kTip";
+        $("kRows").after(tip);
+      }
+      const tips = [];
+      if (ok && times > 1) tips.push(`超过本金，需要 ${Math.ceil(times)} 倍杠杆。不想用杠杆，就最多开 ${Math.floor(cash / q.entry * 1e5) / 1e5} ${sym2}。`);
+      if (q?.dir < 0) tips.push("做空要用合约，资金费没有算进去。");
+      if (q && !q.live) tips.push("现在还没触发，这是提前算好的，触发前不要开。");
+      set(tip, tips.join(""));
+    }
+    /* ---------- 查看详情 ---------- */
+    openMore(data) {
+      this.data = data;
+      this.drawMore();
+      this.sheets.more.open();
+    }
+    pickTab(id) {
+      this.tab = id;
+      ["test", "log", "rule", "data"].forEach((x, i) => {
+        const on = x === id;
+        $(`tab-${x}`).setAttribute("aria-selected", String(on));
+        $(`tab-${x}`).tabIndex = on ? 0 : -1;
+        $(`p-${x}`).hidden = !on;
+        if (on) $("tabs").style.setProperty("--i", i);
+      });
+    }
+    drawMore() {
+      this.pickTab(this.tab);
+      const { sym: sym2, tf: tf2 } = this.view();
+      set($("sheetTitle"), `${sym2} ${spaced(tf2)}`);
+      $("p-test").replaceChildren(...this.testView(sym2, tf2));
+      $("p-log").replaceChildren(...this.logView());
+      $("p-rule").replaceChildren(...this.ruleView(sym2, tf2));
+      $("sRows").replaceChildren(...this.rows(this.data()).children);
+      $("sStock").hidden = !symbolOf(sym2).stock;
+    }
+    testView(sym2, tf2) {
+      const out = [];
+      if (covered(sym2, tf2)) {
+        const all = past(sym2, tf2);
+        const a = score(all.filter((x) => x.t >= CUT));
+        const b = score(all.filter((x) => x.t < CUT));
+        out.push(
+          el("p", "s-note dim", `用 ${sym2} 的真实历史逐根推演，每边扣 0.1% 成本，每次最多亏本金的 1%。`),
+          this.curve(all.filter((x) => x.t >= CUT)),
+          this.table(["", "2022 年至今", "2018 到 2021"], [
+            ["总盈亏", [percent(a.ret * 100), tone(a.ret)], [percent(b.ret * 100), tone(b.ret)]],
+            ["胜率", pct(a.win), pct(b.win)],
+            ["准确率", pct(a.right), pct(b.right)],
+            ["平均每次", share(a.avg), share(b.avg)],
+            ["最大回撤", pct(a.dd, 1), pct(b.dd, 1)],
+            ["最长连亏", `${a.worst} 次`, `${b.worst} 次`],
+            ["信号次数", `${a.n} 次`, `${b.n} 次`]
+          ]),
+          el("p", "s-fine", "1 份等于碰到开仓时止损会亏的钱。胜率是扣掉成本后真赚钱的比例；准确率是先朝判断方向走出 1 份，而不是先碰止损的比例。做空的资金费没有算进去。过去有效，不保证以后有效。")
+        );
+      } else if (symbolOf(sym2).stock) out.push(el("p", "s-note", `${sym2} 代币上市才几个月，历史太短，回测出来的数字没有意义，所以不显示。`));
+      out.push(
+        el("h3", "", "为什么只看 4 小时和 1 天"),
+        this.table(["", "次数", "胜率", "平均每次", "最大回撤"], ["15m", "1h", "4h", "1d"].map((k) => {
+          const [n, win, avg, dd] = FRAMES[k];
+          return [spaced(k), String(n), pct(win), [signed(avg, 2), tone(Math.round(avg * 10))], pct(dd)];
+        })),
+        el("p", "s-fine", "BTC 和 ETH 合计，2022 年至今。周期越短，手续费吃掉的越多。")
+      );
+      return out;
+    }
+    // 本金变化曲线：一条线，按结束时间排，手指划过显示当时的数
+    curve(trades) {
+      const list = [...trades].sort((a, b) => a.end - b.end);
+      const { curve } = score(list);
+      const t0 = CUT;
+      const t1 = this.now();
+      const [W, H2, L, B] = [328, 132, 0, 20];
+      const hi = Math.max(...curve);
+      const lo = Math.min(...curve);
+      const X = (t) => L + (t - t0) / (t1 - t0) * (W - L - 5);
+      const Y = (v) => 10 + (hi - v) / (hi - lo || 1) * (H2 - B - 18);
+      const pts = [[t0, 1], ...list.map((x, i) => [x.end, curve[i + 1]]), [t1, curve.at(-1)]];
+      let d = "";
+      pts.forEach(([t, v], i) => {
+        d += i ? `H${X(t).toFixed(1)}V${Y(v).toFixed(1)}` : `M${X(t).toFixed(1)} ${Y(v).toFixed(1)}`;
+      });
+      const years = [];
+      for (let y = 2022; Date.UTC(y, 0, 1) < t1; y++) years.push(y);
+      const box = el("figure", "curve");
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="本金从 100% 变到 ${(curve.at(-1) * 100).toFixed(0)}%"><line class="cu-base" x1="0" x2="${W}" y1="${Y(1)}" y2="${Y(1)}"/><path class="cu-line" d="${d}"/><circle class="cu-dot" r="4" cx="${X(t1)}" cy="${Y(curve.at(-1))}"/>${years.map((y) => `<text x="${X(Date.UTC(y, 0, 1))}" y="${H2 - 4}">${y}</text>`).join("")}</svg>`;
+      const cap = el("figcaption", "");
+      const idle = () => cap.replaceChildren(el("span", "dim", "本金变化"), el("b", "", `100% → ${(curve.at(-1) * 100).toFixed(0)}%`));
+      idle();
+      box.prepend(cap);
+      const svg = box.lastElementChild;
+      const dot = svg.querySelector(".cu-dot");
+      const point = (e2) => {
+        const r = svg.getBoundingClientRect();
+        const t = t0 + Math.min(1, Math.max(0, (e2.clientX - r.left) / r.width)) * (t1 - t0);
+        const k = pts.findLastIndex((q) => q[0] <= t);
+        const [pt, v] = pts[Math.max(0, k)];
+        dot.setAttribute("cx", X(Math.max(pt, t)));
+        dot.setAttribute("cy", Y(v));
+        cap.replaceChildren(el("span", "dim", ymd(t)), el("b", "", `${(v * 100).toFixed(1)}%`));
+      };
+      svg.addEventListener("pointerdown", point);
+      svg.addEventListener("pointermove", point);
+      const leave = () => {
+        idle();
+        dot.setAttribute("cx", X(t1));
+        dot.setAttribute("cy", Y(curve.at(-1)));
+      };
+      svg.addEventListener("pointerleave", leave);
+      svg.addEventListener("pointercancel", leave);
+      return box;
+    }
+    table(head, body) {
+      const cell = (tag, v) => {
+        const [text, cls] = Array.isArray(v) ? v : [v, ""];
+        return el(tag, cls, text);
+      };
+      const t = el("table", "s-table", el("thead", "", el("tr", "", ...head.map((h) => cell("th", h)))), el("tbody", "", ...body.map((r) => el("tr", "", ...r.map((v, i) => cell(i ? "td" : "th", v))))));
+      return t;
+    }
+    logView() {
+      const { all, done, open } = this.sig.record();
+      const h = this.sig.health();
+      const since = this.sig.log.since;
+      const health = {
+        few: `还看不出来，已结束 ${h.n} 次，满 ${h.need} 次开始体检`,
+        ok: "正常，和回测差不多",
+        weak: "偏弱，比回测里 80% 的情况差",
+        bad: "不合格，规则可能失效，建议停用"
+      }[h.level];
+      const out = [
+        el("p", "s-note dim", `${at(since)} 开始，每根 4 小时和日线收盘后由 GitHub 自动记录，你关着网页也会记。`),
+        done.n ? null : el("p", "s-note", "开始记录后还没有信号走完，所以准确率、胜率和盈亏先空着，不拿回测来顶替。"),
+        this.rows([
+          ...done.n ? [
+            ["准确率", pct(done.right)],
+            ["胜率", pct(done.win)],
+            ["总盈亏", percent(done.ret * 100), tone(done.ret)],
+            ["最大回撤", pct(done.dd, 1)]
+          ] : [],
+          ["信号次数", done.n + open ? `${done.n + open} 次，${open} 次还在进行` : "还没有新信号"],
+          ["规则体检", health],
+          ["存档核对", this.sig.intact === null ? "这个浏览器核对不了" : this.sig.intact ? this.sig.log.events.length ? `${this.sig.log.events.length} 条都没被改过` : "还没有记录" : "对不上，可能被改过", this.sig.intact === false ? "down" : ""],
+          ["最近一次判断", this.sig.online === false ? "读不到最新存档，正在重试" : at(this.sig.status.at)]
+        ]),
+        all.length ? el("h3", "", "全部信号") : null
+      ].filter(Boolean);
+      const list = [...all].sort((a2, b) => b.t - a2.t);
+      out.push(el("ul", "g-list", ...list.map((x) => {
+        const b = el("button", "", el("span", "g-a", el("b", tone(x.dir), act(x.dir)), `${x.sym} ${spaced(x.tf)}`), el("span", `g-b ${x.end ? tone(x.r) : ""}`, x.end ? share(x.r) : "进行中"), el("span", "g-c", `${at(x.t)}${x.late ? " · 补记，不计入成绩" : ""}`), el("span", "g-d", p(x.entry)));
+        b.type = "button";
+        b.addEventListener("click", () => {
+          this.sheets.more.close();
+          this.openSignal(x);
+        });
+        return el("li", "", b);
+      })));
+      const a = el("a", "s-link", "在 GitHub 上看每一次写入的公开记录");
+      Object.assign(a, { href: PROOF, target: "_blank", rel: "noopener" });
+      out.push(a, el("p", "s-fine", "每条记录都带着上一条的指纹，改动任何一条，后面全部对不上。补记是开始记录前就已经开仓的信号，只为了和图上对得上。"));
+      return out;
+    }
+    ruleView(sym2, tf2) {
+      const s = this.sig.state(sym2, tf2);
+      const step = (t, who, d) => el("li", "", el("h4", "", t), el("p", "", d), el("p", "dim", who));
+      const out = [el(
+        "ol",
+        "r-list",
+        step("先看大方向", "来自保罗·都铎·琼斯", "日线收在 200 日均线上方只做多，下方只做空。"),
+        step("突破了才进", "来自海龟交易员、利弗莫尔", "收盘突破前 55 根的最高价开多，跌破最低价开空。没突破就观望，不提前猜。"),
+        step("进场就定好止损", "来自海龟交易员", "止损放在 2 倍平均波动以外，波动大就放远，波动小就放近。"),
+        step("让利润奔跑", "来自艾德·塞柯塔", "止损跟着最近 20 根的最低价（做空是最高价）走，只往有利方向移，碰到就离场。"),
+        step("赚要远大于亏", "来自保罗·都铎·琼斯", "目标是风险的 5 倍。到了不强制离场，因为强制走的回测更差。")
+      )];
+      if (s.ma) {
+        out.push(el("h3", "", "现在的指标"), this.rows([
+          ["200 日均线", p(s.ma)],
+          ["平均波动（20 根）", p(s.n)],
+          ["RSI（14 根）", s.rsi.toFixed(1)]
+        ]), el("p", "s-fine", "RSI 只给你参考，不参与判断：回测里加上它，成绩反而略差。"));
+      }
+      out.push(el("p", "s-fine", "这些思路整理自公开资料，不是他们本人的建议，他们也没有参与这个网站。"));
+      return out;
+    }
+    bind() {
+      $("cAct").addEventListener("click", () => this.act?.());
+      $("kCash").addEventListener("input", (e2) => {
+        this.cash = e2.target.value;
+        this.store.set("cash", this.cash);
+        this.drawCalc();
+      });
+      $("kCash").addEventListener("keydown", (e2) => e2.key === "Enter" && e2.target.blur());
+      $("kRisk").addEventListener("click", (e2) => {
+        const b = e2.target.closest("button");
+        if (!b) return;
+        this.risk = Number(b.dataset.v);
+        this.store.set("risk", this.risk);
+        this.drawCalc();
+      });
+      const tabs = [...$("tabs").querySelectorAll("button")];
+      tabs.forEach((b, i) => {
+        b.addEventListener("click", () => {
+          this.pickTab(b.id.slice(4));
+          $("sBody").scrollTop = 0;
+        });
+        b.addEventListener("keydown", (e2) => {
+          const n = tabs[i + { ArrowLeft: -1, ArrowRight: 1 }[e2.key]];
+          if (n) {
+            n.focus();
+            n.click();
+          }
+        });
+      });
+    }
+  };
 
   // js/news.js
   var API = "https://cryptocurrency.cv/api";
@@ -1917,7 +3369,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     [/\b(bitcoin|btc|ethereum|ether|eth|tesla|nvidia|apple|alphabet|google|microsoft|amazon|meta|coinbase|nasdaq|s&p 500|wall street|stocks?)\b/i, 1]
   ];
   var NOISE = /\?$|^(why|how|what|here['’]s|best|top \d|\d+ (charts|things|ways|stocks))\b|price prediction|analysts? says?|could (beat|hit|reach)|person of the year|polymarket|\bodds\b|highlights|year in review|here[’']s why|podcast|sponsored|enforcement action|application by|comment on proposal|festival|quiz|opinion|holiday/i;
-  function score(title) {
+  function score2(title) {
     if (NOISE.test(title)) return 0;
     return WEIGHTS.reduce((sum, [re, w]) => sum + (re.test(title) ? w : 0), 0);
   }
@@ -1933,10 +3385,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   function pick(articles, now) {
     const seen = /* @__PURE__ */ new Map();
     for (const a of articles) {
-      const at = Date.parse(a.pubDate);
-      if (!TRUSTED.has(a.sourceKey) || !/^https:\/\//.test(a.link) || !(now - at < FRESH) || at > now + 6e5) continue;
-      const s = score(a.title);
-      if (s >= 2) seen.set(a.link, { link: a.link, en: a.title.replace(/,? and more$/i, ""), src: NAMES[a.sourceKey] || a.source, at, rank: s - (now - at) / (8 * 36e5) });
+      const at2 = Date.parse(a.pubDate);
+      if (!TRUSTED.has(a.sourceKey) || !/^https:\/\//.test(a.link) || !(now - at2 < FRESH) || at2 > now + 6e5) continue;
+      const s = score2(a.title);
+      if (s >= 2) seen.set(a.link, { link: a.link, en: a.title.replace(/,? and more$/i, ""), src: NAMES[a.sourceKey] || a.source, at: at2, rank: s - (now - at2) / (8 * 36e5) });
     }
     const out = [];
     for (const n of [...seen.values()].sort((a, b) => b.rank - a.rank)) {
@@ -1946,8 +3398,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   }
   function clean(zh, en) {
     const t = String(zh).split(/\n|\*\*|[\s（(。]注[：:]/)[0].trim();
-    const pct = en.match(/\d+(\.\d+)?%/g) || [];
-    return /[\u4e00-\u9fa5]{2}/.test(t) && t.length <= en.length && pct.every((p) => t.replace(/\s/g, "").includes(p)) ? t : "";
+    const pct2 = en.match(/\d+(\.\d+)?%/g) || [];
+    return /[\u4e00-\u9fa5]{2}/.test(t) && t.length <= en.length && pct2.every((p3) => t.replace(/\s/g, "").includes(p3)) ? t : "";
   }
   async function get(url, init, ms = 12e3) {
     const ctl = new AbortController();
@@ -2037,8 +3489,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       this.store.set("news", { at: this.at, items: this.items });
     }
   };
-  function ago(at, now) {
-    const m = Math.max(0, Math.round((now - at) / 6e4));
+  function ago(at2, now) {
+    const m = Math.max(0, Math.round((now - at2) / 6e4));
     if (m < 1) return "刚刚";
     if (m < 60) return `${m} 分钟前`;
     return m < 1440 ? `${Math.round(m / 60)} 小时前` : `${Math.round(m / 1440)} 天前`;
@@ -2046,17 +3498,17 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
   // js/wire.js
   var HOLD = 5e3;
-  var DAY = 864e5;
+  var DAY2 = 864e5;
   var ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
-  var el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text ?? "" });
+  var el2 = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text ?? "" });
   var Wire = class {
-    constructor({ button, view, sheet: sheet2, lists, store: store2, now, calm: calm2 }) {
-      Object.assign(this, { button, view, sheet: sheet2, lists, now, calm: calm2 });
+    constructor({ button, view, sheet, lists, store: store2, now, calm: calm2 }) {
+      Object.assign(this, { button, view, sheet, lists, now, calm: calm2 });
       this.i = -1;
       this.news = new News(store2, () => this.refresh());
       button.addEventListener("click", () => {
         this.drawLists();
-        sheet2.open();
+        sheet.open();
       });
       button.addEventListener("pointerenter", (e2) => {
         this.held = e2.pointerType === "mouse";
@@ -2076,7 +3528,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     items() {
       const now = this.now();
       const [first, ...rest] = upcoming(now, 3);
-      const soon = rest.filter((e2) => e2.at - now < 7 * DAY);
+      const soon = rest.filter((e2) => e2.at - now < 7 * DAY2);
       const news = this.news.items.slice(0, 6).map((n) => ({ key: n.link, lead: ago(n.at, now), text: n.zh || n.en }));
       const ev = (e2) => e2 && { key: e2.title + e2.at, lead: when(e2, now).join(" ") + (e2.data && e2.at > now ? " 公布" : ""), text: e2.title };
       return [ev(first), ...news.slice(0, 2), ev(soon[0]), ...news.slice(2, 4), ev(soon[1]), ...news.slice(4)].filter(Boolean);
@@ -2084,8 +3536,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     next(animate) {
       const list = this.items();
       if (!list.length) return;
-      const at = list.findIndex((x) => x.key === this.key);
-      this.i = at >= 0 ? (at + 1) % list.length : Math.min(this.i + 1, list.length - 1);
+      const at2 = list.findIndex((x) => x.key === this.key);
+      this.i = at2 >= 0 ? (at2 + 1) % list.length : Math.min(this.i + 1, list.length - 1);
       this.show(list[this.i], animate);
     }
     show(item, animate) {
@@ -2097,8 +3549,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         return;
       }
       this.key = item.key;
-      const row2 = el("span", "w-item");
-      row2.append(el("b", "", item.lead), el("span", "", item.text));
+      const row2 = el2("span", "w-item");
+      row2.append(el2("b", "", item.lead), el2("span", "", item.text));
       row2.insertAdjacentHTML("beforeend", ARROW);
       this.view.append(row2);
       this.button.setAttribute("aria-label", `重要新闻和事件：${item.lead} ${item.text}`);
@@ -2120,34 +3572,34 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       const evs = upcoming(now);
       const told = /* @__PURE__ */ new Set();
       events.replaceChildren(...evs.map((e2) => {
-        const li = el("li");
-        const [day, time] = when(e2, now);
-        const at2 = el("div", "n-when", day);
-        if (time) at2.append(el("small", "", time));
-        const box = el("div");
-        box.append(el("h4", "", e2.title));
-        if (!told.has(e2.why)) box.append(el("p", "", e2.why));
+        const li = el2("li");
+        const [day2, time] = when(e2, now);
+        const at3 = el2("div", "n-when", day2);
+        if (time) at3.append(el2("small", "", time));
+        const box = el2("div");
+        box.append(el2("h4", "", e2.title));
+        if (!told.has(e2.why)) box.append(el2("p", "", e2.why));
         told.add(e2.why);
-        li.append(at2, box);
+        li.append(at3, box);
         return li;
       }));
-      if (!evs.length) events.append(el("li", "n-none", "日程表里没有更多事件了，需要更新。"));
-      const { items, failed, at } = this.news;
+      if (!evs.length) events.append(el2("li", "n-none", "日程表里没有更多事件了，需要更新。"));
+      const { items, failed, at: at2 } = this.news;
       news.replaceChildren(...items.map((n) => {
-        const a = Object.assign(el("a"), { href: n.link, target: "_blank", rel: "noopener noreferrer" });
-        a.append(el("span", "n-t", n.zh || n.en), el("span", "n-m", `${n.src} · ${ago(n.at, now)}`));
-        const li = el("li");
+        const a = Object.assign(el2("a"), { href: n.link, target: "_blank", rel: "noopener noreferrer" });
+        a.append(el2("span", "n-t", n.zh || n.en), el2("span", "n-m", `${n.src} · ${ago(n.at, now)}`));
+        const li = el2("li");
         li.append(a);
         return li;
       }));
-      if (!items.length) news.append(el("li", "n-none", failed ? "新闻暂时取不到，稍后会自动再试。" : at ? "最近一天半没有筛到重要新闻。" : "正在取新闻…"));
+      if (!items.length) news.append(el2("li", "n-none", failed ? "新闻暂时取不到，稍后会自动再试。" : at2 ? "最近一天半没有筛到重要新闻。" : "正在取新闻…"));
       const [y, m, d] = CHECKED.split("-").map(Number);
-      foot.textContent = `事件日期取自美联储、美国劳工统计局、经济分析局和纽交所的公开日程（${y} 年 ${m} 月 ${d} 日核对，官方可能调整），已换算成你的当地时间。新闻由 cryptocurrency.cv 汇总，中文标题是机器翻译，以原文为准。${items.length ? `新闻更新于 ${ago(at, now)}。` : ""}`;
+      foot.textContent = `事件日期取自美联储、美国劳工统计局、经济分析局和纽交所的公开日程（${y} 年 ${m} 月 ${d} 日核对，官方可能调整），已换算成你的当地时间。新闻由 cryptocurrency.cv 汇总，中文标题是机器翻译，以原文为准。${items.length ? `新闻更新于 ${ago(at2, now)}。` : ""}`;
     }
   };
 
   // js/app.js
-  var $ = (id) => document.getElementById(id);
+  var $2 = (id) => document.getElementById(id);
   var PAGE = 500;
   var store = {
     get(key) {
@@ -2172,31 +3624,30 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   var keyOf = (s, t) => `${s}|${t}`;
   var current = () => series.get(keyOf(sym, tf));
   var skew = 0;
-  var watch = $("watch");
+  var watch = $2("watch");
   watch.innerHTML = SYMBOLS.map((s) => `
   <button class="sym sk" type="button" data-id="${s.id}">
     <span class="id">${s.id}</span><span class="nm">${s.name}</span><span class="px"></span><span class="ch"></span>
   </button>`).join("") + '<i class="mark" aria-hidden="true"></i>';
-  var rows = new Map([...watch.querySelectorAll(".sym")].map((el2) => [el2.dataset.id, {
-    el: el2,
-    px: el2.querySelector(".px"),
-    ch: el2.querySelector(".ch")
+  var rows = new Map([...watch.querySelectorAll(".sym")].map((el3) => [el3.dataset.id, {
+    el: el3,
+    px: el3.querySelector(".px"),
+    ch: el3.querySelector(".ch")
   }]));
-  var frames = $("frames");
+  var frames = $2("frames");
   frames.innerHTML = TIMEFRAMES.map((t) => `<button type="button" data-id="${t.id}">${t.label}</button>`).join("") + '<i class="mark" aria-hidden="true"></i>';
   document.querySelector(".bones").innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="height:${Math.round(46 + 22 * Math.sin(i / 3.2) + 8 * Math.sin(i * 1.7))}%"></i>`).join("");
-  var chartEl = $("chart");
-  var chart = new Chart(chartEl, { onHistory: loadHistory, now: () => Date.now() + skew });
-  var sheet = new Sheet($("sheet"), $("app"));
-  var setText = (el2, text) => {
-    if (el2.textContent !== text) el2.textContent = text;
+  var chartEl = $2("chart");
+  var chart = new Chart(chartEl, { onHistory: loadHistory, onMark: (m) => panel.openSignal(m), now: () => Date.now() + skew });
+  var setText = (el3, text) => {
+    if (el3.textContent !== text) el3.textContent = text;
   };
-  var tone = (v) => v > 0 ? "up" : v < 0 ? "down" : "";
-  var priceEl = $("qPrice");
+  var tone2 = (v) => v > 0 ? "up" : v < 0 ? "down" : "";
+  var priceEl = $2("qPrice");
   var shown = { sym: null, v: NaN, text: "" };
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function tint(el2, color) {
-    if (!calm.matches) el2.animate([{ color }, { color: "var(--ink)" }], { duration: 250, easing: "ease-in" });
+  function tint(el3, color) {
+    if (!calm.matches) el3.animate([{ color }, { color: "var(--ink)" }], { duration: 250, easing: "ease-in" });
   }
   function drawPrice(v) {
     const text = price(v, DP);
@@ -2210,9 +3661,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       [...text].forEach((ch, i) => {
         changed ||= ch !== shown.text[i];
         if (!changed) return;
-        const el2 = priceEl.children[i];
-        setText(el2, ch);
-        tint(el2, color);
+        const el3 = priceEl.children[i];
+        setText(el3, ch);
+        tint(el3, color);
       });
     }
     shown = { sym, v, text };
@@ -2220,26 +3671,26 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   function drawQuote() {
     const s = symbolOf(sym);
     const t = tickers.get(sym);
-    setText($("qPair"), `${s.id}/USDT`);
-    setText($("qName"), s.stock ? `${s.name} · 股票代币` : s.name);
-    $("quote").classList.toggle("sk", !t);
+    setText($2("qPair"), `${s.id}/USDT`);
+    setText($2("qName"), s.stock ? `${s.name} · 股票代币` : s.name);
+    $2("quote").classList.toggle("sk", !t);
     if (!t) return;
     drawPrice(t.last);
     const diff = t.last - t.open;
-    const pct = diff / t.open * 100;
-    const cls = tone(diff);
-    $("qChg").className = $("qPct").className = cls;
-    setText($("qChg"), signed(diff, DP));
-    setText($("qPct"), percent(pct));
-    setText($("qHigh"), price(Math.max(t.high, t.last), DP));
-    setText($("qLow"), price(Math.min(t.low, t.last), DP));
-    setText($("qVol"), amount(t.vol));
+    const pct2 = diff / t.open * 100;
+    const cls = tone2(diff);
+    $2("qChg").className = $2("qPct").className = cls;
+    setText($2("qChg"), signed(diff, DP));
+    setText($2("qPct"), percent(pct2));
+    setText($2("qHigh"), price(Math.max(t.high, t.last), DP));
+    setText($2("qLow"), price(Math.min(t.low, t.last), DP));
+    setText($2("qVol"), amount(t.vol));
   }
   function drawRow(id) {
     const t = tickers.get(id);
     const r = rows.get(id);
     if (!t) return;
-    const pct = (t.last - t.open) / t.open * 100;
+    const pct2 = (t.last - t.open) / t.open * 100;
     r.el.classList.remove("sk");
     const text = price(t.last, DP);
     if (r.px.textContent !== text) {
@@ -2247,15 +3698,15 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       r.px.textContent = text;
       r.last = t.last;
     }
-    setText(r.ch, percent(pct));
-    r.ch.className = `ch ${tone(t.last - t.open)}`;
+    setText(r.ch, percent(pct2));
+    r.ch.className = `ch ${tone2(t.last - t.open)}`;
   }
   function drawFresh() {
     const t = tickers.get(sym);
     const live = feed.status === "live";
-    $("fresh").classList.toggle("live", live);
-    $("quote").classList.toggle("stale", !!t && (feed.status === "down" || !!t.saved));
-    setText($("freshText"), t ? `${updated(t.ts - skew)} 更新` : live ? "等待报价" : $("empty").hidden ? "正在连接" : "未连接");
+    $2("fresh").classList.toggle("live", live);
+    $2("quote").classList.toggle("stale", !!t && (feed.status === "down" || !!t.saved));
+    setText($2("freshText"), t ? `${updated(t.ts - skew)} 更新` : live ? "等待报价" : $2("empty").hidden ? "正在连接" : "未连接");
     document.title = t ? `${price(t.last, DP)} ${sym} · six 666` : "six 666";
   }
   var dirty = /* @__PURE__ */ new Set();
@@ -2275,6 +3726,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
             chart.live(tickers.get(sym)?.last);
             chart.flush();
           }
+          panel.draw();
         }
         dirty.clear();
       });
@@ -2284,10 +3736,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     const root = document.documentElement;
     if (!animate) root.classList.add("still");
     rows.forEach((r, id) => r.el.setAttribute("aria-current", String(id === sym)));
-    const el2 = rows.get(sym).el;
-    watch.style.setProperty("--x", el2.offsetLeft);
-    watch.style.setProperty("--y", el2.offsetTop);
-    const target = el2.offsetLeft - (watch.clientWidth - el2.offsetWidth) / 2;
+    const el3 = rows.get(sym).el;
+    watch.style.setProperty("--x", el3.offsetLeft);
+    watch.style.setProperty("--y", el3.offsetTop);
+    const target = el3.offsetLeft - (watch.clientWidth - el3.offsetWidth) / 2;
     watch.scrollTo({ left: target, behavior: animate && !calm.matches ? "smooth" : "instant" });
     frames.querySelectorAll("button").forEach((b, i) => {
       const on = b.dataset.id === tf;
@@ -2298,7 +3750,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   }
   function showSeries(s, fade = true) {
     chartEl.classList.remove("loading");
-    $("empty").hidden = true;
+    $2("empty").hidden = true;
     drawQuote();
     chart.show(s.cs, { tfMs: frameOf(tf).ms, dp: DP, label: tickers.get(sym)?.last, fade });
   }
@@ -2322,7 +3774,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
         if (shownNow) showSeries(s);
       }
       if (shownNow) {
-        $("empty").hidden = true;
+        $2("empty").hidden = true;
         warm();
       }
     } catch {
@@ -2369,7 +3821,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   }
   function showEmpty() {
     chartEl.classList.remove("loading");
-    $("empty").hidden = false;
+    $2("empty").hidden = false;
     let title = "暂时拿不到行情";
     let text;
     if (navigator.onLine === false) {
@@ -2386,16 +3838,16 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       });
       text = `${[...why].map(([r, names]) => `${names.join("、")} ${r}`).join("；")}。可以换个网络试试，页面也会一直自动重试。`;
     }
-    $("retry").hidden = caged;
-    setText($("emptyTitle"), title);
-    setText($("emptyText"), text);
+    $2("retry").hidden = caged;
+    setText($2("emptyTitle"), title);
+    setText($2("emptyText"), text);
     drawFresh();
   }
   var caged = false;
   document.addEventListener("securitypolicyviolation", (e2) => {
     if (!e2.effectiveDirective.startsWith("connect-src") || caged) return;
     caged = true;
-    if (!$("empty").hidden) showEmpty();
+    if (!$2("empty").hidden) showEmpty();
   });
   function select(nextSym, nextTf) {
     if (nextSym === sym && nextTf === tf) {
@@ -2410,8 +3862,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     drawQuote();
     drawFresh();
     feed.focus(sym, tf);
+    panel.turn();
     const s = current();
-    $("empty").hidden = true;
+    $2("empty").hidden = true;
     if (s && (s.src === feed.venue.src || feed.status !== "live")) showSeries(s);
     else {
       chart.clear();
@@ -2427,8 +3880,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     const b = e2.target.closest("button");
     if (b) select(sym, b.dataset.id);
   });
-  $("retry").addEventListener("click", () => {
-    $("empty").hidden = true;
+  $2("retry").addEventListener("click", () => {
+    $2("empty").hidden = true;
     drawFresh();
     chartEl.classList.add("loading");
     loadFails = 0;
@@ -2487,7 +3940,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     if (id === "BTC") noteTime(ts);
     touch(id);
   }
-  var pill = $("pill");
+  var pill = $2("pill");
   var pillTimer = 0;
   var warned = false;
   function onStatus(s) {
@@ -2496,14 +3949,14 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
       pillTimer = setTimeout(() => {
         warned = true;
         pill.classList.remove("done");
-        setText($("pillText"), "连接中断，正在重连");
-        pill.classList.toggle("on", $("empty").hidden);
+        setText($2("pillText"), "连接中断，正在重连");
+        pill.classList.toggle("on", $2("empty").hidden);
       }, 700);
     } else if (s === "live") {
       if (warned) {
         warned = false;
         pill.classList.add("done");
-        setText($("pillText"), "已恢复连接");
+        setText($2("pillText"), "已恢复连接");
         pillTimer = setTimeout(() => pill.classList.remove("on"), 1400);
       }
       load();
@@ -2537,33 +3990,39 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     }
   });
   window.addEventListener("pagehide", save);
-  $("more").addEventListener("click", () => {
+  var panel = new Panel({
+    app: $2("app"),
+    store,
+    chart,
+    candles: (id, t, opt) => feed.candles(id, t, opt),
+    now: () => Date.now() + skew,
+    view: () => {
+      const t = tickers.get(sym);
+      const s = current();
+      return { sym, tf, price: t && !t.saved ? t.last : NaN, bar: s && !s.saved ? s.cs.at(-1) : null };
+    },
+    select: (id, t) => select(id, t)
+  });
+  $2("more").addEventListener("click", () => panel.openMore(() => {
     const s = symbolOf(sym);
     const t = tickers.get(sym);
     const cs = current()?.cs;
     const venue = VENUES.find((v) => v.src === current()?.src) || feed.venue;
-    const data = [
+    return [
       ["来源", `${venue.label} 现货公开行情`],
       ["交易对", venue.inst(s)],
       ["最近更新", t ? updated(t.ts - skew) : "还没有数据"],
       ["已加载 K 线", cs ? `${cs.length} 根，从 ${ymd(cs[0].t)} 起` : "还没有数据"],
       ["显示时区", zone()]
     ];
-    $("sRows").replaceChildren(...data.map(([k, v]) => {
-      const row2 = document.createElement("div");
-      row2.append(Object.assign(document.createElement("dt"), { textContent: k }), Object.assign(document.createElement("dd"), { textContent: v }));
-      return row2;
-    }));
-    $("sStock").hidden = !s.stock;
-    sheet.open();
-  });
+  }));
   var wire = new Wire({
-    button: $("wire"),
-    view: $("wireView"),
-    sheet: new Sheet($("news"), $("app")),
+    button: $2("wire"),
+    view: $2("wireView"),
+    sheet: new Sheet($2("news"), $2("app")),
     store,
     calm,
-    lists: { events: $("nEvents"), news: $("nNews"), foot: $("nFoot") },
+    lists: { events: $2("nEvents"), news: $2("nNews"), foot: $2("nFoot") },
     now: () => Date.now() + skew
   });
   document.addEventListener("touchstart", () => {
@@ -2578,6 +4037,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   feed.start();
   drawFresh();
   load();
+  panel.turn();
+  panel.start();
   wire.start();
   document.fonts?.ready.then(() => {
     chart.widths.clear();
