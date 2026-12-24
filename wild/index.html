@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>旷野之境</title>
+<meta name="claude:search" content="旷野之境，一款原创的第三人称自由飞行网页游戏。横屏双拇指操控一位戴长围巾的旅行者，从草坡起飞，越过山脊，俯冲掠过海湾，再升上高空回望。没有任务和战斗，类似飞行漫游与风景探索。">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b171d">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235f9fc9'/%3E%3Cpath d='M0 24 10 14l6 6 5-4 11 9v7H0z' fill='%23f4efe2'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DmO3YLhu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BHHUElLe.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <div id="pad"></div>
+  <div id="stick" aria-hidden="true"><i></i><svg viewBox="0 0 200 200"><path d="M42.4 42.4a81.5 81.5 0 0 1 115.2 0"/></svg><b></b></div>
+  <div id="dial" aria-hidden="true">
+    <p id="speed"><b>0</b><small>千米/时</small></p>
+    <div id="compass"><div id="belt"></div><u></u></div>
+    <p id="alt"><b>0</b><small>离地 米</small></p>
+    <p id="aim"></p>
+  </div>
+  <nav id="corner" aria-label="时间"></nav>
+  <nav id="tools" aria-label="视角与菜单"></nav>
+  <nav id="acts" aria-label="飞行动作"></nav>
+  <p class="tip" id="tip-move" hidden>推动摇杆前进，推满加速</p>
+  <p class="tip" id="tip-look" hidden>在这一侧滑动，转向和升降</p>
+  <pre id="stats" hidden></pre>
+  <div id="auto" hidden><span></span><button type="button">停止并看结果</button></div>
+</div>
+<div id="place" aria-live="polite"><h2></h2><p></p></div>
+<div id="photo" hidden>
+  <i class="frame"></i>
+  <button type="button" data-a="exit" class="txt">退出</button>
+  <button type="button" data-a="shot" class="shutter" aria-label="拍照"><i></i></button>
+  <button type="button" data-a="bare" class="txt">隐藏按钮</button>
+  <button type="button" data-a="time" class="txt">调节时间</button>
+</div>
+<section id="sky" aria-label="调节时间" hidden>
+  <p id="hour"><b></b><span></span></p>
+  <div id="arc"><svg viewBox="0 0 600 92" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="150" x2="450"><stop stop-color="#ff9d5c"/><stop offset=".22" stop-color="#ffdca0"/><stop offset=".5" stop-color="#fffaf0"/><stop offset=".78" stop-color="#ffdca0"/><stop offset="1" stop-color="#ff8a55"/></linearGradient><linearGradient id="noon" x2="0" y2="1"><stop stop-color="#ffd596" stop-opacity=".34"/><stop offset="1" stop-color="#ffb066" stop-opacity="0"/></linearGradient></defs><path class="fill" d="M150.0 46.0L156.2 43.8L162.5 41.6L168.8 39.4L175.0 37.2L181.2 35.1L187.5 33.0L193.8 31.0L200.0 29.0L206.2 27.1L212.5 25.3L218.8 23.6L225.0 22.0L231.2 20.4L237.5 19.0L243.8 17.7L250.0 16.6L256.2 15.5L262.5 14.6L268.8 13.8L275.0 13.2L281.2 12.7L287.5 12.3L293.8 12.1L300.0 12.0L306.2 12.1L312.5 12.3L318.8 12.7L325.0 13.2L331.2 13.8L337.5 14.6L343.8 15.5L350.0 16.6L356.2 17.7L362.5 19.0L368.8 20.4L375.0 22.0L381.2 23.6L387.5 25.3L393.8 27.1L400.0 29.0L406.2 31.0L412.5 33.0L418.8 35.1L425.0 37.2L431.2 39.4L437.5 41.6L443.8 43.8L450.0 46.0Z"/><path class="low" vector-effect="non-scaling-stroke" d="M0.0 80.0L6.2 79.9L12.5 79.7L18.8 79.3L25.0 78.8L31.2 78.2L37.5 77.4L43.8 76.5L50.0 75.4L56.2 74.3L62.5 73.0L68.8 71.6L75.0 70.0L81.2 68.4L87.5 66.7L93.8 64.9L100.0 63.0L106.2 61.0L112.5 59.0L118.8 56.9L125.0 54.8L131.2 52.6L137.5 50.4L143.8 48.2L150.0 46.0M450.0 46.0L456.2 48.2L462.5 50.4L468.8 52.6L475.0 54.8L481.2 56.9L487.5 59.0L493.8 61.0L500.0 63.0L506.2 64.9L512.5 66.7L518.8 68.4L525.0 70.0L531.2 71.6L537.5 73.0L543.8 74.3L550.0 75.4L556.2 76.5L562.5 77.4L568.8 78.2L575.0 78.8L581.2 79.3L587.5 79.7L593.8 79.9L600.0 80.0"/><path class="way" vector-effect="non-scaling-stroke" d="M150.0 46.0L156.2 43.8L162.5 41.6L168.8 39.4L175.0 37.2L181.2 35.1L187.5 33.0L193.8 31.0L200.0 29.0L206.2 27.1L212.5 25.3L218.8 23.6L225.0 22.0L231.2 20.4L237.5 19.0L243.8 17.7L250.0 16.6L256.2 15.5L262.5 14.6L268.8 13.8L275.0 13.2L281.2 12.7L287.5 12.3L293.8 12.1L300.0 12.0L306.2 12.1L312.5 12.3L318.8 12.7L325.0 13.2L331.2 13.8L337.5 14.6L343.8 15.5L350.0 16.6L356.2 17.7L362.5 19.0L368.8 20.4L375.0 22.0L381.2 23.6L387.5 25.3L393.8 27.1L400.0 29.0L406.2 31.0L412.5 33.0L418.8 35.1L425.0 37.2L431.2 39.4L437.5 41.6L443.8 43.8L450.0 46.0"/><path class="sea" vector-effect="non-scaling-stroke" d="M0 46H600"/><path class="tick" vector-effect="non-scaling-stroke" d="M25 46v4M50 46v4M75 46v4M100 46v4M125 46v4M150 46v8M175 46v4M200 46v4M225 46v4M250 46v4M275 46v4M300 46v8M325 46v4M350 46v4M375 46v4M400 46v4M425 46v4M450 46v8M475 46v4M500 46v4M525 46v4M550 46v4M575 46v4"/></svg><i></i><input type="range" min="0" max="1439" step="1" aria-label="一天中的时刻"></div>
+  <div id="times"><label><input type="checkbox" role="switch">停住时间</label><button type="button" class="btn">完成</button></div>
+</section>
+
+<div id="cover">
+  <img class="still" src="./assets/cover-sr8C65_P.webp" alt="" fetchpriority="high">
+  <main>
+    <h1><img src="./assets/logo-Yaj3Syp9.webp" alt="旷野之境"></h1>
+    <p id="lead">从开满野花的草坡起飞，越过山脊，去看那片海。</p>
+    <div id="load"><div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="加载进度"><i></i></div><span id="msg">正在准备…</span></div>
+    <div id="go" class="list" hidden><button type="button" id="start">开始旅程</button><button type="button" id="resume" hidden>从上次落点继续</button><button type="button" id="setup">设置</button></div>
+    <div id="err" role="alert" hidden><p></p><div class="list"><button type="button" id="retry">重新加载</button><button type="button" id="simple" hidden>先用简易场景</button><button type="button" id="copy" hidden>复制链接</button></div></div>
+  </main>
+</div>
+
+<div id="menu" hidden>
+  <canvas class="veil"></canvas>
+  <div class="side"><h2>旅途暂歇</h2><p id="trip"></p><div class="list" id="items"></div><p id="legend"></p></div>
+  <div id="chart"><canvas></canvas><b>北</b><div id="pins"></div></div>
+</div>
+<p id="toast" role="status" aria-live="polite"></p>
+<div id="rotate" hidden>
+  <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="40" y="18" width="40" height="76" rx="6"/><path d="M14 74a48 48 0 0 0 27 31M43 93l-2 13-13-1"/></svg>
+  <p>请把手机横过来</p><small>进度已经保留。没有反应时，<br>请先关闭系统的竖屏锁定。</small>
+</div>
+<dialog id="panel" aria-label="设置"></dialog>
+<dialog id="result" aria-label="结果"></dialog>
+<noscript>请在浏览器设置里开启 JavaScript 后重新打开。</noscript>
+</body>
+</html>

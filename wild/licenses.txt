@@ -1,0 +1,163 @@
+﻿# 旅行者、声音与界面
+
+- `app/traveler.json`、`app/traveler_c.webp`、`app/traveler_n.webp`、`app/traveler_m.webp`：旅行者的造型、发型、服装、骨骼权重与贴图由 `tools/traveler/` 的脚本生成。衣褶用 Blender 布料解算得到，贴图用 Cycles 烘焙后再绘制。为本项目原创，未使用第三方模型、扫描、照片或动作数据；Blender 只作为制作工具，不随游戏分发。
+- 风声、浪声、脚步与音乐均在浏览器里实时合成，没有音频文件。
+- 图标为本项目手写路径；封面是游戏内的实际画面。
+- 界面字体为 Noto Serif SC 与 Noto Sans SC，SIL Open Font License 1.1，仅保留界面用到的字，由 `tools/ui-kit/fonts.py` 裁剪。
+- 按键、摇杆、指针、标题字和图标（`ui/kit/`）为本项目原创，由 `tools/ui-kit/` 的脚本用 Blender 渲染；反射环境取自本项目的天空贴图。
+
+# 画面锐化算法
+
+`src/app/render/stage.ts` 的锐化着色器改写自 AMD FidelityFX Super Resolution 1 的 RCAS 部分，MIT 许可：
+
+Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+# 素材与许可
+
+下列资源均为本次《旷野之境》任务通过程序生成的原创素材，随模块交付，可由本项目团队使用、修改、打包并随游戏分发。未引入第三方模型、照片、视频帧、字体、音乐或素材库贴图，无额外的素材署名要求。
+
+| 文件 | 内容 | 制作方式 |
+|---|---|---|
+| azure.webp | 6144 × 1024 天空与环境光，只含地平线以上 | 由 `tools/sky/` 离线对三维噪声云做体积光线步进得到。用平方根编码保存 0 至 4 的线性辐亮度 |
+| blossom.webp | 1024 × 1024 RGBA 四种花的正面 | `tools/flora/meadow.py`：逐片建模花瓣与花心，Blender Cycles 渲染 |
+| leaves.webp | 1024 × 1024 RGBA 枝叶 | `tools/flora/trees.py leaves`：阔叶、细叶、针叶、椰叶四种枝条，同上渲染 |
+| trees.json | 七种树木与灌木的网格 | `tools/flora/trees.py trees`：程序生成树干、枝条与叶簇，位置、法线、遮蔽、摇摆权重 |
+| crowns.webp、crowns_n.webp | 远景树颜色，以及法线与遮蔽 | `tools/flora/trees.py crowns`：由上面同一批网格渲染 |
+| above.webp、above_n.webp | 从高处看的远景树颜色，以及法线与遮蔽 | `tools/flora/trees.py above`：同一批网格，俯角 55° 渲染 |
+| bark.webp | 512 × 512 树皮，沟脊高度与法线，四边相接 | `tools/flora/bark.py`：程序噪声 |
+| turf.webp | 1024 × 1024 草皮 | `tools/flora/ground.py turf`：一万五千片草叶俯视渲染，四边相接 |
+| rock.webp | 岩石凹凸与法线 | `tools/flora/ground.py rock`：程序噪声 |
+| dots.webp | 俯视花草图，两张灰度图分别是花的开放次序与明暗 | `tools/flora/ground.py dots`：程序绘制的草丛与六万朵花 |
+| noise.png | 512 × 512 RGBA 线性数据 | 四个不同频谱的平铺噪声通道，用于微表面、粗糙度、波纹和云影 |
+| vapor.webp | 2048 × 1024 RGBA，四朵云 | 由 `tools/sky/` 用同一套体积渲染得到，平方根编码 |
+
+沙洲、地貌和水面由 TypeScript、GLSL 在运行时构造。海滩植被遮蔽以单通道贴图在场景初始化时生成，无额外网络资源。模块只从主工程的 three 导入运行时库，不附带 Three.js 或工具链。Three.js 使用 MIT 许可，主工程分发 Three.js 时保留所用版本的 LICENSE 文件及版权声明。测试目录中的 TypeScript 文件由测试方自己的编译器或执行器运行。
+
+植物与地面素材离线用 Blender（GPL，仅作为制作工具，不随游戏分发）与 Python 脚本制作，输出图像与网格为原创，不受 Blender 许可约束。重新生成方法见 `tools/flora/` 各脚本开头。
+
+# 界面字体：Noto Serif SC、Noto Sans SC
+
+Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+# Three.js
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
