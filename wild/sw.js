@@ -1,5 +1,5 @@
 /* 静态资源缓存。页面本身始终优先取网络，资源按构建版本缓存，发布新版本时整体替换。 */
-const CACHE = 'wild-horizon-7b91e71b114f';
+const CACHE = 'wild-horizon-d4c05664c431';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
