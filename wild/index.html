@@ -8,11 +8,14 @@
 <meta name="theme-color" content="#0b171d">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="旷野之境">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./app/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235f9fc9'/%3E%3Cpath d='M0 24 10 14l6 6 5-4 11 9v7H0z' fill='%23f4efe2'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-CCji6N-f.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DpHZ4vE3.css">
+  <script type="module" crossorigin src="./assets/index-BZMh3MWW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CQqT76pB.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -82,6 +85,13 @@
 <div id="rotate" hidden>
   <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="40" y="18" width="40" height="76" rx="6"/><path d="M14 74a48 48 0 0 0 27 31M43 93l-2 13-13-1"/></svg>
   <p>请把手机横过来</p><small>进度已经保留。没有反应时，<br>请先关闭系统的竖屏锁定。</small>
+  <button type="button" class="btn" id="turn" hidden>全屏横向游玩</button>
+</div>
+<div id="peel" hidden>
+  <div class="hand" aria-hidden="true"><svg viewBox="0 0 120 150"><rect x="22" y="10" width="76" height="130" rx="4"/><rect class="barline" x="22" y="10" width="76" height="16"/><path d="M60 112V62M46 76l14-15 14 15"/></svg></div>
+  <div><h2>向上滑一下</h2><p>浏览器的地址栏会收起来，画面占满整个屏幕。</p>
+  <p class="else">还是有栏挡着？点浏览器的分享按钮，选“添加到主屏幕”。以后从桌面图标打开，就完全没有浏览器的边栏。</p>
+  <button type="button" class="btn">先这样玩</button></div>
 </div>
 <dialog id="panel" aria-label="设置"></dialog>
 <dialog id="result" aria-label="结果"></dialog>
