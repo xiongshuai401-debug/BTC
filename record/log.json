@@ -80,6 +80,21 @@
    "at": 1798037058374,
    "prev": "bff91d524eef4b482903b0c853a63c9e",
    "hash": "94f17b9c734e5e25638fc3aa4b38a9e4"
+  },
+  {
+   "no": 5,
+   "rule": "v1",
+   "type": "close",
+   "sym": "ETH",
+   "tf": "1d",
+   "bar": 1798156800000,
+   "t": 1794182400000,
+   "price": 1603.87,
+   "r": 2.679,
+   "right": true,
+   "at": 1798243796565,
+   "prev": "94f17b9c734e5e25638fc3aa4b38a9e4",
+   "hash": "b7bfcac69dbbcd5ae35101df018c976b"
   }
  ]
 }
