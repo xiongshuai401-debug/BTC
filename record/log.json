@@ -95,6 +95,26 @@
    "at": 1798243796565,
    "prev": "94f17b9c734e5e25638fc3aa4b38a9e4",
    "hash": "b7bfcac69dbbcd5ae35101df018c976b"
+  },
+  {
+   "no": 6,
+   "rule": "s1",
+   "type": "open",
+   "sym": "BTC",
+   "tf": "4h",
+   "dir": -1,
+   "bar": 1798416000000,
+   "t": 1798430400000,
+   "entry": 48578.4,
+   "stop": 51269.49,
+   "target": 43196.22,
+   "level": 48610.8,
+   "close": 48578.3,
+   "ma": 68348.03,
+   "late": false,
+   "at": 1798433122859,
+   "prev": "b7bfcac69dbbcd5ae35101df018c976b",
+   "hash": "2291f34e56e46b73ce3ee535b5b9d1d5"
   }
  ]
 }
