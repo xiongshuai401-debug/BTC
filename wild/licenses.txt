@@ -1,6 +1,6 @@
 ﻿# 旅行者、声音与界面
 
-- `app/traveler.json`、`app/traveler_c.webp`、`app/traveler_n.webp`、`app/traveler_m.webp`：旅行者的造型、发型、服装、骨骼权重与贴图由 `tools/traveler/` 的脚本生成。衣褶用 Blender 布料解算得到，贴图用 Cycles 烘焙后再绘制。为本项目原创，未使用第三方模型、扫描或照片；动作数据的来源见文末“人物动作”；Blender 只作为制作工具，不随游戏分发。
+- `app/traveler.json`、`app/traveler_c.webp`、`app/traveler_n.webp`、`app/traveler_m.webp`：旅行者的身体、面容、头发、衣服与贴图改自 Microsoft Rocketbox 的 `Female_Adult_07`，MIT 许可，全文见文末“旅行者与动物模型”。围巾、重新摆放的骨架、手指与表情、加长的马尾和重新调过的衣色由 `tools/traveler/avatar.py` 完成。动作数据的来源见文末“人物动作”。
 - 风声、浪声、脚步与音乐均在浏览器里实时合成，没有音频文件。
 - 图标为本项目手写路径；封面是游戏内的实际画面。
 - 界面字体为 Noto Serif SC 与 Noto Sans SC，SIL Open Font License 1.1，仅保留界面用到的字，由 `tools/ui-kit/fonts.py` 裁剪。
@@ -26,9 +26,37 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 该数据可自由用于研究与商业项目，不得单独转售原始数据。读取时使用了 Google DeepMind dm_control 整理的格式（Apache License 2.0）。空中的姿势、脚部贴地与过渡为本项目编写。
 
+# 旅行者与动物模型
+
+旅行者（`app/traveler*`）与鹿、羊、牛、马、狗、鸭、鹅、鸡（`world/fauna*`）改自 Microsoft Rocketbox Avatar Library（github.com/microsoft/Microsoft-Rocketbox），MIT 许可：
+
+```text
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 # 素材与许可
 
-下列资源均为本次《旷野之境》任务通过程序生成的原创素材，随模块交付，可由本项目团队使用、修改、打包并随游戏分发。未引入第三方模型、照片、视频帧、字体、音乐或素材库贴图，无额外的素材署名要求。
+除最后一项动物以外，下列资源均为本次《旷野之境》任务通过程序生成的原创素材，随模块交付，可由本项目团队使用、修改、打包并随游戏分发。动物的造型与毛色改自 Microsoft Rocketbox（MIT，版权声明与许可全文见 `src/app/LICENSES.md` 文末），动作为本项目编写；其余未引入第三方模型、照片、视频帧、字体、音乐或素材库贴图。
 
 | 文件 | 内容 | 制作方式 |
 |---|---|---|
@@ -45,6 +73,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 | noise.png | 512 × 512 RGBA 线性数据 | 四个不同频谱的平铺噪声通道，用于微表面、粗糙度、波纹和云影 |
 | billow.webp | 512 × 512 云海的高度与凹陷 | `tools/sky/billow.py`：多层细胞噪声，四边相接 |
 | vapor.webp | 2048 × 1024 RGBA，四朵云 | 由 `tools/sky/` 用同一套体积渲染得到，平方根编码 |
+| fauna.json、fauna.webp、fauna_n.webp | 鹿、绵羊、山羊、牛、马、狗、鸭、鹅、鸡的网格与骨骼，毛色图集，法线图集 | `tools/fauna/build.py`：改自 Microsoft Rocketbox 的动物，MIT 许可 |
 
 沙洲、地貌和水面由 TypeScript、GLSL 在运行时构造。海滩植被遮蔽以单通道贴图在场景初始化时生成，无额外网络资源。模块只从主工程的 three 导入运行时库，不附带 Three.js 或工具链。Three.js 使用 MIT 许可，主工程分发 Three.js 时保留所用版本的 LICENSE 文件及版权声明。测试目录中的 TypeScript 文件由测试方自己的编译器或执行器运行。
 
