@@ -28,7 +28,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 # 旅行者与动物模型
 
-旅行者（`app/traveler*`）与鹿、羊、牛、马、狗、鸭、鹅、鸡（`world/fauna*`）改自 Microsoft Rocketbox Avatar Library（github.com/microsoft/Microsoft-Rocketbox），MIT 许可：
+旅行者（`app/traveler*`）、旷野上的四个人与他们的动作（`app/folk*`，取自 `Gardener_Male_01`、`Wood_Male_01`、`Male_Adult_03`、`Female_Adult_04` 以及 `all_animations_max_motextr_static` 里的站立、说话、挥手等动作），还有鹿、羊、牛、公牛、马、驴、猪、骆驼、狗、鸭、鹅、鸡（`world/fauna*`）改自 Microsoft Rocketbox Avatar Library（github.com/microsoft/Microsoft-Rocketbox），MIT 许可：
 
 ```text
 MIT License
