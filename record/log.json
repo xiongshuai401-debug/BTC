@@ -165,6 +165,21 @@
    "at": 1798675917643,
    "prev": "df3f9e5dbe53a8c1471ebf3da759c666",
    "hash": "35d2802a42bd3ef4555597a0b5da302f"
+  },
+  {
+   "no": 10,
+   "rule": "v1",
+   "type": "close",
+   "sym": "BTC",
+   "tf": "1d",
+   "bar": 1798675200000,
+   "t": 1794528000000,
+   "price": 50686,
+   "r": 4.554,
+   "right": true,
+   "at": 1798762299525,
+   "prev": "35d2802a42bd3ef4555597a0b5da302f",
+   "hash": "0100da6d027a4e4967cc4a4c04b4fed0"
   }
  ]
 }
