@@ -180,6 +180,46 @@
    "at": 1798762299525,
    "prev": "35d2802a42bd3ef4555597a0b5da302f",
    "hash": "0100da6d027a4e4967cc4a4c04b4fed0"
+  },
+  {
+   "no": 11,
+   "rule": "s1",
+   "type": "open",
+   "sym": "BTC",
+   "tf": "4h",
+   "dir": -1,
+   "bar": 1798833600000,
+   "t": 1798848000000,
+   "entry": 47355,
+   "stop": 49991.61,
+   "target": 42081.78,
+   "level": 48548,
+   "close": 47355,
+   "ma": 67948.92,
+   "late": false,
+   "at": 1798848628284,
+   "prev": "0100da6d027a4e4967cc4a4c04b4fed0",
+   "hash": "6164d7c8a7fb363d7b807b1ba4fbbfdb"
+  },
+  {
+   "no": 12,
+   "rule": "s1",
+   "type": "open",
+   "sym": "ETH",
+   "tf": "4h",
+   "dir": -1,
+   "bar": 1798833600000,
+   "t": 1798848000000,
+   "entry": 1549.55,
+   "stop": 1643.43,
+   "target": 1361.79,
+   "level": 1576.16,
+   "close": 1549.55,
+   "ma": 2031.95,
+   "late": false,
+   "at": 1798848628284,
+   "prev": "6164d7c8a7fb363d7b807b1ba4fbbfdb",
+   "hash": "8047922cc39ed5392b724f76ccf8a739"
   }
  ]
 }
